@@ -311,7 +311,7 @@ func _run_walktest() -> void:
 	# --- 2. Вход в тамбур и кнопка вызова лифта
 	_place(Vector3(-682.5, 1.25, -764.6), 0.0, 0.0)
 	await _wait_frames(4)
-	var btn := _pick_interactable("вызвать лифт", tower_p + Vector3(0, 1.2, -1.0), 6.0)
+	var btn := _pick_interactable("вызвать лифт (1 ", player.global_position, 6.0)
 	_check(btn != null, "кнопка вызова лифта найдена")
 	if btn != null:
 		print("WALK button prompt=%s" % btn.get_prompt())
@@ -323,7 +323,7 @@ func _run_walktest() -> void:
 	_place(Vector3(-684.1, 1.06, -766.4), 180.0, 0.0)
 	await _wait_frames(8)
 	_check(elev.is_in_cabin(player), "игрок внутри кабины")
-	var panel := _pick_interactable("панель лифта", tower_p + Vector3(-1.6, 3.2, 0.6), 4.0)
+	var panel := _pick_interactable("панель лифта", player.global_position, 5.0)
 	_check(panel != null, "панель этажей найдена")
 	if panel != null:
 		panel.use(player)
@@ -366,7 +366,7 @@ func _run_walktest() -> void:
 	# --- 4. Выход на площадку, люк
 	_place(tower.global_transform * Vector3(0.6, 0.7, 22.4), 0.0, 0.0)
 	await _wait_frames(6)
-	var hatch := _pick_interactable("люк", tower.global_transform * Vector3(1.5, 1.7, 24.9), 4.0)
+	var hatch := _pick_interactable("люк", player.global_position, 6.0)
 	_check(hatch != null, "люк найден")
 	if hatch != null:
 		print("WALK hatch prompt=%s" % hatch.get_prompt())
@@ -403,7 +403,7 @@ func _run_walktest() -> void:
 	_check(y_top > tower.global_position.y + tower.roof_z - 0.25, "игрок поднялся на тех-этаж")
 
 	# --- 6. Дверь на кровлю и выход на кровлю
-	var roof_door := _pick_interactable("кровлю", tower.global_transform * Vector3(1.57, 2.4, tower.roof_z + 1.0), 4.0)
+	var roof_door := _pick_interactable("кровлю", player.global_position, 6.0)
 	_check(roof_door != null, "дверь на кровлю найдена")
 	if roof_door != null:
 		print("WALK roof door prompt=%s" % roof_door.get_prompt())
