@@ -3,6 +3,9 @@ extends Node3D
 ## Точка входа. Собирает район, игрока и интерфейс.
 ## Служебные режимы: --selftest (проверка сборки в CI), --capture (скриншоты).
 
+var _boot_layer: CanvasLayer = null
+var _boot_label: Label = null
+
 var city: CityBuilder
 var player: Player
 var hud: Hud
@@ -25,12 +28,21 @@ func _ready() -> void:
 	player.hud = hud
 	hud.look_delta.connect(_on_look_delta)
 
+	_build_boot_overlay()
+	await _boot()
+
+	_handle_dev_args()
+
+
+func _boot() -> void:
+	await get_tree().process_frame
 	city = CityBuilder.new()
 	city.name = "City"
 	city.player = player
 	city.hud = hud
 	add_child(city)
-	city.build_city()
+	city.build_progress.connect(_on_build_progress)
+	await city.build_city_async()
 
 	player.global_position = city.spawn_position
 	player.set_look(city.spawn_yaw, 0.0)
@@ -39,10 +51,52 @@ func _ready() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	_setup_ambience()
-
 	hud.show_message("Двор советского района. Подойди к подъезду, открой дверь, вызови лифт.\nНа верхнем этаже — люк на тех-этаж, из него дверь на кровлю.", 9.0)
+	_hide_boot_overlay()
+	print("BOOT done ms=%d towers_built=%s" % [city.stats.get("build_ms", 0), str(city.stats.get("towers_built", 0))])
 
-	_handle_dev_args()
+
+func _build_boot_overlay() -> void:
+	var cl := CanvasLayer.new()
+	cl.name = "Boot"
+	cl.layer = 20
+	add_child(cl)
+	var bg := ColorRect.new()
+	bg.color = Color(0.05, 0.06, 0.08, 1.0)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(bg)
+	var title := Label.new()
+	title.text = "ROOFTEST"
+	title.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	title.position = Vector2(-300, 150)
+	title.size = Vector2(600, 60)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_color_override("font_color", Color(0.9, 0.88, 0.8))
+	cl.add_child(title)
+	_boot_label = Label.new()
+	_boot_label.text = "Загрузка…"
+	_boot_label.set_anchors_preset(Control.PRESET_CENTER)
+	_boot_label.position = Vector2(-300, 0)
+	_boot_label.size = Vector2(600, 40)
+	_boot_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_boot_label.add_theme_font_size_override("font_size", 20)
+	_boot_label.add_theme_color_override("font_color", Color(0.8, 0.85, 0.95))
+	cl.add_child(_boot_label)
+	_boot_layer = cl
+
+
+func _on_build_progress(step: String, percent: int, _total: int) -> void:
+	if _boot_label != null:
+		_boot_label.text = "%s… %d%%" % [step, percent]
+
+
+func _hide_boot_overlay() -> void:
+	if _boot_layer != null and is_instance_valid(_boot_layer):
+		_boot_layer.queue_free()
+		_boot_layer = null
+		_boot_label = null
 
 
 func _setup_ambience() -> void:
@@ -92,9 +146,10 @@ func _setup_environment() -> void:
 	sun.name = "Sun"
 	sun.rotation_degrees = Vector3(-38, 132, 0)
 	sun.light_energy = 1.15
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.light_color = Color(1.0, 0.94, 0.83)
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 220.0
+	sun.directional_shadow_max_distance = 110.0
 	add_child(sun)
 
 	fill = DirectionalLight3D.new()
@@ -120,6 +175,7 @@ func _handle_dev_args() -> void:
 
 func _run_selftest() -> void:
 	print("SELFTEST start")
+	city.build_all_towers()
 	print("SELFTEST buildings=%d towers=%d" % [city.buildings.size(), city.towers.size()])
 	var ok := true
 	if city.towers.size() != 4:
@@ -168,6 +224,7 @@ func _run_capture() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	print("CAPTURE dir=%s" % dir)
 
+	city.build_all_towers()
 	if city.towers.is_empty():
 		print("CAPTURE нет башен")
 		get_tree().quit(1)
@@ -315,6 +372,7 @@ func _column_report(center: Vector3, label: String) -> void:
 func _run_walktest() -> void:
 	print("WALK start")
 	_walk_fail = 0
+	city.build_all_towers()
 	await _wait_frames(4)
 	var tower: EntranceTower = city.towers[1]
 	var elev: Elevator = tower.elevator

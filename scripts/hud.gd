@@ -27,6 +27,8 @@ var _joy_index := -1
 var _look_index := -1
 var _joy_center := Vector2.ZERO
 var _joy_radius := 92.0
+var _diag: Label
+var _diag_timer := 0.0
 
 
 func _ready() -> void:
@@ -73,6 +75,17 @@ func _ready() -> void:
 	_msg.add_theme_constant_override("outline_size", 5)
 	_msg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_msg)
+
+	_diag = Label.new()
+	_diag.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_diag.position = Vector2(8, -26)
+	_diag.size = Vector2(520, 20)
+	_diag.add_theme_font_size_override("font_size", 12)
+	_diag.add_theme_color_override("font_color", Color(0.85, 0.9, 1.0, 0.55))
+	_diag.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_diag.add_theme_constant_override("outline_size", 3)
+	_diag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_diag)
 
 	if touch_mode:
 		_build_touch_controls(root)
@@ -246,6 +259,15 @@ func show_message(text: String, seconds: float = 6.0) -> void:
 
 
 func _process(delta: float) -> void:
+	_diag_timer += delta
+	if _diag != null and _diag_timer > 0.7:
+		_diag_timer = 0.0
+		_diag.text = "FPS %d · узлов %d · %.0f МБ · нитей %d" % [
+				int(Performance.get_monitor(Performance.TIME_FPS)),
+				int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)),
+				Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+				int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME))]
+
 	if _msg_timer > 0.0:
 		_msg_timer -= delta
 		if _msg_timer < 1.0:

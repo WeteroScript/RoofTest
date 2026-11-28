@@ -32,6 +32,7 @@ var model: Node3D
 var elevator: Elevator
 var ceiling_z := 0.0
 var roof_z := 0.0
+var built := false
 
 var _hatch_lid: HingeDoor
 var _roof_exit_door: HingeDoor
@@ -150,6 +151,7 @@ func build() -> bool:
 
 	elevator.player = player
 	elevator.hud = hud
+	built = true
 	return true
 
 
@@ -534,13 +536,6 @@ func _build_panels() -> void:
 		lamp.light_color = Color(1.0, 0.88, 0.72)
 		lamp.shadow_enabled = false
 		model.add_child(lamp)
-		var lamp2 := OmniLight3D.new()
-		lamp2.position = Vector3(1.6, 1.9, lz - 1.2)
-		lamp2.omni_range = 4.5
-		lamp2.light_energy = 0.55
-		lamp2.light_color = Color(1.0, 0.85, 0.7)
-		lamp2.shadow_enabled = false
-		model.add_child(lamp2)
 	for f in range(1, floors + 1):
 		var z: float = FLOOR_H * float(f - 1)
 		var it := Interactable.create_box(Vector3(-0.60, -2.30, z + 1.15),

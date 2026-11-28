@@ -27,8 +27,13 @@ const PADS := [
 	{"pos": Vector2(730.0, -590.0), "yaw": -90.0, "shell": "16", "playable": false},
 ]
 
+signal build_progress(step: String, done: int, total: int)
+
 var player: Node3D = null
 var hud: Node = null
+var _steps_done := 0
+var _steps_total := 1
+var _lazy_tick := 0.0
 
 var spawn_position := Vector3(-682.5, 1.6, -750.0)
 var spawn_yaw := 0.0
@@ -39,18 +44,95 @@ var playable_root: Node3D = null
 var stats := {}
 
 
-func build_city() -> void:
+## Сборка района по кадрам: телефон не должен получать «заморозку» на
+## несколько секунд, иначе Android убивает приложение по ANR.
+func build_city_async() -> void:
 	var t0 := Time.get_ticks_msec()
+	_steps_total = PADS.size() + 3
+	_steps_done = 0
+	_emit("Карта района", 0.02)
+	await get_tree().process_frame
 	_build_map()
+	await get_tree().process_frame
 	for pad in PADS:
 		var b := _build_building(pad)
 		buildings.append(b)
 		if pad.playable:
 			playable_root = b
+			_advance("Подъезды, кровля, двери")
+			await get_tree().process_frame
 			_build_playable_interior(b, pad)
+			await get_tree().process_frame
+		else:
+			_advance("Дома: %d из %d" % [buildings.size(), PADS.size()])
+		await get_tree().process_frame
+	# ближайший подъезд строим сразу, остальные — по мере подхода игрока
+	_ensure_nearby_towers(true)
+	_advance("Готово")
 	stats["build_ms"] = Time.get_ticks_msec() - t0
 	stats["buildings"] = buildings.size()
 	stats["towers"] = towers.size()
+	stats["towers_built"] = _built_towers()
+
+
+func _advance(step: String) -> void:
+	_steps_done += 1
+	_emit(step, 0.0)
+
+
+func _emit(step: String, extra: float) -> void:
+	var frac := clampf(float(_steps_done) / float(maxi(1, _steps_total)) + extra, 0.0, 1.0)
+	build_progress.emit(step, int(frac * 100.0), 100)
+
+
+func _built_towers() -> int:
+	var n := 0
+	for t in towers:
+		if (t as EntranceTower).built:
+			n += 1
+	return n
+
+
+## Достраиваем подъезд, когда игрок подходит к нему.
+func _ensure_nearby_towers(nearest_only: bool) -> void:
+	if player == null:
+		return
+	var best: EntranceTower = null
+	var best_d := 1e12
+	for t in towers:
+		var tower: EntranceTower = t
+		if tower.built:
+			continue
+		var d: float = tower.global_position.distance_to(player.global_position)
+		if d < best_d:
+			best_d = d
+			best = tower
+		if not nearest_only and d < 34.0:
+			tower.build()
+	if nearest_only and best != null:
+		best.build()
+
+
+func build_all_towers() -> void:
+	for t in towers:
+		var tower: EntranceTower = t
+		if not tower.built:
+			tower.build()
+
+
+func _process(delta: float) -> void:
+	if player == null or towers.is_empty():
+		return
+	_lazy_tick += delta
+	if _lazy_tick < 0.5:
+		return
+	_lazy_tick = 0.0
+	for t in towers:
+		var tower: EntranceTower = t
+		if tower.built:
+			continue
+		if tower.global_position.distance_to(player.global_position) < 34.0:
+			tower.build()
 
 
 func _build_map() -> void:
@@ -158,6 +240,10 @@ func _on_locked_notice(who: Node) -> void:
 
 
 func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
+	await _build_playable_interior_inner(root)
+
+
+func _build_playable_interior_inner(root: Node3D) -> void:
 	var holder: Node3D = root.get_meta("holder")
 	var inst: Node3D = root.get_meta("instance")
 	var roof_y := 25.0
@@ -181,16 +267,14 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 		tower.floors = 9
 		tower.roof_y = roof_y
 		tower.base_y = 1.2
+		tower.roof_z = roof_y - 1.2
 		tower.player = player
 		tower.hud = hud
 		root.add_child(tower)
 		tower.position = Vector3(ex, 1.2, 2.65)
 		tower.rotation_degrees = Vector3(-90, 0, 0)
-		if tower.build():
-			towers.append(tower)
-			hole_rects.append(tower.get_roof_hole_rect_gltf())
-		else:
-			tower.queue_free()
+		towers.append(tower)
+		hole_rects.append(tower.get_roof_hole_rect_gltf())
 
 	# Кровля в исходной модели — это пара крупных треугольников, аккуратно
 	# вырезать в ней проём нельзя. Поэтому прячем её и собираем свою плиту
@@ -221,6 +305,7 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 	# она запечатывает вход и перекрытие над люком, поэтому коллизию ей не даём,
 	# фасад и парапет остаются как есть.
 	var skipped := 0
+	var made := 0
 	for mi2 in GUtil.collect_meshes(inst):
 		if not mi2.visible:
 			continue
@@ -231,7 +316,10 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 		if mi2.mesh == null or mi2.mesh.get_surface_count() == 0:
 			continue
 		mi2.create_trimesh_collision()
-	print("CITY solid_box_colliders_skipped=%d" % skipped)
+		made += 1
+		if made % 4 == 0:
+			await get_tree().process_frame
+	print("CITY solid_box_colliders_skipped=%d colliders=%d" % [skipped, made])
 
 	# Входные двери подъездов.
 	for ex2 in entrances:
@@ -311,10 +399,6 @@ func _make_entrance_doors(root: Node3D, ex: float) -> void:
 	right.add_visual_box(Vector3(0.90, 2.20, 0.07), Vector3(-0.45, 1.10, 0.0), mat)
 	right.add_collision(Vector3(-0.45, 1.10, 0.0), Vector3(0.90, 2.20, 0.09))
 	right.finalize()
-
-
-func _process(_delta: float) -> void:
-	pass
 
 
 ## Ближайший подъезд к точке (для подсказок и отладки).

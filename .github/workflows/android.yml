@@ -130,16 +130,42 @@ jobs:
             "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 1280x720 -- --capture 2>&1 | tee capture.log | tail -n 80
           ls -la "$RUNNER_TEMP/captures" || true
 
-      - name: Экспорт APK
+      - name: Release keystore
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          keytool -genkeypair -v -keystore build/release.keystore -alias rooftest \
+            -storepass rooftest -keypass rooftest -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Rooftest,O=Rooftest,C=PL" -deststoretype pkcs12 2>&1 | tail -n 3
+          {
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$GITHUB_WORKSPACE/build/release.keystore"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=rooftest"
+            echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=rooftest"
+          } >> "$GITHUB_ENV"
+
+      - name: Экспорт APK (release)
         run: |
           set -o pipefail
           mkdir -p build
-          "$GODOT_BIN" --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/build/rooftest-debug.apk" 2>&1 | tee -a export.log | tail -n 80
-          ls -la build
-          if [ -f build/rooftest-debug.apk ]; then
-            "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2" dump badging build/rooftest-debug.apk 2>/dev/null \
-              | grep -E "package: name|sdkVersion|targetSdkVersion" | head -n 5 || true
+          echo "=== --export-release ===" | tee -a export.log
+          set +e
+          "$GODOT_BIN" --headless --path . --export-release "Android" "$GITHUB_WORKSPACE/build/rooftest.apk" 2>&1 | tee -a export.log | tail -n 60
+          echo "exit release=$?"
+          set -e
+          if [ ! -s build/rooftest.apk ]; then
+            echo "::warning::release-экспорт не удался, откат на debug"
+            echo "=== RELEASE-FALLBACK: экспорт debug ===" | tee -a export.log
+            "$GODOT_BIN" --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/build/rooftest-debug.apk" 2>&1 | tee -a export.log | tail -n 60
           fi
+          ls -la build
+          BT="$ANDROID_SDK_ROOT/build-tools/34.0.0"
+          for f in build/*.apk; do
+            [ -f "$f" ] || continue
+            echo "== $f" | tee -a export.log
+            "$BT/aapt2" dump badging "$f" 2>/dev/null | grep -E "package: name|sdkVersion|targetSdkVersion" | head -n 5 || true
+            "$BT/apksigner" verify --print-certs "$f" 2>&1 | head -n 4 | tee -a build/sign.log || true
+            cat build/sign.log 2>/dev/null | tee -a export.log || true
+          done
 
       - name: Артефакты
         if: always()
@@ -153,6 +179,7 @@ jobs:
             selftest.log
             walktest.log
             export.log
+            build/sign.log
 
       - name: Самоотчёт (логи в репозиторий)
         if: always()
@@ -213,11 +240,11 @@ jobs:
           {
             echo "## Rooftest APK"
             echo ""
-            if [ -f build/rooftest-debug.apk ]; then
-              echo "- APK: $(du -h build/rooftest-debug.apk | cut -f1)"
-            else
-              echo "- APK не собран"
-            fi
+            for f in build/*.apk; do
+              [ -f "$f" ] && echo "- APK: $(basename "$f") — $(du -h "$f" | cut -f1)"
+            done
+            [ -n "$(ls build/*.apk 2>/dev/null)" ] || echo "- APK не собран"
+            echo "- Подпись: $(grep -m1 'Signer #1 certificate DN' export.log 2>/dev/null || echo 'нет данных')" 
             echo "- Скриншотов: $(ls captures 2>/dev/null | wc -l)"
             echo ""
             echo "### selftest"
