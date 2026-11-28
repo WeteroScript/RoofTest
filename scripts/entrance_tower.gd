@@ -37,15 +37,42 @@ var built := false
 var _hatch_lid: HingeDoor
 var _roof_exit_door: HingeDoor
 var _stats := {}
+var _building := false
+
+## Колбэк прогресса: `progress.call(текст, доля 0..1)`.
+var progress: Callable = Callable()
 
 
+func building() -> bool:
+	return _building
+
+
+func _note(text: String, frac: float) -> void:
+	if progress.is_valid():
+		progress.call(text, frac)
+	print("TOWER %s %.2f" % [text, frac])
+
+
+## Сборка идёт по кадрам: телефон не должен получать ни длинную заморозку
+## (ANR), ни разовую аллокацию под весь подъезд (OOM). Каждая фаза сообщает
+## о себе через `progress`, отметки видны на экране загрузки и в boot.log.
 func build() -> bool:
+	if built or _building:
+		return built
+	_building = true
+	_note("загрузка модуля", 0.0)
 	var packed: PackedScene = load(MODULE_PATH) as PackedScene
 	if packed == null:
 		push_error("Не найден модуль подъезда: " + MODULE_PATH)
+		_building = false
 		return false
-	var src: Node = packed.instantiate()
+	await get_tree().process_frame
 
+	_note("инстанцирование модуля", 0.04)
+	var src: Node = packed.instantiate()
+	await get_tree().process_frame
+
+	_note("разбор мешей", 0.10)
 	model = Node3D.new()
 	model.name = "model"
 	add_child(model)
@@ -110,29 +137,41 @@ func build() -> bool:
 			shared_items.append(item)
 
 	src.free()
+	await get_tree().process_frame
 
-	# --- статика: полы/стены/лестницы всех этажей -------------------------
-	var statics: Array = []
-	statics.append_array(_with_offset(l1_static, 0.0))
-	statics.append_array(_with_offset(shared_items, 0.0))
+	# --- статика: первый этаж и общие стояки -------------------------------
+	_note("статика 1 этажа", 0.16)
+	var first: Array = []
+	first.append_array(_with_offset(l1_static, 0.0))
+	first.append_array(_with_offset(shared_items, 0.0))
+	GUtil.merge_items(model, first)
+	await get_tree().process_frame
+
+	# --- остальные этажи: по одному за кадр -------------------------------
 	var top := FLOOR_H * float(floors - 1)
 	for f in range(2, floors + 1):
 		var dz: float = FLOOR_H * float(f - 1) - FLOOR_H
 		var is_top: bool = f == floors
+		var floor_items: Array = []
 		for it in mid_static:
 			var nm: String = it.n
 			if is_top and (nm.find("stair_") >= 0 or nm.find("half_landing") >= 0):
 				continue
-			statics.append({"mesh": it.mesh, "mat": it.mat, "xf": it.xf.translated(Vector3(0, 0, dz))})
-	GUtil.merge_items(model, statics)
+			floor_items.append({"mesh": it.mesh, "mat": it.mat, "xf": it.xf.translated(Vector3(0, 0, dz))})
+		_note("этаж %d из %d" % [f, floors], 0.16 + 0.34 * float(f - 1) / float(maxi(1, floors - 1)))
+		GUtil.merge_items(model, floor_items)
+		await get_tree().process_frame
 
 	# --- лифт -------------------------------------------------------------
+	_note("лифт", 0.52)
 	elevator = Elevator.new()
 	elevator.name = "Elevator"
 	elevator.floors = floors
 	elevator.setup(model.global_transform.basis * Vector3(0, 0, 1))
 	model.add_child(elevator)
+	await get_tree().process_frame
 
+	_note("двери шахты", 0.58)
 	for f in range(1, floors + 1):
 		var dz2: float = FLOOR_H * float(f - 1)
 		var src_leaves: Dictionary = l1_leaves if f == 1 else mid_leaves
@@ -140,18 +179,36 @@ func build() -> bool:
 		var right := _make_leaf("LandingDoor_R_%d" % f, src_leaves.right, dz2)
 		var blocker := _make_blocker(dz2)
 		elevator.add_landing_doors(f, left, right, blocker)
+	await get_tree().process_frame
 
+	_note("кабина", 0.66)
 	_build_cabin(cabin_items)
-	_build_structure(top)
+	await get_tree().process_frame
 
+	_note("потолок и лестница", 0.74)
+	_build_structure(top)
+	await get_tree().process_frame
+
+	_note("люк", 0.80)
 	_build_hatch(top)
+	await get_tree().process_frame
+
+	_note("стремянка", 0.85)
 	_build_ladder(top)
+	await get_tree().process_frame
+
+	_note("будка на кровле", 0.90)
 	_build_roof_house(roof_door_items, top)
+	await get_tree().process_frame
+
+	_note("панели", 0.95)
 	_build_panels()
 
 	elevator.player = player
 	elevator.hud = hud
 	built = true
+	_building = false
+	_note("готов", 1.0)
 	return true
 
 

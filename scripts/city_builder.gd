@@ -82,7 +82,10 @@ func build_city_async() -> void:
 		await _build_playable_interior(b, playable_pad)
 	_advance("Ближайший подъезд")
 	await get_tree().process_frame
-	_ensure_nearby_towers(true)
+	# В безопасном режиме подъезд достраивается уже в игре, в фоне: если он
+	# и валит приложение, игрок успевает увидеть двор и мы знаем виновника.
+	if not safe_mode:
+		await _ensure_nearby_towers(true)
 	_advance("Готово")
 
 	_decor_queue.clear()
@@ -198,23 +201,36 @@ func _ensure_nearby_towers(nearest_only: bool) -> void:
 	var best_d := 1e12
 	for t in towers:
 		var tower: EntranceTower = t
-		if tower.built:
+		_prepare_tower(tower)
+		if tower.built or tower.building():
 			continue
 		var d: float = tower.global_position.distance_to(player.global_position)
 		if d < best_d:
 			best_d = d
 			best = tower
 		if not nearest_only and d < 34.0:
-			tower.build()
+			await tower.build()
 	if nearest_only and best != null:
-		best.build()
+		await best.build()
+
+
+## Прогресс подъезда выводим в общий прогресс сборки: 50–58 %.
+func _prepare_tower(tower: EntranceTower) -> void:
+	tower.progress = _on_tower_progress
+
+
+func _on_tower_progress(text: String, frac: float) -> void:
+	build_progress.emit("Подъезд: " + text, 50 + int(round(clampf(frac, 0.0, 1.0) * 8.0)), 100)
+	stats["tower_step"] = text
 
 
 func build_all_towers() -> void:
 	for t in towers:
 		var tower: EntranceTower = t
-		if not tower.built:
-			tower.build()
+		if tower.built:
+			continue
+		_prepare_tower(tower)
+		await tower.build()
 
 
 func _process(delta: float) -> void:
@@ -231,9 +247,10 @@ func _process(delta: float) -> void:
 	_lazy_tick = 0.0
 	for t in towers:
 		var tower: EntranceTower = t
-		if tower.built:
+		if tower.built or tower.building():
 			continue
 		if tower.global_position.distance_to(player.global_position) < 34.0:
+			_prepare_tower(tower)
 			tower.build()
 
 

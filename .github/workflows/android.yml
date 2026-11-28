@@ -107,6 +107,24 @@ jobs:
           set -o pipefail
           "$GODOT_BIN" --headless --path . --import 2>&1 | tee import.log | tail -n 60
 
+      - name: Аудит текстур (настройки импорта)
+        run: |
+          {
+            echo "### .import: compress/mode"
+            for f in assets/models/*.import assets/textures/*.import; do
+              [ -f "$f" ] || continue
+              echo "== $f  совпадений: $(grep -c 'compress/mode' "$f" || true)"
+              grep -n 'compress/mode' "$f" | head -n 4 || true
+            done
+            echo
+            echo "### фрагмент _subresources одного GLB"
+            sed -n '/_subresources/,/^$/p' assets/models/soviet_entrance.glb.import 2>/dev/null | head -n 40 || true
+            echo
+            echo "### .ctex"
+            du -sh .godot/imported 2>/dev/null || true
+            ls -la .godot/imported 2>/dev/null | head -n 25 || true
+          } | tee textures.log
+
       - name: Самопроверка сцены (headless)
         run: |
           set -o pipefail
@@ -180,6 +198,7 @@ jobs:
             walktest.log
             export.log
             build/sign.log
+            textures.log
 
       - name: Самоотчёт (логи в репозиторий)
         if: always()
@@ -203,6 +222,10 @@ jobs:
             echo "## export.log (хвост)"
             echo '```'
             tail -n 120 export.log 2>/dev/null || echo "(нет файла)"
+            echo '```'
+            echo "## textures.log"
+            echo '```'
+            tail -n 80 textures.log 2>/dev/null || echo "(нет файла)"
             echo '```'
             echo "## walktest.log"
             head -n 22 walktest.log 2>/dev/null || echo "(нет файла)"

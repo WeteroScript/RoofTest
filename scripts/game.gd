@@ -270,7 +270,7 @@ func _handle_dev_args() -> void:
 
 func _run_selftest() -> void:
 	print("SELFTEST start")
-	city.build_all_towers()
+	await city.build_all_towers()
 	city.build_all_decor()
 	print("SELFTEST buildings=%d towers=%d" % [city.buildings.size(), city.towers.size()])
 	var ok := true
@@ -320,7 +320,7 @@ func _run_capture() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	print("CAPTURE dir=%s" % dir)
 
-	city.build_all_towers()
+	await city.build_all_towers()
 	city.build_all_decor()
 	if city.towers.is_empty():
 		print("CAPTURE нет башен")
@@ -481,7 +481,7 @@ func _door_debug(tgt: Node) -> void:
 func _run_walktest() -> void:
 	print("WALK start")
 	_walk_fail = 0
-	city.build_all_towers()
+	await city.build_all_towers()
 	city.build_all_decor()
 	await _wait_frames(4)
 	var tower: EntranceTower = city.towers[1]
