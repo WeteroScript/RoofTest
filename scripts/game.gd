@@ -102,6 +102,8 @@ func _handle_dev_args() -> void:
 		_run_selftest()
 	elif args.has("--capture"):
 		_run_capture()
+	elif args.has("--walktest"):
+		_run_walktest()
 
 
 func _run_selftest() -> void:
@@ -150,25 +152,31 @@ func _run_capture() -> void:
 	elev.target_floor = 5
 	elev.toggle_doors()
 
+	await get_tree().create_timer(1.4).timeout
+	var rz: float = tower.roof_z
 	var poses := [
-		{"n": "01_street", "p": Vector3(-682.5, 0.5, -748.0), "yaw": 0.0, "pitch": 3.0},
-		{"n": "02_entrance", "p": Vector3(-682.5, 0.6, -760.0), "yaw": 0.0, "pitch": 0.0},
-		{"n": "03_lobby", "p": _mp(tower, Vector3(0.0, -3.1, 0.0)), "yaw": 0.0, "pitch": 0.0},
-		{"n": "04_lift_landing", "p": _mp(tower, Vector3(-1.6, -2.6, 11.2)), "yaw": 0.0, "pitch": 0.0},
-		{"n": "05_cabin", "p": _mp(tower, Vector3(-1.6, -0.8, 11.24)), "yaw": 180.0, "pitch": 0.0},
-		{"n": "06_stairs", "p": _mp(tower, Vector3(0.5, 2.2, 11.2)), "yaw": 180.0, "pitch": -6.0},
-		{"n": "07_top_hatch", "p": _mp(tower, Vector3(0.6, 0.9, 22.4)), "yaw": 0.0, "pitch": 26.0},
-		{"n": "08_tech_floor", "p": _mp(tower, Vector3(1.5, 1.2, tower.roof_z + 0.02)), "yaw": 0.0, "pitch": -2.0},
-		{"n": "09_roof", "p": _mp(tower, Vector3(-1.2, 3.9, tower.roof_z + 0.02)), "yaw": 180.0, "pitch": 0.0},
-		{"n": "10_roof_air", "p": _mp(tower, Vector3(2.0, 9.0, tower.roof_z + 9.0)), "yaw": 12.0, "pitch": -38.0},
-		{"n": "11_building", "p": Vector3(-660.0, 34.0, -735.0), "yaw": 14.0, "pitch": -18.0},
-		{"n": "12_district", "p": Vector3(-640.0, 58.0, -700.0), "yaw": 20.0, "pitch": -28.0},
+		{"n": "01_street", "p": Vector3(-682.5, 0.5, -747.0), "target": Vector3(-682.5, 3.4, -763.0)},
+		{"n": "02_entrance", "p": Vector3(-682.5, 0.5, -756.5), "target": Vector3(-682.5, 2.0, -763.4)},
+		{"n": "03_lobby", "p": _mp(tower, Vector3(0.0, -3.1, 0.0)), "target": _mp(tower, Vector3(0.2, 0.6, 1.5))},
+		{"n": "04_lift_landing", "p": _mp(tower, Vector3(-1.6, -2.7, 11.2)), "target": _mp(tower, Vector3(-1.6, -1.9, 12.3))},
+		{"n": "05_cabin", "p": _mp(tower, Vector3(-1.6, -0.75, 11.24)), "target": _mp(tower, Vector3(-1.6, -1.75, 12.5))},
+		{"n": "06_stairs", "p": _mp(tower, Vector3(0.7, 2.3, 11.2)), "target": _mp(tower, Vector3(-0.4, -1.2, 13.2))},
+		{"n": "07_top_hatch", "p": _mp(tower, Vector3(0.5, 0.7, 22.4)), "target": _mp(tower, Vector3(1.5, 1.6, 24.9))},
+		{"n": "08_tech_floor", "p": _mp(tower, Vector3(1.5, 0.9, rz + 0.02)), "target": _mp(tower, Vector3(1.55, 2.9, rz + 1.3))},
+		{"n": "09_roof_house", "p": _mp(tower, Vector3(1.6, 4.8, rz + 0.02)), "target": _mp(tower, Vector3(1.6, 2.95, rz + 1.2))},
+		{"n": "10_roof", "p": _mp(tower, Vector3(-1.6, -4.2, rz + 0.02)), "target": _mp(tower, Vector3(-1.6, 6.0, rz + 0.5))},
+		{"n": "11_roof_air", "p": Vector3(-652.0, 44.0, -734.0), "target": Vector3(-676.0, 26.5, -772.0)},
+		{"n": "12_building", "p": Vector3(-702.0, 26.0, -729.0), "target": Vector3(-676.0, 14.0, -770.0)},
+		{"n": "13_district", "p": Vector3(-598.0, 72.0, -686.0), "target": Vector3(-680.0, 18.0, -792.0)},
 	]
 	for pose in poses:
 		player.frozen = true
 		player.global_position = pose.p
-		player.set_look(pose.yaw, pose.pitch)
 		player.velocity = Vector3.ZERO
+		var aim: Vector3 = (pose["target"] as Vector3) - (pose.p + Vector3.UP * Player.EYE_HEIGHT)
+		var yaw := rad_to_deg(atan2(-aim.x, -aim.z))
+		var pitch := rad_to_deg(atan2(aim.y, Vector2(aim.x, aim.z).length()))
+		player.set_look(yaw, pitch)
 		for i in range(8):
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
@@ -185,3 +193,181 @@ func _run_capture() -> void:
 
 func _mp(tower: EntranceTower, module_point: Vector3) -> Vector3:
 	return tower.global_transform * module_point
+
+## ---------------------------------------------------------------------------
+## Сквозная проверка геймплея: дверь подъезда -> лифт -> 9-й этаж -> люк ->
+## лестница -> тех-этаж -> дверь на кровлю -> кровля.
+## ---------------------------------------------------------------------------
+
+var _walk_fail := 0
+
+
+func _check(cond: bool, msg: String) -> void:
+	if cond:
+		print("WALK ok: %s" % msg)
+	else:
+		_walk_fail += 1
+		print("WALK FAIL: %s" % msg)
+
+
+func _wait_frames(n: int) -> void:
+	for i in range(n):
+		await get_tree().physics_frame
+
+
+func _wait_seconds(t: float) -> void:
+	await get_tree().create_timer(t).timeout
+
+
+func _place(p: Vector3, yaw: float, pitch: float) -> void:
+	player.frozen = false
+	player.velocity = Vector3.ZERO
+	player.global_position = p
+	player.set_look(yaw, pitch)
+
+
+func _collect_interactables(n: Node, out: Array) -> void:
+	if n is Interactable:
+		out.append(n)
+	for c in n.get_children():
+		_collect_interactables(c, out)
+
+
+func _pick_interactable(substr: String, near: Vector3, max_dist: float) -> Interactable:
+	var all: Array = []
+	_collect_interactables(self, all)
+	var needle := substr.to_lower()
+	var best: Interactable = null
+	var best_d := max_dist
+	for it in all:
+		var inter: Interactable = it
+		if not inter.enabled:
+			continue
+		if str(inter.get_prompt()).to_lower().find(needle) < 0:
+			continue
+		var d: float = inter.global_position.distance_to(near)
+		if d < best_d:
+			best_d = d
+			best = inter
+	return best
+
+
+func _ray_hit(from: Vector3, to: Vector3, mask: int) -> Dictionary:
+	var q := PhysicsRayQueryParameters3D.create(from, to)
+	q.collision_mask = mask
+	q.collide_with_areas = false
+	q.collide_with_bodies = true
+	return get_world_3d().direct_space_state.intersect_ray(q)
+
+
+func _on_roof(pos: Vector3) -> bool:
+	var hit := _ray_hit(pos + Vector3.UP * 4.0, pos + Vector3.DOWN * 8.0, 1)
+	if hit.is_empty():
+		return false
+	var y: float = (hit["position"] as Vector3).y
+	return absf(y - 26.71) < 0.30
+
+
+func _run_walktest() -> void:
+	print("WALK start")
+	_walk_fail = 0
+	await _wait_frames(4)
+	var tower: EntranceTower = city.towers[1]
+	var elev: Elevator = tower.elevator
+	var tower_p: Vector3 = tower.global_position
+
+	# --- 1. Дверь подъезда: наведение взглядом и открытие
+	_place(Vector3(-682.5, 0.55, -760.2), 0.0, 0.0)
+	await _wait_frames(6)
+	var tgt: Node = player.get_target()
+	var prompt := "" if tgt == null else str(tgt.get_prompt())
+	print("WALK street target=%s prompt=%s" % ["null" if tgt == null else str(tgt.name), prompt])
+	_check(prompt.to_lower().find("дверь подъезда") >= 0, "наведение на дверь подъезда")
+	var blocked_before: bool = not _ray_hit(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1).is_empty()
+	player.interact_now()
+	await _wait_seconds(1.2)
+	var door_open := _ray_hit(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1).is_empty()
+	_check(blocked_before, "дверь до открытия перекрывала проём")
+	_check(door_open, "после открытия проём свободен")
+
+	# --- 2. Вход в тамбур и кнопка вызова лифта
+	_place(Vector3(-682.5, 1.25, -764.6), 0.0, 0.0)
+	await _wait_frames(4)
+	var btn := _pick_interactable("вызвать лифт", tower_p + Vector3(0, 1.2, -1.0), 6.0)
+	_check(btn != null, "кнопка вызова лифта найдена")
+	if btn != null:
+		print("WALK button prompt=%s" % btn.get_prompt())
+		btn.use(player)
+	await _wait_frames(8)
+	_check(elev.doors_open, "лифт на 1-м этаже открыл двери")
+
+	# --- 3. Кабина и панель этажей
+	_place(Vector3(-684.1, 1.06, -766.4), 180.0, 0.0)
+	await _wait_frames(8)
+	_check(elev.is_in_cabin(player), "игрок внутри кабины")
+	var panel := _pick_interactable("панель лифта", tower_p + Vector3(-1.6, 3.2, 0.6), 4.0)
+	_check(panel != null, "панель этажей найдена")
+	if panel != null:
+		panel.use(player)
+		await _wait_frames(3)
+		_check(player.ui_mode, "панель этажей открылась")
+		elev.request_floor(9)
+		hud.close_lift_panel()
+	var y_before: float = player.global_position.y
+	var arrived := false
+	for i in range(1200):
+		await get_tree().physics_frame
+		if not elev.moving and elev.current_floor == 9:
+			arrived = true
+			break
+	_check(arrived, "лифт доехал до 9-го этажа")
+	await _wait_seconds(1.2)
+	var rise: float = player.global_position.y - y_before
+	print("WALK lift rise=%.2f y=%.2f" % [rise, player.global_position.y])
+	_check(rise > 20.0 and rise < 23.0, "игрок поднялся вместе с кабиной")
+	_check(elev.doors_open, "двери на 9-м этаже открыты")
+
+	# --- 4. Выход на площадку, люк
+	_place(tower.global_transform * Vector3(0.6, 0.7, 22.4), 0.0, 0.0)
+	await _wait_frames(6)
+	var hatch := _pick_interactable("люк", tower.global_transform * Vector3(1.5, 1.7, 24.9), 4.0)
+	_check(hatch != null, "люк найден")
+	if hatch != null:
+		print("WALK hatch prompt=%s" % hatch.get_prompt())
+		hatch.use(player)
+	await _wait_seconds(1.6)
+
+	# --- 5. Лестница: подъём на тех-этаж (проверяет проём в перекрытии и кровле)
+	_place(tower.global_transform * Vector3(1.5, 1.7, 22.45), 0.0, 0.0)
+	await _wait_frames(6)
+	_check(player.get("_ladder_contacts") > 0, "зона лестницы сработала")
+	Input.action_press("move_forward")
+	await _wait_seconds(2.6)
+	Input.action_release("move_forward")
+	await _wait_seconds(1.6)
+	var y_top: float = player.global_position.y
+	print("WALK ladder y=%.2f (пол тех-этажа %.2f)" % [y_top, tower.global_position.y + tower.roof_z])
+	_check(y_top > tower.global_position.y + tower.roof_z - 0.25, "игрок поднялся на тех-этаж")
+
+	# --- 6. Дверь на кровлю и выход на кровлю
+	var roof_door := _pick_interactable("кровлю", tower.global_transform * Vector3(1.57, 2.4, tower.roof_z + 1.0), 4.0)
+	_check(roof_door != null, "дверь на кровлю найдена")
+	if roof_door != null:
+		print("WALK roof door prompt=%s" % roof_door.get_prompt())
+		roof_door.use(player)
+	await _wait_seconds(1.4)
+	_place(tower.global_transform * Vector3(1.57, 2.1, tower.roof_z + 0.02), 0.0, 0.0)
+	await _wait_frames(4)
+	Input.action_press("move_forward")
+	await _wait_seconds(2.0)
+	Input.action_release("move_forward")
+	await _wait_seconds(0.8)
+	var on_roof_pos := player.global_position
+	print("WALK roof pos=%s on_roof=%s" % [str(on_roof_pos), str(_on_roof(on_roof_pos))])
+	_check(on_roof_pos.y > tower.global_position.y + tower.roof_z - 0.2, "игрок на поверхности кровли")
+	_check(_ray_hit(on_roof_pos + Vector3.UP * 3.0, on_roof_pos + Vector3.DOWN * 6.0, 1).size() > 0, "под игроком твёрдая кровля")
+
+	print("WALK failures=%d" % _walk_fail)
+	print("WALK done" if _walk_fail == 0 else "WALK FAILED")
+	await get_tree().process_frame
+	get_tree().quit(0 if _walk_fail == 0 else 1)

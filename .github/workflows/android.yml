@@ -113,6 +113,12 @@ jobs:
           timeout 600 "$GODOT_BIN" --headless --path . -- --selftest 2>&1 | tee selftest.log | tail -n 80
           grep -q "SELFTEST ok" selftest.log
 
+      - name: Сквозной тест геймплея (headless)
+        run: |
+          set -o pipefail
+          timeout 900 "$GODOT_BIN" --headless --path . --fixed-fps 60 -- --walktest 2>&1 | tee walktest.log | tail -n 120
+          grep -q "WALK done" walktest.log
+
       - name: Скриншоты (xvfb + llvmpipe)
         run: |
           set -o pipefail
@@ -141,6 +147,7 @@ jobs:
             build/*.apk
             ${{ runner.temp }}/captures/*.png
             selftest.log
+            walktest.log
             export.log
 
       - name: Самоотчёт (логи в репозиторий)
@@ -166,6 +173,8 @@ jobs:
             echo '```'
             tail -n 120 export.log 2>/dev/null || echo "(нет файла)"
             echo '```'
+            echo "## walktest.log (хвост)"
+            tail -n 90 walktest.log 2>/dev/null || echo "(нет файла)"
             echo "## capture.log (хвост)"
             echo '```'
             tail -n 80 capture.log 2>/dev/null || echo "(нет файла)"
