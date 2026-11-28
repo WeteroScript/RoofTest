@@ -299,12 +299,12 @@ func _run_walktest() -> void:
 	var prompt := "" if tgt == null else str(tgt.get_prompt())
 	print("WALK street target=%s prompt=%s" % ["null" if tgt == null else str(tgt.name), prompt])
 	_check(prompt.to_lower().find("дверь подъезда") >= 0, "наведение на дверь подъезда")
-	print("WALK door ray before=%s" % _ray_info(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1))
-	var blocked_before: bool = not _ray_hit(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1).is_empty()
+	print("WALK door ray before=%s" % _ray_info(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1))
+	var blocked_before: bool = not _ray_hit(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1).is_empty()
 	player.interact_now()
 	await _wait_seconds(1.2)
-	print("WALK door ray after=%s" % _ray_info(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1))
-	var door_open := _ray_hit(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1).is_empty()
+	print("WALK door ray after=%s" % _ray_info(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1))
+	var door_open := _ray_hit(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1).is_empty()
 	_check(blocked_before, "дверь до открытия перекрывала проём")
 	_check(door_open, "после открытия проём свободен")
 
@@ -394,7 +394,7 @@ func _run_walktest() -> void:
 	var roof_hinge := tower.model.get_node_or_null("RoofExitDoor")
 	if roof_hinge is HingeDoor:
 		_check((roof_hinge as HingeDoor).is_open, "дверь на кровлю открылась")
-	_place(tower.global_transform * Vector3(1.55, 2.40, tower.roof_z + 0.02), 0.0, 0.0)
+	_place(tower.global_transform * Vector3(1.55, 2.55, tower.roof_z + 0.02), 0.0, 0.0)
 	await _wait_frames(4)
 	Input.action_press("move_forward")
 	for i in range(6):
