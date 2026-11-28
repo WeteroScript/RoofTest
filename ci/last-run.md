@@ -1,7 +1,7 @@
 # Последний прогон CI
 
-- run: 46183008495 / arena/0697b059-rooftest
-- commit: f3d224c82059b795456b064e70b86c4669ccce75
+- run: 46183731167 / arena/0697b059-rooftest
+- commit: 93e31b965ac79919f4e4bedb566827b3eef8b71c
 
 ## import.log (хвост)
 ```
@@ -130,6 +130,9 @@ cannot connect to daemon at tcp:5037: Connection refused
 ```
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
+CITY door_cut_triangles=400
+ERROR: Parameter "static_body" is null.
+   at: create_trimesh_collision (scene/3d/mesh_instance_3d.cpp:252)
 SELFTEST start
 SELFTEST buildings=10 towers=4
 SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
@@ -146,18 +149,6 @@ SELFTEST ok
 (нет файла)
 ```
 ## walktest.log (хвост)
-WALK start
-WALK street target=@StaticBody3D@1241 prompt=Открыть дверь подъезда
-WALK ok: наведение на дверь подъезда
-WALK door ray before=/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Подъезды/Подъезды _ metal_dark/Подъезды _ metal_dark_col @ (-682.5, 1.9, -763.4225)
-WALK door ray after=/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Подъезды/Подъезды _ metal_dark/Подъезды _ metal_dark_col @ (-682.5, 1.9, -763.4225)
-WALK ok: дверь до открытия перекрывала проём
-WALK FAIL: после открытия проём свободен
-WALK ok: кнопка вызова лифта найдена
-WALK button prompt=Вызвать лифт (1 эт.) — Лифт на 1 этаже
-WALK ok: лифт на 1-м этаже открыл двери
-WALK ok: игрок внутри кабины
-WALK ok: панель этажей найдена
 WALK ok: панель этажей открылась
 WALK ok: лифт доехал до 9-го этажа
 WALK lift rise=22.40 y=23.88
@@ -226,15 +217,27 @@ WALK  mesh Кровельные надстройки _ metal_dark aabb=[P: (-699
 WALK  mesh Кровельные надстройки _ concrete aabb=[P: (-698.31, 26.555, -774.31), S: (46.62, 2.449999, 8.619995)]
 WALK  mesh Водостоки и коммуникации _ metal_light aabb=[P: (-704.24, 1.27, -776.75), S: (58.47998, 22.46, 13.5)]
 WALK  mesh Водостоки и коммуникации _ metal_dark aabb=[P: (-704.205, 0.7, -776.73), S: (58.41003, 26.0, 13.45996)]
+WALK climb t=0.3 y=24.36 contacts=1 on_floor=false cols=
+WALK climb t=0.6 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=0.9 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=1.2 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=1.5 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=1.8 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=2.1 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=2.4 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
+WALK climb t=2.7 y=24.96 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)] [/root/Game/City/House_9_1/Shell/soviet_9_floor/world/Основной корпус/Основной корпус _ concrete/Основной корпус _ concrete_col n=(-0.2, 0.0, -0.98) p=(-680.94, 26.4, -768.77)]
 WALK ladder y=24.96 (пол тех-этажа 26.71)
-WALK ladder pos=(-681.011, 24.96096, -769.1026) below=/root/Game/City/House_9_1/Tower_-7/model/TowerCollision @ (-681.011, 23.6, -769.1026)
+WALK ladder pos=(-681.0109, 24.96096, -769.1026) below=/root/Game/City/House_9_1/Tower_-7/model/TowerCollision @ (-681.0109, 23.6, -769.1026)
 WALK FAIL: игрок поднялся на тех-этаж
 WALK ok: дверь на кровлю найдена
 WALK roof door prompt=Выйти на кровлю
-WALK roof pos=(-680.93, 26.66063, -769.3741) on_roof=false
-WALK ok: игрок на поверхности кровли
+WALK ok: дверь на кровлю открылась
+WALK roof module_y=1.70 (стена будки 3.00)
+WALK FAIL: игрок вышел из будки на кровлю
+WALK roof pos=(-681.0, 26.40027, -769.05) on_roof=false
+WALK FAIL: игрок на поверхности кровли
 WALK ok: под игроком твёрдая кровля
-WALK failures=2
+WALK failures=4
 WALK FAILED
 ## capture.log (хвост)
 ```
