@@ -54,8 +54,22 @@ def image_kind(blob):
     return "unknown"
 
 
+def image_size(path):
+    res = subprocess.run(["identify", "-format", "%w %h", path], capture_output=True, text=True)
+    if res.returncode != 0:
+        return (0, 0)
+    parts = res.stdout.split()
+    if len(parts) != 2:
+        return (0, 0)
+    return (int(parts[0]), int(parts[1]))
+
+
 def resample(blob, max_side, kind):
-    """Пережать картинку через ImageMagick. Возвращает новые байты."""
+    """Пережать картинку через ImageMagick.
+
+    Дополнительно подрезаем размеры до кратности четырём: ETC2/ASTC
+    (VRAM-сжатие на телефоне) требует сторон, кратных 4.
+    """
     suffix = ".png" if kind == "png" else ".jpg"
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(tmp, "in" + suffix)
@@ -68,6 +82,15 @@ def resample(blob, max_side, kind):
         res = subprocess.run(cmd, capture_output=True)
         if res.returncode != 0 or not os.path.exists(dst):
             return None
+        w, h = image_size(dst)
+        cw, ch = max(4, w - w % 4), max(4, h - h % 4)
+        if cw != w or ch != h:
+            crop = os.path.join(tmp, "crop" + suffix)
+            subprocess.run(["convert", dst, "-gravity", "center",
+                            "-crop", f"{cw}x{ch}+0+0", "+repage", crop],
+                           capture_output=True)
+            if os.path.exists(crop):
+                dst = crop
         out = open(dst, "rb").read()
     return out if out else None
 

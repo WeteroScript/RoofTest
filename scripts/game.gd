@@ -116,7 +116,8 @@ func _describe_device() -> String:
 
 func _mark(text: String) -> void:
 	var video := int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) / 1048576
-	var line := "%d мс · %s · видео %d МБ" % [Time.get_ticks_msec(), text, video]
+	var ram := int(OS.get_static_memory_usage()) / 1048576
+	var line := "%d мс · %s · ОЗУ %d МБ · видео %d МБ" % [Time.get_ticks_msec(), text, ram, video]
 	print("BOOTLOG ", line)
 	_boot_tail.append(line)
 	if _boot_tail.size() > 3:
