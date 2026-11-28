@@ -10,7 +10,7 @@ const SPRINT_SPEED := 6.6
 const JUMP_SPEED := 5.2
 const CLIMB_SPEED := 2.4
 const GRAVITY := 18.0
-const EYE_HEIGHT := 1.62
+const EYE_HEIGHT := 1.58
 const REACH := 3.2
 
 var head: Node3D
@@ -43,8 +43,8 @@ func _ready() -> void:
 	slide_on_ceiling = true
 
 	var cap := CapsuleShape3D.new()
-	cap.radius = 0.34
-	cap.height = 1.78
+	cap.radius = 0.32
+	cap.height = 1.70
 	var col := CollisionShape3D.new()
 	col.shape = cap
 	col.position = Vector3(0, 0.89, 0)
