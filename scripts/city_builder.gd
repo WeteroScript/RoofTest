@@ -217,18 +217,27 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 	# надстройки — вырезаем колонну над каждым люком, иначе игрок не пролезет.
 	_cut_hatch_columns(inst, towers)
 
-	# Коллизия оболочки дома (кровля уже своя).
+	# Коллизия оболочки дома. «Основной корпус» — сплошная коробка без проёмов:
+	# она запечатывает вход и перекрытие над люком, поэтому коллизию ей не даём,
+	# фасад и парапет остаются как есть.
+	var skipped := 0
 	for mi2 in GUtil.collect_meshes(inst):
-		if mi2.visible:
-			mi2.create_trimesh_collision()
+		if not mi2.visible:
+			continue
+		var nm3 := GUtil.norm(str(mi2.name))
+		if nm3.find("основной корпус") >= 0:
+			skipped += 1
+			continue
+		if mi2.mesh == null or mi2.mesh.get_surface_count() == 0:
+			continue
+		mi2.create_trimesh_collision()
+	print("CITY solid_box_colliders_skipped=%d" % skipped)
 
 	# Входные двери подъездов.
 	for ex2 in entrances:
 		_make_entrance_doors(root, float(ex2))
 
 
-
-## Убрать из мешей оболочки геометрию родных входных дверей в проёмах подъездов.
 
 ## Расчистить колонну над люком в мешах оболочки (бетон перекрытия, надстройки).
 func _cut_hatch_columns(inst: Node3D, tower_list: Array) -> void:
@@ -238,7 +247,12 @@ func _cut_hatch_columns(inst: Node3D, tower_list: Array) -> void:
 		var tower: EntranceTower = t
 		var r: Rect2 = tower.get_roof_hole_rect()
 		var roof_world: float = tower.global_position.y + tower.roof_z
-		var c := Vector3(r.get_center().x, roof_world + 1.0, r.get_center().y)
+		var mid := Vector3(r.get_center().x, 0.0, r.get_center().y)
+		var root_node: Node3D = tower.get_parent() as Node3D
+		var c := mid
+		if root_node != null:
+			c = root_node.global_transform * mid
+		c = Vector3(c.x, roof_world + 1.0, c.z)
 		var world_box := AABB(c - Vector3(0.95, 1.45, 0.95), Vector3(1.90, 2.90, 1.90))
 		for m in meshes:
 			var mi: MeshInstance3D = m
