@@ -90,6 +90,8 @@ static func merge_items(parent: Node3D, items: Array) -> Node3D:
 			continue
 		var mi := MeshInstance3D.new()
 		mi.mesh = arr
+		# Слитые детали интерьера не отбрасывают тени: экономия на телефоне.
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		holder.add_child(mi)
 	return holder
 

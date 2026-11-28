@@ -107,6 +107,24 @@ jobs:
           set -o pipefail
           "$GODOT_BIN" --headless --path . --import 2>&1 | tee import.log | tail -n 60
 
+      - name: Сжатие текстур для телефона (Basis/ETC2)
+        run: |
+          set -o pipefail
+          # Текстуры должны лежать в памяти сжатыми: иначе телефон получает
+          # десятки мегабайт RGBA и умирает. Модели — Basis Universal,
+          # свои PNG — VRAM Compressed (ETC2/ASTC).
+          for f in assets/models/*.glb.import; do
+            [ -f "$f" ] || continue
+            sed -i 's|^gltf/embedded_image_handling=1|gltf/embedded_image_handling=2|' "$f"
+            echo "== $f: $(grep -c 'embedded_image_handling=2' "$f")"
+          done
+          for f in assets/textures/*.import; do
+            [ -f "$f" ] || continue
+            sed -i 's|^compress/mode=0|compress/mode=2|' "$f"
+            echo "== $f: $(grep -c 'compress/mode=2' "$f")"
+          done
+          timeout 900 "$GODOT_BIN" --headless --path . --import 2>&1 | tee -a import.log | tail -n 40
+
       - name: Аудит текстур (настройки импорта)
         run: |
           {
@@ -120,9 +138,12 @@ jobs:
             echo "### фрагмент _subresources одного GLB"
             sed -n '/_subresources/,/^$/p' assets/models/soviet_entrance.glb.import 2>/dev/null | head -n 40 || true
             echo
-            echo "### .ctex"
+            echo "### импортированные ресурсы"
+            ls -la .godot/ 2>/dev/null || true
             du -sh .godot/imported 2>/dev/null || true
-            ls -la .godot/imported 2>/dev/null | head -n 25 || true
+            ls -laS .godot/imported 2>/dev/null | head -n 20 || true
+            echo "### .import после правки"
+            grep -h 'embedded_image_handling\|compress/mode' assets/models/*.import assets/textures/*.import 2>/dev/null | sort | uniq -c
           } | tee textures.log
 
       - name: Самопроверка сцены (headless)
