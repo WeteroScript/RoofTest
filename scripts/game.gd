@@ -378,7 +378,16 @@ func _run_walktest() -> void:
 		print("WALK up ray off=%s -> %s" % [str(off), _ray_info(f, f + Vector3.UP * 6.0, 1)])
 	_column_report(up_from, "ladder")
 	Input.action_press("move_forward")
-	await _wait_seconds(2.6)
+	for step in range(9):
+		await _wait_seconds(0.3)
+		var cols := ""
+		for ci in range(player.get_slide_collision_count()):
+			var sc: KinematicCollision3D = player.get_slide_collision(ci)
+			var col_node: Object = sc.get_collider()
+			cols += " [%s n=%s p=%s]" % [str(sc.get_collider().get_path() if col_node is Node else col_node),
+					str(sc.get_normal().snapped(Vector3(0.01, 0.01, 0.01))), str(sc.get_position().snapped(Vector3(0.01, 0.01, 0.01)))]
+		print("WALK climb t=%.1f y=%.2f contacts=%d on_floor=%s cols=%s" % [0.3 * (step + 1),
+				player.global_position.y, player.get("_ladder_contacts"), str(player.is_on_floor()), cols])
 	Input.action_release("move_forward")
 	await _wait_seconds(1.6)
 	var y_top: float = player.global_position.y
@@ -393,13 +402,20 @@ func _run_walktest() -> void:
 	if roof_door != null:
 		print("WALK roof door prompt=%s" % roof_door.get_prompt())
 		roof_door.use(player)
-	await _wait_seconds(1.4)
-	_place(tower.global_transform * Vector3(1.57, 2.1, tower.roof_z + 0.02), 0.0, 0.0)
+	await _wait_seconds(1.6)
+	var roof_hinge := tower.model.get_node_or_null("RoofExitDoor")
+	if roof_hinge is HingeDoor:
+		_check((roof_hinge as HingeDoor).is_open, "дверь на кровлю открылась")
+	_place(tower.global_transform * Vector3(1.55, 2.45, tower.roof_z + 0.02), 0.0, 0.0)
 	await _wait_frames(4)
 	Input.action_press("move_forward")
-	await _wait_seconds(2.0)
+	for i in range(6):
+		await _wait_seconds(0.3)
 	Input.action_release("move_forward")
 	await _wait_seconds(0.8)
+	var module_y: float = tower.global_position.z - player.global_position.z
+	print("WALK roof module_y=%.2f (стена будки 3.00)" % module_y)
+	_check(module_y > 3.15, "игрок вышел из будки на кровлю")
 	var on_roof_pos := player.global_position
 	print("WALK roof pos=%s on_roof=%s" % [str(on_roof_pos), str(_on_roof(on_roof_pos))])
 	_check(on_roof_pos.y > tower.global_position.y + tower.roof_z - 0.2, "игрок на поверхности кровли")

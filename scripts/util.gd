@@ -220,3 +220,46 @@ static func cut_mesh_rects(mi: MeshInstance3D, rects: Array) -> int:
 		new_mesh.surface_set_material(0, mat)
 	mi.mesh = new_mesh
 	return removed
+
+## Вырезать треугольники, центр которых попадает в 3D-бокс (локальные координаты меша).
+static func cut_mesh_aabb(mi: MeshInstance3D, box_local: AABB) -> int:
+	if mi.mesh == null:
+		return 0
+	var old: Mesh = mi.mesh
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var mat: Material = old.surface_get_material(0) if old.get_surface_count() > 0 else null
+	if mat != null:
+		st.set_material(mat)
+	var removed := 0
+	for s in old.get_surface_count():
+		var arr: Array = old.surface_get_arrays(s)
+		if arr.size() < Mesh.ARRAY_MAX:
+			continue
+		var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+		var uvs: PackedVector2Array = PackedVector2Array()
+		if arr[Mesh.ARRAY_TEX_UV] != null:
+			uvs = arr[Mesh.ARRAY_TEX_UV]
+		var idx: PackedInt32Array = PackedInt32Array()
+		if arr[Mesh.ARRAY_INDEX] != null:
+			idx = arr[Mesh.ARRAY_INDEX]
+		var tri_count: int = (idx.size() / 3) if idx.size() > 0 else int(verts.size() / 3.0)
+		for t in tri_count:
+			var i0: int = idx[t * 3] if idx.size() > 0 else t * 3
+			var i1: int = idx[t * 3 + 1] if idx.size() > 0 else t * 3 + 1
+			var i2: int = idx[t * 3 + 2] if idx.size() > 0 else t * 3 + 2
+			var c: Vector3 = (verts[i0] + verts[i1] + verts[i2]) / 3.0
+			if box_local.has_point(c):
+				removed += 1
+				continue
+			for k in [i0, i1, i2]:
+				if normals.size() == verts.size():
+					st.set_normal(normals[k])
+				if uvs.size() == verts.size():
+					st.set_uv(uvs[k])
+				st.add_vertex(verts[k])
+	if removed == 0:
+		return 0
+	mi.mesh = st.commit()
+	return removed

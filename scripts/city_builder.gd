@@ -208,6 +208,11 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 	if roof_found:
 		_build_roof_slab(holder, roof_box, hole_rects)
 
+	# Вырезаем стальные полотна входных дверей оболочки — иначе они перекрывают
+	# проём, который открывают наши распашные двери.
+	if not entrances.is_empty():
+		_cut_door_openings(inst, root, entrances)
+
 	# Коллизия оболочки дома (кровля уже своя).
 	for mi2 in GUtil.collect_meshes(inst):
 		if mi2.visible:
@@ -216,6 +221,23 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 	# Входные двери подъездов.
 	for ex2 in entrances:
 		_make_entrance_doors(root, float(ex2))
+
+
+
+## Убрать из мешей оболочки геометрию родных входных дверей в проёмах подъездов.
+func _cut_door_openings(inst: Node3D, root: Node3D, entrances: Array) -> void:
+	var meshes: Array = GUtil.collect_meshes(inst)
+	var removed := 0
+	for ex in entrances:
+		var c: Vector3 = root.global_transform * Vector3(float(ex), 1.25, 6.5)
+		var world_box := AABB(c + Vector3(-0.86, -0.10, -0.50), Vector3(1.72, 2.30, 1.00))
+		for m in meshes:
+			var mi: MeshInstance3D = m
+			if mi.mesh == null:
+				continue
+			var local_box: AABB = mi.global_transform.affine_inverse() * world_box
+			removed += GUtil.cut_mesh_aabb(mi, local_box)
+	print("CITY door_cut_triangles=%d" % removed)
 
 
 func _make_entrance_doors(root: Node3D, ex: float) -> void:

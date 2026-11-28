@@ -25,6 +25,8 @@ var ui_mode := false                  # открыта панель лифта
 var frozen := false
 
 var _ladder_contacts := 0
+var _ladder_anchor := Vector3.ZERO
+var _has_anchor := false
 var _target: Node = null
 var _pitch := 0.0
 var _yaw := 0.0
@@ -85,6 +87,16 @@ func remove_ladder_contact() -> void:
 	_ladder_contacts = maxi(0, _ladder_contacts - 1)
 
 
+## Ось лестницы: игрока мягко «ведёт» к центру проёма, чтобы не заклинивало.
+func set_ladder_anchor(p: Vector3) -> void:
+	_ladder_anchor = p
+	_has_anchor = true
+
+
+func clear_ladder_anchor() -> void:
+	_has_anchor = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not ui_mode:
 		var mm := event as InputEventMouseMotion
@@ -121,6 +133,9 @@ func _physics_process(delta: float) -> void:
 
 	if _ladder_contacts > 0:
 		var climb_axis := -move_in.y
+		if _has_anchor:
+			var flat := Vector3(_ladder_anchor.x, global_position.y, _ladder_anchor.z) - global_position
+			global_position += flat.limit_length(3.0 * delta)
 		if absf(climb_axis) > 0.25:
 			var lateral: Vector3 = transform.basis * Vector3(move_in.x, 0.0, 0.0)
 			velocity = lateral * 1.4 + Vector3.UP * (signf(climb_axis) * CLIMB_SPEED)

@@ -403,11 +403,15 @@ func _build_ladder(top_floor_z: float) -> void:
 func _on_ladder_enter(b: Node) -> void:
 	if b.has_method("add_ladder_contact"):
 		b.add_ladder_contact()
+	if b.has_method("set_ladder_anchor"):
+		b.set_ladder_anchor(model.global_transform * Vector3(HATCH_X, HATCH_Y, 0.0))
 
 
 func _on_ladder_exit(b: Node) -> void:
 	if b.has_method("remove_ladder_contact"):
 		b.remove_ladder_contact()
+	if b.has_method("clear_ladder_anchor"):
+		b.clear_ladder_anchor()
 
 
 ## Будка выхода на кровлю (тех-этаж) + дверь на кровлю из модуля.
