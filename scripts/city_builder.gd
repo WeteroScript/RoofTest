@@ -307,6 +307,9 @@ func _build_playable_interior_inner(root: Node3D) -> void:
 	var skipped := 0
 	var made := 0
 	for mi2 in GUtil.collect_meshes(inst):
+		# между кадрами часть узлов могла быть освобождена нарезкой проёмов
+		if not is_instance_valid(mi2):
+			continue
 		if not mi2.visible:
 			continue
 		var nm3 := GUtil.norm(str(mi2.name))
