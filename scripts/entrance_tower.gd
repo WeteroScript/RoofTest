@@ -356,7 +356,7 @@ func _build_hatch(top_floor_z: float) -> void:
 	_hatch_lid = HingeDoor.new()
 	_hatch_lid.name = "Hatch"
 	_hatch_lid.axis = 0
-	_hatch_lid.open_angle_deg = -102.0
+	_hatch_lid.open_angle_deg = -92.0
 	_hatch_lid.open_prompt = "Открыть люк на тех-этаж"
 	_hatch_lid.close_prompt = "Закрыть люк"
 	_hatch_lid.use_box_size = Vector3(1.5, 1.5, 1.2)
@@ -374,7 +374,7 @@ func _build_hatch(top_floor_z: float) -> void:
 ## Вертикальная лестница от верхнего этажа до пола будки на кровле.
 func _build_ladder(top_floor_z: float) -> void:
 	var z_bottom: float = top_floor_z
-	var z_top: float = roof_z + 1.05
+	var z_top: float = roof_z + 0.45
 	var height: float = z_top - z_bottom
 	var steel := GUtil.mat("steel")
 	for x_off in [-0.22, 0.22]:
@@ -432,6 +432,14 @@ func _build_roof_house(door_items: Array, _top_floor_z: float) -> void:
 	var body := StaticBody3D.new()
 	body.name = "RoofHouse"
 	model.add_child(body)
+
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3((x0 + x1) * 0.5, (y0 + y1) * 0.5, roof_z + 2.15)
+	lamp.omni_range = 4.2
+	lamp.light_energy = 1.35
+	lamp.light_color = Color(1.0, 0.86, 0.68)
+	lamp.shadow_enabled = false
+	model.add_child(lamp)
 
 	# передняя стена (со стороны фасада)
 	_add_house_wall(body, Vector3((x0 + x1) * 0.5, y0 + 0.075, roof_z + h * 0.5),
