@@ -345,6 +345,17 @@ func _run_walktest() -> void:
 	_check(rise > 20.0 and rise < 23.0, "игрок поднялся вместе с кабиной")
 	_check(elev.doors_open, "двери на 9-м этаже открыты")
 
+	# --- 3b. Выход из кабины на площадку 9-го этажа
+	_place(tower.global_transform * Vector3(-1.6, -0.75, 22.44), 180.0, 0.0)
+	await _wait_frames(4)
+	Input.action_press("move_forward")
+	await _wait_seconds(1.3)
+	Input.action_release("move_forward")
+	await _wait_seconds(0.5)
+	print("WALK exit_cabin in_cabin=%s y=%.2f" % [str(elev.is_in_cabin(player)), player.global_position.y])
+	_check(not elev.is_in_cabin(player), "игрок вышел из кабины")
+	_check(absf(player.global_position.y - 23.6) < 0.3, "игрок стоит на площадке 9-го этажа")
+
 	# --- 4. Выход на площадку, люк
 	_place(tower.global_transform * Vector3(0.6, 0.7, 22.4), 0.0, 0.0)
 	await _wait_frames(6)
