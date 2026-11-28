@@ -373,20 +373,16 @@ func _run_walktest() -> void:
 	var up_from: Vector3 = tower.global_transform * Vector3(1.5, 1.7, 22.6)
 	print("WALK hatch hole rect=%s" % str(tower.get_roof_hole_rect()))
 	print("WALK up ray center=%s" % _ray_info(up_from, up_from + Vector3.UP * 6.0, 1))
-	for off in [Vector2(0.3, 0.0), Vector2(-0.3, 0.0), Vector2(0.0, 0.3), Vector2(0.0, -0.3)]:
-		var f: Vector3 = up_from + Vector3(off.x, 0.0, off.y)
-		print("WALK up ray off=%s -> %s" % [str(off), _ray_info(f, f + Vector3.UP * 6.0, 1)])
-	_column_report(up_from, "ladder")
 	Input.action_press("move_forward")
-	for step in range(9):
-		await _wait_seconds(0.3)
+	for step in range(5):
+		await _wait_seconds(0.6)
 		var cols := ""
 		for ci in range(player.get_slide_collision_count()):
 			var sc: KinematicCollision3D = player.get_slide_collision(ci)
 			var col_node: Object = sc.get_collider()
 			cols += " [%s n=%s p=%s]" % [str(sc.get_collider().get_path() if col_node is Node else col_node),
 					str(sc.get_normal().snapped(Vector3(0.01, 0.01, 0.01))), str(sc.get_position().snapped(Vector3(0.01, 0.01, 0.01)))]
-		print("WALK climb t=%.1f y=%.2f contacts=%d on_floor=%s cols=%s" % [0.3 * (step + 1),
+		print("WALK climb t=%.1f y=%.2f contacts=%d on_floor=%s cols=%s" % [0.6 * (step + 1),
 				player.global_position.y, player.get("_ladder_contacts"), str(player.is_on_floor()), cols])
 	Input.action_release("move_forward")
 	await _wait_seconds(1.6)
@@ -406,7 +402,7 @@ func _run_walktest() -> void:
 	var roof_hinge := tower.model.get_node_or_null("RoofExitDoor")
 	if roof_hinge is HingeDoor:
 		_check((roof_hinge as HingeDoor).is_open, "дверь на кровлю открылась")
-	_place(tower.global_transform * Vector3(1.55, 2.45, tower.roof_z + 0.02), 0.0, 0.0)
+	_place(tower.global_transform * Vector3(1.55, 2.40, tower.roof_z + 0.02), 0.0, 0.0)
 	await _wait_frames(4)
 	Input.action_press("move_forward")
 	for i in range(6):

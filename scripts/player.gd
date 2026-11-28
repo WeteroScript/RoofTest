@@ -133,10 +133,10 @@ func _physics_process(delta: float) -> void:
 
 	if _ladder_contacts > 0:
 		var climb_axis := -move_in.y
-		if _has_anchor:
-			var flat := Vector3(_ladder_anchor.x, global_position.y, _ladder_anchor.z) - global_position
-			global_position += flat.limit_length(3.0 * delta)
 		if absf(climb_axis) > 0.25:
+			if _has_anchor:
+				var flat := Vector3(_ladder_anchor.x, global_position.y, _ladder_anchor.z) - global_position
+				global_position += flat.limit_length(2.5 * delta)
 			var lateral: Vector3 = transform.basis * Vector3(move_in.x, 0.0, 0.0)
 			velocity = lateral * 1.4 + Vector3.UP * (signf(climb_axis) * CLIMB_SPEED)
 			if Input.is_action_just_pressed("jump"):

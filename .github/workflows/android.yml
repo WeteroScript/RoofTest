@@ -116,7 +116,7 @@ jobs:
       - name: Сквозной тест геймплея (headless)
         run: |
           set -o pipefail
-          timeout 900 "$GODOT_BIN" --headless --path . --fixed-fps 60 -- --walktest 2>&1 | tee walktest.log | tail -n 120
+          timeout 900 "$GODOT_BIN" --headless --path . --fixed-fps 60 -- --walktest 2>&1 | tee walktest.log | tail -n 220
           grep -q "WALK done" walktest.log
 
       - name: Скриншоты (xvfb + llvmpipe)
@@ -173,8 +173,10 @@ jobs:
             echo '```'
             tail -n 120 export.log 2>/dev/null || echo "(нет файла)"
             echo '```'
-            echo "## walktest.log (хвост)"
-            tail -n 90 walktest.log 2>/dev/null || echo "(нет файла)"
+            echo "## walktest.log"
+            head -n 22 walktest.log 2>/dev/null || echo "(нет файла)"
+            echo "..."
+            tail -n 60 walktest.log 2>/dev/null || true
             echo "## capture.log (хвост)"
             echo '```'
             tail -n 80 capture.log 2>/dev/null || echo "(нет файла)"

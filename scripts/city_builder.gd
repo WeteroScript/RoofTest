@@ -213,6 +213,10 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 	if not entrances.is_empty():
 		_cut_door_openings(inst, root, entrances)
 
+	# В оболочке под будкой выхода на кровлю остаётся бетон перекрытия и
+	# надстройки — вырезаем колонну над каждым люком, иначе игрок не пролезет.
+	_cut_hatch_columns(inst, towers)
+
 	# Коллизия оболочки дома (кровля уже своя).
 	for mi2 in GUtil.collect_meshes(inst):
 		if mi2.visible:
@@ -225,6 +229,26 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 
 
 ## Убрать из мешей оболочки геометрию родных входных дверей в проёмах подъездов.
+
+## Расчистить колонну над люком в мешах оболочки (бетон перекрытия, надстройки).
+func _cut_hatch_columns(inst: Node3D, tower_list: Array) -> void:
+	var meshes: Array = GUtil.collect_meshes(inst)
+	var removed := 0
+	for t in tower_list:
+		var tower: EntranceTower = t
+		var r: Rect2 = tower.get_roof_hole_rect()
+		var roof_world: float = tower.global_position.y + tower.roof_z
+		var c := Vector3(r.get_center().x, roof_world + 1.0, r.get_center().y)
+		var world_box := AABB(c - Vector3(0.95, 1.45, 0.95), Vector3(1.90, 2.90, 1.90))
+		for m in meshes:
+			var mi: MeshInstance3D = m
+			if mi.mesh == null:
+				continue
+			var local_box: AABB = mi.global_transform.affine_inverse() * world_box
+			removed += GUtil.cut_mesh_aabb(mi, local_box)
+	print("CITY hatch_cut_triangles=%d" % removed)
+
+
 func _cut_door_openings(inst: Node3D, root: Node3D, entrances: Array) -> void:
 	var meshes: Array = GUtil.collect_meshes(inst)
 	var removed := 0
