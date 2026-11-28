@@ -347,7 +347,7 @@ func _cut_hatch_columns(inst: Node3D, tower_list: Array) -> void:
 		var world_box := AABB(c - Vector3(0.95, 1.45, 0.95), Vector3(1.90, 2.90, 1.90))
 		for m in meshes:
 			var mi: MeshInstance3D = m
-			if mi.mesh == null:
+			if not is_instance_valid(mi) or mi.mesh == null:
 				continue
 			var local_box: AABB = mi.global_transform.affine_inverse() * world_box
 			removed += GUtil.cut_mesh_aabb(mi, local_box)
@@ -362,7 +362,7 @@ func _cut_door_openings(inst: Node3D, root: Node3D, entrances: Array) -> void:
 		var world_box := AABB(c + Vector3(-0.86, -0.10, -0.50), Vector3(1.72, 2.30, 1.00))
 		for m in meshes:
 			var mi: MeshInstance3D = m
-			if mi.mesh == null:
+			if not is_instance_valid(mi) or mi.mesh == null:
 				continue
 			var local_box: AABB = mi.global_transform.affine_inverse() * world_box
 			removed += GUtil.cut_mesh_aabb(mi, local_box)
