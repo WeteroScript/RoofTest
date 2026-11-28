@@ -369,6 +369,18 @@ func _column_report(center: Vector3, label: String) -> void:
 			print("WALK  mesh %s aabb=%s" % [str(mi.name), str(ab)])
 
 
+func _door_debug(tgt: Node) -> void:
+	var hd: Node = tgt.get_parent()
+	if hd == null:
+		print("WALK door dbg нет родителя")
+		return
+	var leaf: Node3D = hd.get("leaf") as Node3D
+	print("WALK door dbg is_open=%s busy=%s anim=%.2f leaf_ry=%.3f in_tree=%s processing=%s" % [
+			str(hd.get("is_open")), str(hd.get("_busy")), float(hd.get("anim_time")),
+			leaf.rotation.y if leaf != null else 0.0,
+			str(hd.is_inside_tree()), str(hd.is_processing())])
+
+
 func _run_walktest() -> void:
 	print("WALK start")
 	_walk_fail = 0
@@ -387,8 +399,12 @@ func _run_walktest() -> void:
 	_check(prompt.to_lower().find("дверь подъезда") >= 0, "наведение на дверь подъезда")
 	print("WALK door ray before=%s" % _ray_info(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1))
 	var blocked_before: bool = not _ray_hit(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1).is_empty()
+	print("WALK door pre-use ui_mode=%s target=%s" % [str(player.ui_mode), str(tgt.get_path())])
 	player.interact_now()
+	await _wait_frames(3)
+	_door_debug(tgt)
 	await _wait_seconds(1.2)
+	_door_debug(tgt)
 	print("WALK door ray after=%s" % _ray_info(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1))
 	var door_open := _ray_hit(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1).is_empty()
 	_check(blocked_before, "дверь до открытия перекрывала проём")
