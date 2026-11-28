@@ -115,12 +115,11 @@ jobs:
           # свои PNG — VRAM Compressed (ETC2/ASTC).
           # glTF при импорте выгружает встроенные картинки в assets/models/*.png —
           # их и сжимаем (VRAM Compressed = ETC2/ASTC, в 4 раза меньше памяти),
-          # мипмапы выключаем: NPOT-мипмапы на части мобильных драйверов валятся.
+          # Мипмапы оставляем: без них текстуры «шумят» в движении.
           n_glb=0
           for f in assets/models/*.png.import; do
             [ -f "$f" ] || continue
             sed -i 's|^compress/mode=0|compress/mode=2|' "$f"
-            sed -i 's|^mipmaps/generate=true|mipmaps/generate=false|' "$f"
             n_glb=$((n_glb + 1))
           done
           echo "текстур моделей сжато: $n_glb"
@@ -128,7 +127,6 @@ jobs:
           for f in assets/textures/*.import; do
             [ -f "$f" ] || continue
             sed -i 's|^compress/mode=0|compress/mode=2|' "$f"
-            sed -i 's|^mipmaps/generate=true|mipmaps/generate=false|' "$f"
             n_png=$((n_png + 1))
           done
           echo "своих текстур сжато: $n_png"
