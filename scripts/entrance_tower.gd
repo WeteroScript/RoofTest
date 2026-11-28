@@ -230,6 +230,14 @@ func _build_cabin(cabin_items: Array) -> void:
 	panel.used.connect(_on_cabin_panel_used)
 	cabin.add_child(panel)
 
+	var cabin_lamp := OmniLight3D.new()
+	cabin_lamp.position = Vector3(-1.6, -0.8, 2.15)
+	cabin_lamp.omni_range = 3.2
+	cabin_lamp.light_energy = 1.0
+	cabin_lamp.light_color = Color(1.0, 0.92, 0.8)
+	cabin_lamp.shadow_enabled = false
+	cabin.add_child(cabin_lamp)
+
 	elevator.cabin = cabin
 	elevator.current_floor = 1
 	elevator.target_floor = 1
@@ -492,6 +500,23 @@ func _add_house_wall(body: StaticBody3D, center: Vector3, size: Vector3, mat: Ma
 
 ## Кнопки вызова лифта на каждой площадке.
 func _build_panels() -> void:
+	# Светильники на площадках: без теней, чтобы не грузить мобильный GPU.
+	for f in range(1, floors + 1):
+		var lz: float = FLOOR_H * float(f - 1) + 2.35
+		var lamp := OmniLight3D.new()
+		lamp.position = Vector3(-0.4, -2.9, lz)
+		lamp.omni_range = 6.0
+		lamp.light_energy = 1.25
+		lamp.light_color = Color(1.0, 0.88, 0.72)
+		lamp.shadow_enabled = false
+		model.add_child(lamp)
+		var lamp2 := OmniLight3D.new()
+		lamp2.position = Vector3(1.6, 1.9, lz - 1.2)
+		lamp2.omni_range = 4.5
+		lamp2.light_energy = 0.55
+		lamp2.light_color = Color(1.0, 0.85, 0.7)
+		lamp2.shadow_enabled = false
+		model.add_child(lamp2)
 	for f in range(1, floors + 1):
 		var z: float = FLOOR_H * float(f - 1)
 		var it := Interactable.create_box(Vector3(-0.60, -2.30, z + 1.15),

@@ -138,24 +138,38 @@ func _run_capture() -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
 	print("CAPTURE dir=%s" % dir)
 
-	# Дом №2 (играбельный): центр площадки в мире (-675, 0, -770),
-	# фасад на z = -763.5, подъезды по X: -697.5, -682.5, -667.5, -652.5.
+	if city.towers.is_empty():
+		print("CAPTURE нет башен")
+		get_tree().quit(1)
+		return
+	var tower: EntranceTower = city.towers[1]
+	var elev := tower.elevator
+	# Ставим лифт на 5-й этаж и открываем двери, чтобы проверить шахту.
+	elev.cabin.position.z = elev.level_z(5) + Elevator.CABIN_OFFSET
+	elev.current_floor = 5
+	elev.target_floor = 5
+	elev.toggle_doors()
+
 	var poses := [
-		{"n": "01_street", "p": Vector3(-682.5, 2.2, -748.0), "yaw": 0.0, "pitch": 2.0},
-		{"n": "02_entrance", "p": Vector3(-682.5, 2.2, -761.0), "yaw": 0.0, "pitch": 0.0},
-		{"n": "03_lobby", "p": Vector3(-682.5, 1.45, -764.6), "yaw": 0.0, "pitch": 0.0},
-		{"n": "04_cabin", "p": Vector3(-684.1, 1.55, -766.4), "yaw": 175.0, "pitch": 0.0},
-		{"n": "05_floor5", "p": Vector3(-682.5, 13.6, -769.4), "yaw": 180.0, "pitch": -4.0},
-		{"n": "06_roof", "p": Vector3(-682.5, 28.3, -773.2), "yaw": 180.0, "pitch": -6.0},
-		{"n": "07_roof_wide", "p": Vector3(-660.0, 34.0, -735.0), "yaw": 14.0, "pitch": -18.0},
-		{"n": "08_district", "p": Vector3(-640.0, 58.0, -700.0), "yaw": 20.0, "pitch": -28.0},
+		{"n": "01_street", "p": Vector3(-682.5, 0.5, -748.0), "yaw": 0.0, "pitch": 3.0},
+		{"n": "02_entrance", "p": Vector3(-682.5, 0.6, -760.0), "yaw": 0.0, "pitch": 0.0},
+		{"n": "03_lobby", "p": _mp(tower, Vector3(0.0, -3.1, 0.0)), "yaw": 0.0, "pitch": 0.0},
+		{"n": "04_lift_landing", "p": _mp(tower, Vector3(-1.6, -2.6, 11.2)), "yaw": 0.0, "pitch": 0.0},
+		{"n": "05_cabin", "p": _mp(tower, Vector3(-1.6, -0.8, 11.24)), "yaw": 180.0, "pitch": 0.0},
+		{"n": "06_stairs", "p": _mp(tower, Vector3(0.5, 2.2, 11.2)), "yaw": 180.0, "pitch": -6.0},
+		{"n": "07_top_hatch", "p": _mp(tower, Vector3(0.6, 0.9, 22.4)), "yaw": 0.0, "pitch": 26.0},
+		{"n": "08_tech_floor", "p": _mp(tower, Vector3(1.5, 1.2, tower.roof_z + 0.02)), "yaw": 0.0, "pitch": -2.0},
+		{"n": "09_roof", "p": _mp(tower, Vector3(-1.2, 3.9, tower.roof_z + 0.02)), "yaw": 180.0, "pitch": 0.0},
+		{"n": "10_roof_air", "p": _mp(tower, Vector3(2.0, 9.0, tower.roof_z + 9.0)), "yaw": 12.0, "pitch": -38.0},
+		{"n": "11_building", "p": Vector3(-660.0, 34.0, -735.0), "yaw": 14.0, "pitch": -18.0},
+		{"n": "12_district", "p": Vector3(-640.0, 58.0, -700.0), "yaw": 20.0, "pitch": -28.0},
 	]
 	for pose in poses:
 		player.frozen = true
 		player.global_position = pose.p
 		player.set_look(pose.yaw, pose.pitch)
 		player.velocity = Vector3.ZERO
-		for i in range(6):
+		for i in range(8):
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var img: Image = get_viewport().get_texture().get_image()
@@ -167,3 +181,7 @@ func _run_capture() -> void:
 	print("CAPTURE done")
 	await get_tree().process_frame
 	get_tree().quit(0)
+
+
+func _mp(tower: EntranceTower, module_point: Vector3) -> Vector3:
+	return tower.global_transform * module_point

@@ -290,12 +290,13 @@ func _build_roof_slab(holder: Node3D, box: AABB, holes: Array) -> void:
 		var r: Rect2 = h
 		hole_y0 = minf(hole_y0, r.position.y)
 		hole_y1 = maxf(hole_y1, r.end.y)
+	var zc: float = top - thickness * 0.5
 	for s in 2:
 		var y0: float = y_min if s == 0 else hole_y1
 		var y1: float = hole_y0 if s == 0 else y_max
 		if y1 - y0 > 0.01:
-			_add_roof_piece(body, Vector3(box.position.x, y0, top - thickness * 0.5),
-					Vector3(box.size.x, y1 - y0, thickness), mat, box.get_center().x)
+			_add_roof_piece(body, Vector3(box.get_center().x, (y0 + y1) * 0.5, zc),
+					Vector3(box.size.x, y1 - y0, thickness), mat)
 	# средняя полоса — куски между проёмами
 	var xs: Array = [box.position.x]
 	for h in holes:
@@ -308,11 +309,11 @@ func _build_roof_slab(holder: Node3D, box: AABB, holes: Array) -> void:
 		var x0: float = xs[i]
 		var x1: float = xs[i + 1]
 		if x1 - x0 > 0.01:
-			_add_roof_piece(body, Vector3(x0, hole_y0, top - thickness * 0.5),
-					Vector3(x1 - x0, hole_y1 - hole_y0, thickness), mat, (x0 + x1) * 0.5)
+			_add_roof_piece(body, Vector3((x0 + x1) * 0.5, (hole_y0 + hole_y1) * 0.5, zc),
+					Vector3(x1 - x0, hole_y1 - hole_y0, thickness), mat)
 
 
-func _add_roof_piece(body: StaticBody3D, pos: Vector3, size: Vector3, mat: Material, _cx: float) -> void:
+func _add_roof_piece(body: StaticBody3D, pos: Vector3, size: Vector3, mat: Material) -> void:
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = size
