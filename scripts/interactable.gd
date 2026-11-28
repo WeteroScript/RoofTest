@@ -35,4 +35,5 @@ func get_prompt() -> String:
 func use(player: Node) -> void:
 	if not enabled:
 		return
+	Sfx.play_3d(self, "click", global_position, -14.0, randf_range(0.95, 1.06), 8.0)
 	used.emit(player)

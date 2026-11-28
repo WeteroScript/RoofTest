@@ -25,6 +25,9 @@ var ui_mode := false                  # открыта панель лифта
 var frozen := false
 
 var _ladder_contacts := 0
+var _step_acc := 0.0
+var _bob_phase := 0.0
+var _bob := 0.0
 var _ladder_anchor := Vector3.ZERO
 var _has_anchor := false
 var _ladder_exit := Vector3.ZERO
@@ -189,6 +192,33 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_update_target()
+	_update_footsteps(delta, speed)
+
+
+## Шаги и лёгкое покачивание камеры при ходьбе.
+func _update_footsteps(delta: float, speed: float) -> void:
+	var horiz := Vector2(velocity.x, velocity.z).length()
+	if not is_on_floor() or horiz < 0.9:
+		_step_acc = maxf(0.0, _step_acc - delta * 0.4)
+		_bob = lerpf(_bob, 0.0, clampf(delta * 8.0, 0.0, 1.0))
+		if head != null:
+			head.position.y = EYE_HEIGHT + _bob
+		return
+	_bob_phase += delta * horiz * 1.9
+	_bob = lerpf(_bob, sin(_bob_phase * TAU * 0.5) * 0.022, clampf(delta * 10.0, 0.0, 1.0))
+	if head != null:
+		head.position.y = EYE_HEIGHT + _bob
+	_step_acc += horiz * delta
+	var stride := 0.62 if speed < WALK_SPEED * 1.15 else 0.78
+	if _step_acc >= stride:
+		_step_acc = 0.0
+		Sfx.play_3d(self, "step_%d" % (randi() % 3 + 1), global_position,
+				-13.0 if not _indoors() else -9.0, randf_range(0.9, 1.12), 16.0, 6.0)
+
+
+## Грубая оценка «внутри помещения»: под перекрытием первого этажа.
+func _indoors() -> bool:
+	return global_position.y > 1.8 and global_position.y < 3.2
 
 
 func _update_target() -> void:

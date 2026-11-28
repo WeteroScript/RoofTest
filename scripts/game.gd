@@ -38,9 +38,21 @@ func _ready() -> void:
 	if not hud.touch_mode:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+	_setup_ambience()
+
 	hud.show_message("Двор советского района. Подойди к подъезду, открой дверь, вызови лифт.\nНа верхнем этаже — люк на тех-этаж, из него дверь на кровлю.", 9.0)
 
 	_handle_dev_args()
+
+
+func _setup_ambience() -> void:
+	var amb := AudioStreamPlayer.new()
+	amb.name = "Ambience"
+	amb.stream = Sfx.loop_stream("ambience_city")
+	amb.volume_db = -20.0
+	add_child(amb)
+	if amb.stream != null:
+		amb.play()
 
 
 func _on_look_delta(rel: Vector2) -> void:
@@ -124,6 +136,22 @@ func _run_selftest() -> void:
 		if tower.elevator.floors != 9:
 			ok = false
 	print("SELFTEST roof_cut=%s" % str(city.stats.get("roof_triangles_cut", 0)))
+	var snd_names := ["step_1", "step_2", "step_3", "door_creak", "door_slam", "lift_ding",
+			"lift_motor", "lift_slide", "hatch_clang", "click", "ambience_city"]
+	var snd_ok := 0
+	for nm in snd_names:
+		if Sfx.stream(nm) != null:
+			snd_ok += 1
+	print("SELFTEST audio=%d/%d" % [snd_ok, snd_names.size()])
+	if snd_ok != snd_names.size():
+		push_error("SELFTEST: не все звуки импортированы")
+		ok = false
+	var amb := Sfx.loop_stream("ambience_city") as AudioStreamWAV
+	if amb == null or amb.loop_mode != AudioStreamWAV.LOOP_FORWARD or amb.loop_end <= 0:
+		push_error("SELFTEST: эмбиент не зацикливается")
+		ok = false
+	else:
+		print("SELFTEST ambience_loop end=%d" % amb.loop_end)
 	print("SELFTEST spawn=%s" % str(city.spawn_position))
 	print("SELFTEST args=%s" % str(OS.get_cmdline_args()))
 	print("SELFTEST ok" if ok else "SELFTEST FAILED")

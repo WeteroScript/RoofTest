@@ -20,6 +20,9 @@ var use_box_size := Vector3(1.4, 2.2, 1.4)
 var use_box_center := Vector3.ZERO
 var interactable: Interactable
 var sound_volume_db := -8.0
+var open_sound := "door_creak"
+var close_sound := "door_slam"
+var sound_pitch := 1.0
 
 var _items: Array = []
 var _busy := false
@@ -84,6 +87,9 @@ func set_open(value: bool, instant: bool = false) -> void:
 		state_changed.emit(is_open)
 		return
 	_busy = true
+	var snd := open_sound if value else close_sound
+	Sfx.play_3d(self, snd, global_position, sound_volume_db,
+			sound_pitch * randf_range(0.94, 1.07), 22.0)
 	var from: float = _current_angle()
 	_tween = create_tween()
 	_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)

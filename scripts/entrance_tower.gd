@@ -359,6 +359,10 @@ func _build_hatch(top_floor_z: float) -> void:
 	_hatch_lid.open_angle_deg = -92.0
 	_hatch_lid.open_prompt = "Открыть люк на тех-этаж"
 	_hatch_lid.close_prompt = "Закрыть люк"
+	_hatch_lid.open_sound = "hatch_clang"
+	_hatch_lid.close_sound = "hatch_clang"
+	_hatch_lid.sound_volume_db = -5.0
+	_hatch_lid.sound_pitch = 0.85
 	_hatch_lid.use_box_size = Vector3(1.5, 1.5, 1.2)
 	_hatch_lid.use_box_center = Vector3(0, 0, 0.15)
 	_hatch_lid.position = Vector3(HATCH_X, HATCH_Y + HATCH_SIZE * 0.5, zc)
@@ -489,6 +493,10 @@ func _build_roof_house(door_items: Array, _top_floor_z: float) -> void:
 	_roof_exit_door.open_angle_deg = 92.0
 	_roof_exit_door.open_prompt = "Выйти на кровлю"
 	_roof_exit_door.close_prompt = "Закрыть дверь на кровлю"
+	_roof_exit_door.open_sound = "door_creak"
+	_roof_exit_door.close_sound = "door_slam"
+	_roof_exit_door.sound_pitch = 0.82
+	_roof_exit_door.sound_volume_db = -5.0
 	_roof_exit_door.use_box_size = Vector3(1.3, 1.2, 2.1)
 	_roof_exit_door.use_box_center = Vector3(0.55, -0.44, 1.15)
 	_roof_exit_door.position = Vector3(1.02, 2.79, roof_z)

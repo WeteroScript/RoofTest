@@ -24,6 +24,7 @@ var player: Node3D = null
 var hud: Node = null
 
 var _doors: Dictionary = {}
+var _motor: AudioStreamPlayer3D = null
 var _up_dir := Vector3.UP
 var _last_cabin_z := 0.0
 
@@ -42,6 +43,7 @@ func add_landing_doors(floor_index: int, left: Node3D, right: Node3D, blocker: C
 
 
 func _physics_process(delta: float) -> void:
+	_update_motor()
 	if moving:
 		var target_z: float = level_z(target_floor) + CABIN_OFFSET
 		var diff: float = target_z - cabin.position.z
@@ -52,6 +54,8 @@ func _physics_process(delta: float) -> void:
 			_apply_carry(0.0)
 			current_floor = target_floor
 			arrived.emit(current_floor)
+			Sfx.play_3d(self, "lift_ding", cabin.global_position if cabin != null else global_position,
+					-8.0, 1.0, 30.0, 10.0)
 			_open_doors(current_floor)
 			state_changed.emit()
 		else:
@@ -60,6 +64,21 @@ func _physics_process(delta: float) -> void:
 			_apply_carry(d)
 	else:
 		_last_cabin_z = cabin.position.z
+
+
+## Гул привода, пока кабина едет.
+func _update_motor() -> void:
+	if cabin == null:
+		return
+	if _motor == null:
+		_motor = Sfx.make_loop(cabin, "lift_motor", -17.0)
+		_motor.position = Vector3(0, 0, 1.0)
+	if _motor.stream == null:
+		return
+	if moving and not _motor.playing:
+		_motor.play()
+	elif not moving and _motor.playing:
+		_motor.stop()
 
 
 func _apply_carry(d: float) -> void:
@@ -121,6 +140,8 @@ func _open_doors(floor_index: int) -> void:
 	if d == null:
 		return
 	doors_open = true
+	Sfx.play_3d(self, "lift_slide", cabin.global_position if cabin != null else global_position,
+			-12.0, 1.0, 24.0, 8.0)
 	var blocker: CollisionShape3D = d.blocker
 	if blocker != null:
 		blocker.set_deferred("disabled", true)
