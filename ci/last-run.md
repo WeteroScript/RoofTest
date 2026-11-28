@@ -1,10 +1,11 @@
 # Последний прогон CI
 
-- run: 46196275343 / arena/0697b059-rooftest
-- commit: a52b5ace6a18e288db5c6282940cadf8030483ae
+- run: 46196907350 / arena/0697b059-rooftest
+- commit: b9362bdd4a354ffd330f233ef233fd01bbc5b8ac
 
 ## import.log (хвост)
 ```
+	_update_scan_actions: step 13: soviet_12_floor.glb
 	_update_scan_actions: step 14: soviet_16_floor.glb
 	_update_scan_actions: step 15: soviet_entrance.glb
 	_update_scan_actions: step 16: aged_concrete_basecolor.png
@@ -57,7 +58,6 @@ reimport: begin: (Re)Importing Assets steps: 25
 	reimport: step 10: roof_membrane_normal.png
 	reimport: step 11: roof_membrane_basecolor.png
 	reimport: step 12: painted_old_steel_normal.png
-	reimport: step 13: painted_old_steel_basecolor.png
 	reimport: step 14: old_green_door_paint_normal.png
 	reimport: step 15: old_green_door_paint_basecolor.png
 	reimport: step 16: aged_concrete_normal.png
@@ -133,7 +133,7 @@ Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 CITY door_cut_triangles=400
 CITY hatch_cut_triangles=12
 CITY solid_box_colliders_skipped=1 colliders=40
-BOOT done ms=2810 towers_built=1
+BOOT done ms=2650 towers_built=1
 SELFTEST start
 SELFTEST buildings=10 towers=4
 SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
@@ -146,8 +146,6 @@ SELFTEST ambience_loop end=35704
 SELFTEST spawn=(-682.5, 1.6, -750.0)
 SELFTEST args=[]
 SELFTEST ok
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-     at: cleanup (core/object/object.cpp:2378)
 ```
 ## export.log (хвост)
 ```
@@ -159,11 +157,14 @@ Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 CITY door_cut_triangles=400
 CITY hatch_cut_triangles=12
 CITY solid_box_colliders_skipped=1 colliders=40
-BOOT done ms=2781 towers_built=1
+BOOT done ms=2638 towers_built=1
 WALK start
 WALK street target=@StaticBody3D@81 prompt=Открыть дверь подъезда
 WALK ok: наведение на дверь подъезда
 WALK door ray before=/root/Game/City/House_9_1/EntranceDoor_L_-7/leaf/@StaticBody3D@73 @ (-683.0, 1.9, -763.455)
+WALK door pre-use ui_mode=false target=/root/Game/City/House_9_1/EntranceDoor_R_-7/@StaticBody3D@81
+WALK door dbg is_open=true busy=true anim=0.85 leaf_ry=-0.276 in_tree=true processing=false
+WALK door dbg is_open=true busy=false anim=0.85 leaf_ry=-1.658 in_tree=true processing=false
 WALK door ray after=/root/Game/City/House_9_1/EntranceDoor_L_-7/leaf/@StaticBody3D@73 @ (-683.0, 1.9, -763.455)
 WALK ok: дверь до открытия перекрывала проём
 WALK FAIL: после открытия проём свободен
@@ -173,20 +174,20 @@ WALK ok: лифт на 1-м этаже открыл двери
 WALK ok: игрок внутри кабины
 WALK ok: панель этажей найдена
 WALK ok: панель этажей открылась
-WALK ok: лифт доехал до 9-го этажа
-WALK lift rise=22.40 y=23.56
-WALK ok: игрок поднялся вместе с кабиной
 ...
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
 CITY door_cut_triangles=400
 CITY hatch_cut_triangles=12
 CITY solid_box_colliders_skipped=1 colliders=40
-BOOT done ms=2781 towers_built=1
+BOOT done ms=2638 towers_built=1
 WALK start
 WALK street target=@StaticBody3D@81 prompt=Открыть дверь подъезда
 WALK ok: наведение на дверь подъезда
 WALK door ray before=/root/Game/City/House_9_1/EntranceDoor_L_-7/leaf/@StaticBody3D@73 @ (-683.0, 1.9, -763.455)
+WALK door pre-use ui_mode=false target=/root/Game/City/House_9_1/EntranceDoor_R_-7/@StaticBody3D@81
+WALK door dbg is_open=true busy=true anim=0.85 leaf_ry=-0.276 in_tree=true processing=false
+WALK door dbg is_open=true busy=false anim=0.85 leaf_ry=-1.658 in_tree=true processing=false
 WALK door ray after=/root/Game/City/House_9_1/EntranceDoor_L_-7/leaf/@StaticBody3D@73 @ (-683.0, 1.9, -763.455)
 WALK ok: дверь до открытия перекрывала проём
 WALK FAIL: после открытия проём свободен
