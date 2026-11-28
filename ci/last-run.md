@@ -1,7 +1,7 @@
 # Последний прогон CI
 
-- run: 46180619506 / arena/0697b059-rooftest
-- commit: a0db920a18ca24bfddd18a586c5f338cce611305
+- run: 46181040145 / arena/0697b059-rooftest
+- commit: 00fbce2487eb0f1f15d8065b11e801ccb737c897
 
 ## import.log (хвост)
 ```
@@ -132,27 +132,27 @@ Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
 SELFTEST start
 SELFTEST buildings=10 towers=4
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.48
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.48
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.48
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.48
-SELFTEST roof_cut=4
+SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
+SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
+SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
+SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
+SELFTEST roof_cut=0
 SELFTEST spawn=(-682.5, 1.6, -750.0)
 SELFTEST args=[]
 SELFTEST ok
 ```
 ## export.log (хвост)
 ```
-	reimport: step 3: 04_cabin.png
-	reimport: step 4: 05_floor5.png
-	reimport: step 5: 06_roof.png
-	reimport: step 6: 07_roof_wide.png
-	reimport: step 7: 08_district.png
-	reimport: step 8: Finalizing Asset Import...
-reimport: end
-reimport: begin: (Re)Importing Assets steps: 8
-	reimport: step 0: Executing post-reimport operations...
-reimport: end
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+first_scan_filesystem: begin: Project initialization steps: 5
+	first_scan_filesystem: step 0: Scanning file structure...
+	first_scan_filesystem: step 1: Loading global class names...
+	first_scan_filesystem: step 2: Verifying GDExtensions...
+	first_scan_filesystem: step 3: Creating autoload scripts...
+	first_scan_filesystem: step 4: Initializing plugins...
+	first_scan_filesystem: step 5: Starting file scan...
+first_scan_filesystem: end
 export: begin: Exporting for Android steps: 105
 0 param: --xr_mode_regular
 1 param: --xr-mode
@@ -285,44 +285,36 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:246)
 
-CAPTURE dir=/home/runner/work/RoofTest/RoofTest/captures
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/01_street.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/02_entrance.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/03_lobby.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/04_cabin.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/05_floor5.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/06_roof.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/07_roof_wide.png err=0
-CAPTURE /home/runner/work/RoofTest/RoofTest/captures/08_district.png err=0
+CAPTURE dir=/home/runner/work/_temp/captures
+CAPTURE /home/runner/work/_temp/captures/01_street.png err=0
+CAPTURE /home/runner/work/_temp/captures/02_entrance.png err=0
+CAPTURE /home/runner/work/_temp/captures/03_lobby.png err=0
+CAPTURE /home/runner/work/_temp/captures/04_cabin.png err=0
+CAPTURE /home/runner/work/_temp/captures/05_floor5.png err=0
+CAPTURE /home/runner/work/_temp/captures/06_roof.png err=0
+CAPTURE /home/runner/work/_temp/captures/07_roof_wide.png err=0
+CAPTURE /home/runner/work/_temp/captures/08_district.png err=0
 CAPTURE done
 ```
 ## captures
 ```
-total 7644
-drwxr-xr-x  2 runner runner    4096 Nov 28 19:22 .
-drwxr-xr-x 12 runner runner    4096 Nov 28 19:23 ..
--rw-r--r--  1 runner runner  662652 Nov 28 19:21 01_street.png
--rw-r--r--  1 runner runner     769 Nov 28 19:22 01_street.png.import
--rw-r--r--  1 runner runner  679124 Nov 28 19:21 02_entrance.png
--rw-r--r--  1 runner runner     775 Nov 28 19:22 02_entrance.png.import
--rw-r--r--  1 runner runner 1238292 Nov 28 19:21 03_lobby.png
--rw-r--r--  1 runner runner     767 Nov 28 19:22 03_lobby.png.import
--rw-r--r--  1 runner runner 1680931 Nov 28 19:22 04_cabin.png
--rw-r--r--  1 runner runner     766 Nov 28 19:22 04_cabin.png.import
--rw-r--r--  1 runner runner  964332 Nov 28 19:22 05_floor5.png
--rw-r--r--  1 runner runner     770 Nov 28 19:22 05_floor5.png.import
--rw-r--r--  1 runner runner  866334 Nov 28 19:22 06_roof.png
--rw-r--r--  1 runner runner     764 Nov 28 19:22 06_roof.png.import
--rw-r--r--  1 runner runner  852098 Nov 28 19:22 07_roof_wide.png
--rw-r--r--  1 runner runner     779 Nov 28 19:22 07_roof_wide.png.import
--rw-r--r--  1 runner runner  823797 Nov 28 19:22 08_district.png
--rw-r--r--  1 runner runner     775 Nov 28 19:22 08_district.png.import
+total 7784
+drwxr-xr-x 2 runner runner    4096 Nov 28 19:27 .
+drwxr-xr-x 6 runner runner    4096 Nov 28 19:28 ..
+-rw-r--r-- 1 runner runner  662652 Nov 28 19:26 01_street.png
+-rw-r--r-- 1 runner runner  679124 Nov 28 19:26 02_entrance.png
+-rw-r--r-- 1 runner runner 1238292 Nov 28 19:26 03_lobby.png
+-rw-r--r-- 1 runner runner 1680931 Nov 28 19:26 04_cabin.png
+-rw-r--r-- 1 runner runner  964332 Nov 28 19:27 05_floor5.png
+-rw-r--r-- 1 runner runner 1005388 Nov 28 19:27 06_roof.png
+-rw-r--r-- 1 runner runner  881748 Nov 28 19:27 07_roof_wide.png
+-rw-r--r-- 1 runner runner  834268 Nov 28 19:27 08_district.png
 ```
 ## build
 ```
 total 117588
-drwxr-xr-x  2 runner runner      4096 Nov 28 19:23 .
-drwxr-xr-x 12 runner runner      4096 Nov 28 19:23 ..
--rw-r--r--  1 runner runner 119450021 Nov 28 19:23 rooftest-debug.apk
--rw-r--r--  1 runner runner    947634 Nov 28 19:23 rooftest-debug.apk.idsig
+drwxr-xr-x  2 runner runner      4096 Nov 28 19:28 .
+drwxr-xr-x 11 runner runner      4096 Nov 28 19:27 ..
+-rw-r--r--  1 runner runner 119450021 Nov 28 19:27 rooftest-debug.apk
+-rw-r--r--  1 runner runner    947635 Nov 28 19:27 rooftest-debug.apk.idsig
 ```
