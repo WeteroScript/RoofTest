@@ -352,7 +352,14 @@ func _run_walktest() -> void:
 	await _wait_seconds(1.3)
 	Input.action_release("move_forward")
 	await _wait_seconds(0.5)
-	print("WALK exit_cabin in_cabin=%s y=%.2f" % [str(elev.is_in_cabin(player)), player.global_position.y])
+	var exit_cols := ""
+	for ci in range(mini(3, player.get_slide_collision_count())):
+		var sc2: KinematicCollision3D = player.get_slide_collision(ci)
+		var cn: Object = sc2.get_collider()
+		exit_cols += " [%s n=%s p=%s]" % [str((cn as Node).get_path() if cn is Node else cn),
+				str(sc2.get_normal().snapped(Vector3(0.01, 0.01, 0.01))), str(sc2.get_position().snapped(Vector3(0.01, 0.01, 0.01)))]
+	print("WALK exit_cabin in_cabin=%s y=%.2f pos=%s cols=%s" % [str(elev.is_in_cabin(player)),
+			player.global_position.y, str(player.global_position), exit_cols])
 	_check(not elev.is_in_cabin(player), "игрок вышел из кабины")
 	_check(absf(player.global_position.y - 23.6) < 0.3, "игрок стоит на площадке 9-го этажа")
 

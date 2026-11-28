@@ -10,7 +10,7 @@ signal doors_changed(open: bool)
 signal state_changed()
 
 const FLOOR_H := 2.8
-const CABIN_OFFSET := -0.20   # пол кабины относительно пола этажа
+const CABIN_OFFSET := 0.0     # пол кабины должен быть в уровень с площадкой
 const DOOR_SLIDE := 0.68
 const SPEED := 1.55
 
