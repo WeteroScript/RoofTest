@@ -3,8 +3,18 @@ extends Node3D
 ## Точка входа. Собирает район, игрока и интерфейс.
 ## Служебные режимы: --selftest (проверка сборки в CI), --capture (скриншоты).
 
+const BOOT_LOG_PATH := "user://boot.log"
+
 var _boot_layer: CanvasLayer = null
 var _boot_label: Label = null
+var _boot_detail: Label = null
+var _boot_file: FileAccess = null
+var _boot_tail: Array = []
+var _prev_fail := ""
+var _device_info := ""
+
+## Прошлый запуск не дошёл до игры — стартуем в облегчённом режиме.
+var safe_mode := false
 
 var city: CityBuilder
 var player: Player
@@ -15,6 +25,7 @@ var fill: DirectionalLight3D
 
 
 func _ready() -> void:
+	_init_boot_log()
 	_setup_environment()
 
 	player = Player.new()
@@ -41,6 +52,7 @@ func _boot() -> void:
 	city.player = player
 	city.hud = hud
 	add_child(city)
+	city.safe_mode = safe_mode
 	city.build_progress.connect(_on_build_progress)
 	await city.build_city_async()
 
@@ -53,7 +65,77 @@ func _boot() -> void:
 	_setup_ambience()
 	hud.show_message("Двор советского района. Подойди к подъезду, открой дверь, вызови лифт.\nНа верхнем этаже — люк на тех-этаж, из него дверь на кровлю.", 9.0)
 	_hide_boot_overlay()
-	print("BOOT done ms=%d towers_built=%s" % [city.stats.get("build_ms", 0), str(city.stats.get("towers_built", 0))])
+	_mark("BOOT game ready ms=%s" % str(city.stats.get("build_ms", 0)))
+	print("BOOT done ms=%d towers_built=%s safe=%s" % [city.stats.get("build_ms", 0), str(city.stats.get("towers_built", 0)), str(safe_mode)])
+	if safe_mode:
+		hud.show_message("Безопасный режим: прошлый запуск не дошёл до игры, поэтому карта района отключена.\nИграть можно: двор, подъезд, лифт, люк, кровля.", 10.0)
+
+
+## Журнал загрузки в `user://boot.log`. Пишем и сбрасываем на диск после
+## каждой отметки: если приложение убьют, на следующем запуске видно, на чём.
+## Отметки же показываются на экране загрузки — по фото уже всё понятно.
+func _init_boot_log() -> void:
+	_device_info = _describe_device()
+	var args := OS.get_cmdline_user_args()
+	var dev := false
+	for a in args:
+		if a == "--selftest" or a == "--walktest" or a == "--capture":
+			dev = true
+	var prev := ""
+	if FileAccess.file_exists(BOOT_LOG_PATH):
+		var f := FileAccess.open(BOOT_LOG_PATH, FileAccess.READ)
+		if f != null:
+			prev = f.get_as_text()
+			f.close()
+	var lines: PackedStringArray = prev.split("\n", false)
+	var start := -1
+	for i in lines.size():
+		if lines[i].find("BOOT start") >= 0:
+			start = i
+	var reached := false
+	for i in range(maxi(start, 0), lines.size()):
+		if lines[i].find("BOOT game ready") >= 0:
+			reached = true
+	if not dev and start >= 0 and not reached:
+		safe_mode = true
+		_prev_fail = str(lines[lines.size() - 1]) if lines.size() > 0 else "(пусто)"
+	_boot_file = FileAccess.open(BOOT_LOG_PATH, FileAccess.WRITE)
+	_mark("BOOT start %s%s" % [_device_info, " [БЕЗОПАСНЫЙ РЕЖИМ]" if safe_mode else ""])
+	if safe_mode:
+		_mark("BOOT прошлый запуск оборвался: " + _prev_fail)
+
+
+func _describe_device() -> String:
+	var mem := OS.get_memory_info()
+	var phys := int(mem.get("physical", 0)) / 1048576
+	var free := int(mem.get("free", 0)) / 1048576
+	var gpu := RenderingServer.get_video_adapter_name()
+	var api := "GL" if RenderingServer.get_current_rendering_method() == "gl_compatibility" else "VX"
+	return "%s %s · RAM %d/%d МБ · %s (%s)" % [OS.get_name(), OS.get_model_name(), free, phys, gpu, api]
+
+
+func _mark(text: String) -> void:
+	var video := int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)) / 1048576
+	var line := "%d мс · %s · видео %d МБ" % [Time.get_ticks_msec(), text, video]
+	print("BOOTLOG ", line)
+	_boot_tail.append(line)
+	if _boot_tail.size() > 3:
+		_boot_tail.pop_front()
+	if _boot_file != null:
+		_boot_file.store_line(line)
+		_boot_file.flush()
+	_update_boot_detail()
+
+
+func _update_boot_detail() -> void:
+	if _boot_detail == null:
+		return
+	var text := "\n".join(PackedStringArray(_boot_tail))
+	if safe_mode:
+		text = "Прошлый запуск упал на: " + _prev_fail + "\n" + text + "\nБезопасный режим: карта района отключена"
+	else:
+		text += "\n" + _device_info
+	_boot_detail.text = text
 
 
 func _build_boot_overlay() -> void:
@@ -84,12 +166,24 @@ func _build_boot_overlay() -> void:
 	_boot_label.add_theme_font_size_override("font_size", 20)
 	_boot_label.add_theme_color_override("font_color", Color(0.8, 0.85, 0.95))
 	cl.add_child(_boot_label)
+
+	_boot_detail = Label.new()
+	_boot_detail.text = ""
+	_boot_detail.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_boot_detail.position = Vector2(14, -96)
+	_boot_detail.size = Vector2(1200, 88)
+	_boot_detail.add_theme_font_size_override("font_size", 13)
+	_boot_detail.add_theme_color_override("font_color", Color(0.62, 0.7, 0.82))
+	_boot_detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(_boot_detail)
 	_boot_layer = cl
+	_update_boot_detail()
 
 
 func _on_build_progress(step: String, percent: int, _total: int) -> void:
 	if _boot_label != null:
 		_boot_label.text = "%s… %d%%" % [step, percent]
+	_mark("%s %d%%" % [step, percent])
 
 
 func _hide_boot_overlay() -> void:
@@ -150,6 +244,7 @@ func _setup_environment() -> void:
 	sun.light_color = Color(1.0, 0.94, 0.83)
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 110.0
+	sun.shadow_enabled = not safe_mode
 	add_child(sun)
 
 	fill = DirectionalLight3D.new()
@@ -176,6 +271,7 @@ func _handle_dev_args() -> void:
 func _run_selftest() -> void:
 	print("SELFTEST start")
 	city.build_all_towers()
+	city.build_all_decor()
 	print("SELFTEST buildings=%d towers=%d" % [city.buildings.size(), city.towers.size()])
 	var ok := true
 	if city.towers.size() != 4:
@@ -225,6 +321,7 @@ func _run_capture() -> void:
 	print("CAPTURE dir=%s" % dir)
 
 	city.build_all_towers()
+	city.build_all_decor()
 	if city.towers.is_empty():
 		print("CAPTURE нет башен")
 		get_tree().quit(1)
@@ -385,6 +482,7 @@ func _run_walktest() -> void:
 	print("WALK start")
 	_walk_fail = 0
 	city.build_all_towers()
+	city.build_all_decor()
 	await _wait_frames(4)
 	var tower: EntranceTower = city.towers[1]
 	var elev: Elevator = tower.elevator

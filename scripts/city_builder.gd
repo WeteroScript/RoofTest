@@ -34,6 +34,15 @@ var hud: Node = null
 var _steps_done := 0
 var _steps_total := 1
 var _lazy_tick := 0.0
+var _decor_tick := 0.0
+var _decor_active := false
+var _decor_queue: Array = []
+var ground: StaticBody3D = null
+var map_root: Node3D = null
+
+## Безопасный режим: прошлый запуск на этом устройстве не дошёл до игры.
+## Тогда не грузим тяжёлый декор (карту и девять домов) — сначала геймплей.
+var safe_mode := false
 
 var spawn_position := Vector3(-682.5, 1.6, -750.0)
 var spawn_yaw := 0.0
@@ -46,38 +55,126 @@ var stats := {}
 
 ## Сборка района по кадрам: телефон не должен получать «заморозку» на
 ## несколько секунд, иначе Android убивает приложение по ANR.
+##
+## На старте строим только то, без чего нельзя играть: землю, свой дом с
+## подъездами и один ближайший подъезд. Архивная карта и остальные девять
+## домов — декор, он догружается уже во время игры (`_decor_step`).
 func build_city_async() -> void:
 	var t0 := Time.get_ticks_msec()
-	_steps_total = PADS.size() + 3
+	_steps_total = 6
 	_steps_done = 0
-	_emit("Карта района", 0.02)
+	_emit("Земля двора", 0.0)
 	await get_tree().process_frame
-	_build_map()
+	_build_ground()
+	_advance("Свой дом: корпус")
 	await get_tree().process_frame
+
+	var playable_pad: Dictionary = {}
 	for pad in PADS:
-		var b := _build_building(pad)
+		if bool(pad.get("playable", false)):
+			playable_pad = pad
+	if not playable_pad.is_empty():
+		var b := _build_building(playable_pad)
 		buildings.append(b)
-		if pad.playable:
-			playable_root = b
-			_advance("Подъезды, кровля, двери")
-			await get_tree().process_frame
-			_build_playable_interior(b, pad)
-			await get_tree().process_frame
-		else:
-			_advance("Дома: %d из %d" % [buildings.size(), PADS.size()])
+		playable_root = b
+		_advance("Свой дом: подъезды, кровля, двери")
 		await get_tree().process_frame
-	# ближайший подъезд строим сразу, остальные — по мере подхода игрока
+		await _build_playable_interior(b, playable_pad)
+	_advance("Ближайший подъезд")
+	await get_tree().process_frame
 	_ensure_nearby_towers(true)
 	_advance("Готово")
+
+	_decor_queue.clear()
+	if not safe_mode:
+		_decor_queue.append({"kind": "map"})
+	for pad in PADS:
+		if not bool(pad.get("playable", false)):
+			_decor_queue.append({"kind": "house", "pad": pad})
+	_decor_active = true
+	stats["decor_total"] = _decor_queue.size()
+	stats["decor_done"] = 0
 	stats["build_ms"] = Time.get_ticks_msec() - t0
+	_write_stats()
+
+
+func _write_stats() -> void:
 	stats["buildings"] = buildings.size()
 	stats["towers"] = towers.size()
 	stats["towers_built"] = _built_towers()
 
 
+## Догрузка декора по одному объекту за вызов (из `_process`, раз в 1.5 с).
+func _decor_step() -> void:
+	if _decor_queue.is_empty():
+		_decor_active = false
+		_write_stats()
+		print("CITY decor done buildings=%d" % buildings.size())
+		return
+	var item: Dictionary = _decor_queue.pop_front()
+	var kind := str(item.get("kind", ""))
+	if kind == "map":
+		_note("Карта района", 100)
+		await get_tree().process_frame
+		_build_map()
+	else:
+		var pad: Dictionary = item.get("pad", {})
+		_note("Дома: %d из %d" % [10 - _decor_queue.size(), 10], 100)
+		await get_tree().process_frame
+		buildings.append(_build_building(pad))
+	stats["decor_done"] = int(stats.get("decor_done", 0)) + 1
+	_write_stats()
+
+
+## Синхронно достроить весь декор — нужно тестам и скриншотам.
+func build_all_decor() -> void:
+	while not _decor_queue.is_empty():
+		var item: Dictionary = _decor_queue.pop_front()
+		if str(item.get("kind", "")) == "map":
+			_build_map()
+		else:
+			buildings.append(_build_building(item.get("pad", {})))
+		stats["decor_done"] = int(stats.get("decor_done", 0)) + 1
+	_decor_active = false
+	_write_stats()
+
+
+## Земля под ногами: огромная плита с коллизией. Карта даёт только вид,
+## без физики, поэтому играть можно даже если карта не загрузилась.
+func _build_ground() -> void:
+	if ground != null:
+		return
+	ground = StaticBody3D.new()
+	ground.name = "Ground"
+	add_child(ground)
+	var size := Vector3(2400.0, 4.0, 2400.0)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	shape.position = Vector3(0.0, -2.02, 0.0)
+	ground.add_child(shape)
+	var vis := MeshInstance3D.new()
+	vis.name = "GroundMesh"
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	vis.mesh = mesh
+	vis.position = Vector3(0.0, -2.02, 0.0)
+	vis.material_override = GUtil.mat("concrete")
+	vis.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ground.add_child(vis)
+	stats["ground"] = true
+
+
 func _advance(step: String) -> void:
 	_steps_done += 1
 	_emit(step, 0.0)
+
+
+## Промежуточная отметка внутри шага: нужна, чтобы в логе загрузки было
+## видно, на чём именно оборвался запуск.
+func _note(step: String, pct: int) -> void:
+	build_progress.emit(step, pct, 100)
 
 
 func _emit(step: String, extra: float) -> void:
@@ -121,6 +218,11 @@ func build_all_towers() -> void:
 
 
 func _process(delta: float) -> void:
+	if _decor_active and player != null:
+		_decor_tick += delta
+		if _decor_tick > 1.5:
+			_decor_tick = 0.0
+			_decor_step()
 	if player == null or towers.is_empty():
 		return
 	_lazy_tick += delta
@@ -135,7 +237,12 @@ func _process(delta: float) -> void:
 			tower.build()
 
 
+## Архивная карта района — только вид. Коллизии здесь не строим: 187 тысяч
+## треугольников физики на телефоне съедают память и время старта, а ходить
+## по двору достаточно по плите из `_build_ground()`.
 func _build_map() -> void:
+	if map_root != null:
+		return
 	var packed: PackedScene = load(MAP_PATH) as PackedScene
 	if packed == null:
 		push_error("Нет карты города: " + MAP_PATH)
@@ -146,19 +253,9 @@ func _build_map() -> void:
 	var inst: Node = packed.instantiate()
 	holder.add_child(inst)
 	add_child(holder)
-	var bodies := 0
-	for mi in GUtil.collect_meshes(inst):
-		var n := GUtil.norm(str(mi.name))
-		var skip := false
-		for bad in PLAIN_FORBIDDEN:
-			if n.find(bad) >= 0:
-				skip = true
-				break
-		if skip:
-			continue
-		mi.create_trimesh_collision()
-		bodies += 1
-	stats["map_collision_meshes"] = bodies
+	map_root = holder
+	stats["map_meshes"] = GUtil.collect_meshes(inst).size()
+	print("CITY map meshes=%d (без физики)" % int(stats["map_meshes"]))
 
 
 func _shell_path(kind: String) -> String:
@@ -244,6 +341,7 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 
 
 func _build_playable_interior_inner(root: Node3D) -> void:
+	_note("Кровля и будка", 55)
 	var holder: Node3D = root.get_meta("holder")
 	var inst: Node3D = root.get_meta("instance")
 	var roof_y := 25.0
@@ -294,11 +392,13 @@ func _build_playable_interior_inner(root: Node3D) -> void:
 
 	# Вырезаем стальные полотна входных дверей оболочки — иначе они перекрывают
 	# проём, который открывают наши распашные двери.
+	_note("Вырез дверей", 60)
 	if not entrances.is_empty():
 		_cut_door_openings(inst, root, entrances)
 
 	# В оболочке под будкой выхода на кровлю остаётся бетон перекрытия и
 	# надстройки — вырезаем колонну над каждым люком, иначе игрок не пролезет.
+	_note("Вырез люков", 65)
 	_cut_hatch_columns(inst, towers)
 
 	# Коллизия оболочки дома. «Основной корпус» — сплошная коробка без проёмов:
@@ -318,6 +418,7 @@ func _build_playable_interior_inner(root: Node3D) -> void:
 			continue
 		if mi2.mesh == null or mi2.mesh.get_surface_count() == 0:
 			continue
+		_note("Коллизии дома: %d" % (made + 1), 70 + made)
 		mi2.create_trimesh_collision()
 		made += 1
 		if made % 4 == 0:
