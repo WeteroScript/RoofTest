@@ -260,6 +260,30 @@ func _ray_hit(from: Vector3, to: Vector3, mask: int) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(q)
 
 
+func _ray_info(from: Vector3, to: Vector3, mask: int) -> String:
+	var hit := _ray_hit(from, to, mask)
+	if hit.is_empty():
+		return "none"
+	var c: Object = hit.get("collider")
+	var nm := "?"
+	if c is Node:
+		nm = str((c as Node).get_path())
+	return "%s @ %s" % [nm, str(hit["position"])]
+
+
+func _column_report(center: Vector3, label: String) -> void:
+	print("WALK column[%s] center=%s" % [label, str(center)])
+	var probe := AABB(center - Vector3(0.9, 0.2, 0.9), Vector3(1.8, 5.0, 1.8))
+	var meshes: Array = GUtil.collect_meshes(city.playable_root)
+	for m in meshes:
+		var mi: MeshInstance3D = m
+		if not mi.is_visible_in_tree():
+			continue
+		var ab: AABB = mi.global_transform * mi.get_aabb()
+		if ab.intersects(probe):
+			print("WALK  mesh %s aabb=%s" % [str(mi.name), str(ab)])
+
+
 func _on_roof(pos: Vector3) -> bool:
 	var hit := _ray_hit(pos + Vector3.UP * 4.0, pos + Vector3.DOWN * 8.0, 1)
 	if hit.is_empty():
@@ -283,9 +307,11 @@ func _run_walktest() -> void:
 	var prompt := "" if tgt == null else str(tgt.get_prompt())
 	print("WALK street target=%s prompt=%s" % ["null" if tgt == null else str(tgt.name), prompt])
 	_check(prompt.to_lower().find("дверь подъезда") >= 0, "наведение на дверь подъезда")
+	print("WALK door ray before=%s" % _ray_info(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1))
 	var blocked_before: bool = not _ray_hit(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1).is_empty()
 	player.interact_now()
 	await _wait_seconds(1.2)
+	print("WALK door ray after=%s" % _ray_info(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1))
 	var door_open := _ray_hit(Vector3(-682.5, 1.9, -761.4), Vector3(-682.5, 1.9, -764.2), 1).is_empty()
 	_check(blocked_before, "дверь до открытия перекрывала проём")
 	_check(door_open, "после открытия проём свободен")
@@ -341,12 +367,24 @@ func _run_walktest() -> void:
 	_place(tower.global_transform * Vector3(1.5, 1.7, 22.45), 0.0, 0.0)
 	await _wait_frames(6)
 	_check(player.get("_ladder_contacts") > 0, "зона лестницы сработала")
+	var lid := tower.model.get_node_or_null("Hatch")
+	if lid is HingeDoor:
+		print("WALK hatch is_open=%s hinge=%s" % [str((lid as HingeDoor).is_open), str((lid as Node3D).global_position)])
+	var up_from: Vector3 = tower.global_transform * Vector3(1.5, 1.7, 22.6)
+	print("WALK hatch hole rect=%s" % str(tower.get_roof_hole_rect()))
+	print("WALK up ray center=%s" % _ray_info(up_from, up_from + Vector3.UP * 6.0, 1))
+	for off in [Vector2(0.3, 0.0), Vector2(-0.3, 0.0), Vector2(0.0, 0.3), Vector2(0.0, -0.3)]:
+		var f: Vector3 = up_from + Vector3(off.x, 0.0, off.y)
+		print("WALK up ray off=%s -> %s" % [str(off), _ray_info(f, f + Vector3.UP * 6.0, 1)])
+	_column_report(up_from, "ladder")
 	Input.action_press("move_forward")
 	await _wait_seconds(2.6)
 	Input.action_release("move_forward")
 	await _wait_seconds(1.6)
 	var y_top: float = player.global_position.y
 	print("WALK ladder y=%.2f (пол тех-этажа %.2f)" % [y_top, tower.global_position.y + tower.roof_z])
+	print("WALK ladder pos=%s below=%s" % [str(player.global_position),
+			_ray_info(player.global_position + Vector3.UP * 0.2, player.global_position + Vector3.DOWN * 1.5, 1)])
 	_check(y_top > tower.global_position.y + tower.roof_z - 0.25, "игрок поднялся на тех-этаж")
 
 	# --- 6. Дверь на кровлю и выход на кровлю
