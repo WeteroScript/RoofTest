@@ -225,7 +225,7 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 		if not mi2.visible:
 			continue
 		var nm3 := GUtil.norm(str(mi2.name))
-		if nm3.find("основной корпус") >= 0:
+		if nm3.find(GUtil.norm("Основной корпус")) >= 0:
 			skipped += 1
 			continue
 		if mi2.mesh == null or mi2.mesh.get_surface_count() == 0:
