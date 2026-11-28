@@ -1,7 +1,7 @@
 # Последний прогон CI
 
-- run: 46188680384 / arena/0697b059-rooftest
-- commit: 861d38e08d9e0a740360acae5fbe4e5b92b3351e
+- run: 46189378904 / arena/0697b059-rooftest
+- commit: 13a73189fee0fc8201670d227c816b32f6c03489
 
 ## import.log (хвост)
 ```
@@ -165,12 +165,12 @@ WALK ok: кнопка вызова лифта найдена
 WALK button prompt=Вызвать лифт (1 эт.) — Лифт на 1 этаже
 WALK ok: лифт на 1-м этаже открыл двери
 WALK ok: игрок внутри кабины
-WALK ok: панель этажей найдена
-WALK ok: панель этажей открылась
-WALK ok: лифт доехал до 9-го этажа
-WALK lift rise=22.40 y=24.08
-WALK ok: игрок поднялся вместе с кабиной
+WALK FAIL: панель этажей найдена
+WALK FAIL: лифт доехал до 9-го этажа
+WALK lift rise=0.00 y=1.16
+WALK FAIL: игрок поднялся вместе с кабиной
 WALK ok: двери на 9-м этаже открыты
+WALK exit_cabin in_cabin=false y=3.10 pos=(-684.1, 3.100166, -765.8709) cols= [/root/Game/City/House_9_1/Tower_-7/model/Cabin/@StaticBody3D@409 n=(0.0, 1.0, 0.0) p=(-684.1, 3.14, -765.87)]
 ...
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
@@ -188,14 +188,13 @@ WALK ok: кнопка вызова лифта найдена
 WALK button prompt=Вызвать лифт (1 эт.) — Лифт на 1 этаже
 WALK ok: лифт на 1-м этаже открыл двери
 WALK ok: игрок внутри кабины
-WALK ok: панель этажей найдена
-WALK ok: панель этажей открылась
-WALK ok: лифт доехал до 9-го этажа
-WALK lift rise=22.40 y=24.08
-WALK ok: игрок поднялся вместе с кабиной
+WALK FAIL: панель этажей найдена
+WALK FAIL: лифт доехал до 9-го этажа
+WALK lift rise=0.00 y=1.16
+WALK FAIL: игрок поднялся вместе с кабиной
 WALK ok: двери на 9-м этаже открыты
-WALK exit_cabin in_cabin=true y=24.08 pos=(-684.1, 24.08024, -766.6) cols= [/root/Game/City/House_9_1/Tower_-7/model/Cabin/@StaticBody3D@409 n=(0.0, -1.0, 0.0) p=(-684.1, 25.86, -766.6)]
-WALK FAIL: игрок вышел из кабины
+WALK exit_cabin in_cabin=false y=3.10 pos=(-684.1, 3.100166, -765.8709) cols= [/root/Game/City/House_9_1/Tower_-7/model/Cabin/@StaticBody3D@409 n=(0.0, 1.0, 0.0) p=(-684.1, 3.14, -765.87)]
+WALK ok: игрок вышел из кабины
 WALK FAIL: игрок стоит на площадке 9-го этажа
 WALK ok: люк найден
 WALK hatch prompt=Открыть люк на тех-этаж
@@ -203,21 +202,21 @@ WALK ok: зона лестницы сработала
 WALK hatch is_open=true hinge=(-681.0, 26.18, -769.55)
 WALK hatch hole rect=[P: (-6.5, 0.45), S: (1.0, 1.0)]
 WALK up ray center=/root/Game/City/House_9_1/Tower_-7/model/RoofHouse @ (-681.0, 29.259, -769.05)
-WALK climb t=0.8 y=25.52 contacts=1 on_floor=false cols=
-WALK climb t=1.6 y=26.74 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)]
-WALK climb t=2.4 y=26.74 contacts=1 on_floor=false cols= [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)]
+WALK climb t=0.8 y=25.48 contacts=1 on_floor=false cols=
+WALK climb t=1.6 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)]
+WALK climb t=2.4 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_1/Tower_-7/model/Hatch/leaf/@StaticBody3D@527 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)]
 WALK ladder y=26.74 (пол тех-этажа 26.71)
-WALK ladder pos=(-681.0, 26.739, -769.8045) below=/root/Game/City/House_9_1/Shell/RoofSlab @ (-681.0, 26.709, -769.8045)
+WALK ladder pos=(-681.0, 26.739, -769.8172) below=/root/Game/City/House_9_1/Shell/RoofSlab @ (-681.0, 26.709, -769.8172)
 WALK ok: игрок поднялся на тех-этаж
 WALK ok: дверь на кровлю найдена
 WALK roof door prompt=Выйти на кровлю
 WALK ok: дверь на кровлю открылась
-WALK roof module_y=8.64 (стена будки 3.00)
+WALK roof module_y=8.66 (стена будки 3.00)
 WALK ok: игрок вышел из будки на кровлю
-WALK roof pos=(-680.95, 26.70916, -775.9897) below=/root/Game/City/House_9_1/Shell/RoofSlab @ (-680.95, 26.709, -775.9897)
+WALK roof pos=(-680.95, 26.66982, -776.0074) below=/root/Game/City/House_9_1/Shell/RoofSlab @ (-680.95, 26.709, -776.0074)
 WALK ok: игрок на поверхности кровли
 WALK ok: под игроком твёрдая кровля
-WALK failures=2
+WALK failures=4
 WALK FAILED
 ## capture.log (хвост)
 ```
