@@ -168,7 +168,7 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 		var n := GUtil.norm(str(mi.name))
 		if n.find("door_brown") >= 0 or n.find("door_glass") >= 0:
 			mi.visible = false
-		if n.find("кровля") >= 0 and n.find("roof") >= 0:
+		if n.find("кровля") >= 0:
 			var a: AABB = mi.get_aabb()
 			roof_y = maxf(roof_y, a.end.z)
 
@@ -192,15 +192,23 @@ func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
 		else:
 			tower.queue_free()
 
-	# Прорезаем проёмы люков в готовой кровле здания.
-	var cut := 0
+	# Кровля в исходной модели — это пара крупных треугольников, аккуратно
+	# вырезать в ней проём нельзя. Поэтому прячем её и собираем свою плиту
+	# с четырьмя проёмами под люки.
+	var roof_box := AABB()
+	var roof_found := false
 	for mi in GUtil.collect_meshes(inst):
 		var n2 := GUtil.norm(str(mi.name))
 		if n2.find("кровля") >= 0:
-			cut += GUtil.cut_mesh_rects(mi, hole_rects)
-	stats["roof_triangles_cut"] = cut
+			var a: AABB = mi.get_aabb()
+			roof_box = a if not roof_found else roof_box.merge(a)
+			roof_found = true
+			mi.visible = false
+			mi.queue_free()
+	if roof_found:
+		_build_roof_slab(holder, roof_box, hole_rects)
 
-	# Коллизия оболочки дома (уже с проёмами в кровле).
+	# Коллизия оболочки дома (кровля уже своя).
 	for mi2 in GUtil.collect_meshes(inst):
 		if mi2.visible:
 			mi2.create_trimesh_collision()
@@ -262,3 +270,57 @@ func nearest_entrance(pos: Vector3) -> Vector3:
 					best_d = d
 					best = wp
 	return best
+
+
+## Своя плита кровли в координатах мешей здания (Z вверх) с проёмами под люки.
+func _build_roof_slab(holder: Node3D, box: AABB, holes: Array) -> void:
+	if holes.is_empty():
+		return
+	var mat := GUtil.mat("membrane")
+	var body := StaticBody3D.new()
+	body.name = "RoofSlab"
+	holder.add_child(body)
+	var top: float = box.end.z
+	var thickness := 0.30
+	var y_min: float = box.position.y
+	var y_max: float = box.end.y
+	var hole_y0: float = 1e9
+	var hole_y1: float = -1e9
+	for h in holes:
+		var r: Rect2 = h
+		hole_y0 = minf(hole_y0, r.position.y)
+		hole_y1 = maxf(hole_y1, r.end.y)
+	for s in 2:
+		var y0: float = y_min if s == 0 else hole_y1
+		var y1: float = hole_y0 if s == 0 else y_max
+		if y1 - y0 > 0.01:
+			_add_roof_piece(body, Vector3(box.position.x, y0, top - thickness * 0.5),
+					Vector3(box.size.x, y1 - y0, thickness), mat, box.get_center().x)
+	# средняя полоса — куски между проёмами
+	var xs: Array = [box.position.x]
+	for h in holes:
+		var r2: Rect2 = h
+		xs.append(r2.position.x)
+		xs.append(r2.end.x)
+	xs.append(box.end.x)
+	xs.sort()
+	for i in range(0, xs.size() - 1, 2):
+		var x0: float = xs[i]
+		var x1: float = xs[i + 1]
+		if x1 - x0 > 0.01:
+			_add_roof_piece(body, Vector3(x0, hole_y0, top - thickness * 0.5),
+					Vector3(x1 - x0, hole_y1 - hole_y0, thickness), mat, (x0 + x1) * 0.5)
+
+
+func _add_roof_piece(body: StaticBody3D, pos: Vector3, size: Vector3, mat: Material, _cx: float) -> void:
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = size
+	mi.mesh = bm
+	mi.material_override = mat
+	mi.position = pos
+	body.add_child(mi)
+	var cs := CollisionShape3D.new()
+	cs.shape = GUtil.box_shape(size)
+	cs.position = pos
+	body.add_child(cs)

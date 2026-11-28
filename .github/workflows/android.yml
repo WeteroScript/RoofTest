@@ -118,11 +118,11 @@ jobs:
           set -o pipefail
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils
-          export CAPTURE_DIR="$GITHUB_WORKSPACE/captures"
+          export CAPTURE_DIR="$RUNNER_TEMP/captures"
           mkdir -p "$CAPTURE_DIR"
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" \
             "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 1280x720 -- --capture 2>&1 | tee capture.log | tail -n 80
-          ls -la captures || true
+          ls -la "$RUNNER_TEMP/captures" || true
 
       - name: Экспорт APK
         run: |
@@ -139,7 +139,7 @@ jobs:
           if-no-files-found: warn
           path: |
             build/*.apk
-            captures/*.png
+            ${{ runner.temp }}/captures/*.png
             selftest.log
             export.log
 
@@ -172,16 +172,23 @@ jobs:
             echo '```'
             echo "## captures"
             echo '```'
-            ls -la captures 2>/dev/null || echo "(нет папки)"
+            ls -la "$RUNNER_TEMP/captures" 2>/dev/null || echo "(нет папки)"
             echo '```'
             echo "## build"
             echo '```'
             ls -la build 2>/dev/null || echo "(нет папки)"
             echo '```'
           } > ci/last-run.md
+          rm -rf ci/shots && mkdir -p ci/shots
+          if compgen -G "$RUNNER_TEMP/captures/*.png" > /dev/null; then
+            for f in "$RUNNER_TEMP"/captures/*.png; do
+              base=$(basename "$f" .png)
+              convert "$f" -resize 960x540 -quality 82 "ci/shots/${base}.jpg" 2>/dev/null || cp "$f" "ci/shots/${base}.png"
+            done
+          fi
           git config user.email "ci@users.noreply.github.com"
           git config user.name "ci-report"
-          git add -f ci/last-run.md
+          git add -f ci/last-run.md ci/shots
           git commit -m "ci: отчёт прогона ${GITHUB_RUN_ID} [skip ci]" || exit 0
           git push origin "HEAD:${{ github.ref_name }}" || echo "push отчёта не удался"
 
