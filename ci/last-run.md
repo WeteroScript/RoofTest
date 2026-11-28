@@ -1,7 +1,7 @@
 # Последний прогон CI
 
-- run: 46191341818 / arena/0697b059-rooftest
-- commit: 0b0a81b160c806e3ee848a85a147a31f3d168bc5
+- run: 46194219278 / arena/0697b059-rooftest
+- commit: 72e476f13430d03808f7476fc0580a53ec8de745
 
 ## import.log (хвост)
 ```
@@ -160,12 +160,112 @@ first_scan_filesystem: begin: Project initialization steps: 5
 	first_scan_filesystem: step 4: Initializing plugins...
 	first_scan_filesystem: step 5: Starting file scan...
 first_scan_filesystem: end
-ERROR: Cannot export project with preset "Android" due to configuration errors:
-"Min SDK" can only be overridden when "Use Gradle Build" is enabled.
+export: begin: Exporting for Android steps: 105
+0 param: --xr_mode_regular
+1 param: --xr-mode
+2 param: off
+3 param: --fullscreen
+	export: step 0: Creating APK...
+ADDING: classes.dex
+ADDING: classes2.dex
+ADDING: classes3.dex
+ADDING: classes4.dex
+ADDING: lib/arm64-v8a/libc++_shared.so
+ADDING: lib/arm64-v8a/libgodot_android.so
+ADDING: lib/armeabi-v7a/libc++_shared.so
+ADDING: lib/armeabi-v7a/libgodot_android.so
+ADDING: DebugProbesKt.bin
+ADDING: kotlin/annotation/annotation.kotlin_builtins
+ADDING: kotlin/collections/collections.kotlin_builtins
+ADDING: kotlin/coroutines/coroutines.kotlin_builtins
+ADDING: kotlin/internal/internal.kotlin_builtins
+ADDING: kotlin/kotlin.kotlin_builtins
+ADDING: kotlin/ranges/ranges.kotlin_builtins
+ADDING: kotlin/reflect/reflect.kotlin_builtins
+Adding permission android.permission.VIBRATE
+Adding permission android.permission.WAKE_LOCK
+ADDING: AndroidManifest.xml
+ADDING: res/anim-v21/fragment_fast_out_extra_slow_in.xml
+ADDING: res/animator/fragment_close_enter.xml
+ADDING: res/animator/fragment_close_exit.xml
+ADDING: res/animator/fragment_fade_enter.xml
+ADDING: res/animator/fragment_fade_exit.xml
+ADDING: res/animator/fragment_open_enter.xml
+ADDING: res/animator/fragment_open_exit.xml
+ADDING: res/drawable-hdpi-v4/notification_bg_low_normal.9.png
+ADDING: res/drawable-hdpi-v4/notification_bg_low_pressed.9.png
+ADDING: res/drawable-hdpi-v4/notification_bg_normal.9.png
+ADDING: res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png
+ADDING: res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
+ADDING: res/drawable-mdpi-v4/notification_bg_low_normal.9.png
+ADDING: res/drawable-mdpi-v4/notification_bg_low_pressed.9.png
+ADDING: res/drawable-mdpi-v4/notification_bg_normal.9.png
+ADDING: res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png
+ADDING: res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
+ADDING: res/drawable-v21/notification_action_background.xml
+ADDING: res/drawable-v23/compat_splash_screen.xml
+ADDING: res/drawable-v23/compat_splash_screen_no_icon_background.xml
+ADDING: res/drawable-xhdpi-v4/notification_bg_low_normal.9.png
+ADDING: res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png
+ADDING: res/drawable-xhdpi-v4/notification_bg_normal.9.png
+ADDING: res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png
+ADDING: res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png
+ADDING: res/drawable/compat_splash_screen.xml
+ADDING: res/drawable/compat_splash_screen_no_icon_background.xml
+ADDING: res/drawable/icon_background.xml
+ADDING: res/drawable/notification_bg.xml
+ADDING: res/drawable/notification_bg_low.xml
+ADDING: res/drawable/notification_icon_background.xml
+ADDING: res/drawable/notification_tile_bg.xml
+ADDING: res/layout-v21/notification_action.xml
+ADDING: res/layout-v21/notification_action_tombstone.xml
+ADDING: res/layout-v21/notification_template_custom_big.xml
+ADDING: res/layout-v21/notification_template_icon_group.xml
+ADDING: res/layout-v22/snackbar.xml
+ADDING: res/layout/custom_dialog.xml
+ADDING: res/layout/downloading_expansion.xml
+ADDING: res/layout/godot_app_layout.xml
+ADDING: res/layout/notification_template_part_chronometer.xml
+ADDING: res/layout/notification_template_part_time.xml
+ADDING: res/layout/snackbar.xml
+ADDING: res/layout/splash_screen_view.xml
+ADDING: res/layout/status_bar_ongoing_event_progress_bar.xml
+ADDING: res/mipmap-anydpi-v26/icon.xml
+ADDING: res/mipmap-hdpi-v4/icon.png
+ADDING: res/mipmap-hdpi-v4/icon_background.png
+ADDING: res/mipmap-hdpi-v4/icon_foreground.png
+ADDING: res/mipmap-hdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-mdpi-v4/icon.png
+ADDING: res/mipmap-mdpi-v4/icon_background.png
+ADDING: res/mipmap-mdpi-v4/icon_foreground.png
+ADDING: res/mipmap-mdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-xhdpi-v4/icon.png
+ADDING: res/mipmap-xhdpi-v4/icon_background.png
+ADDING: res/mipmap-xhdpi-v4/icon_foreground.png
+ADDING: res/mipmap-xhdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-xxhdpi-v4/icon.png
+ADDING: res/mipmap-xxhdpi-v4/icon_background.png
+ADDING: res/mipmap-xxhdpi-v4/icon_foreground.png
+ADDING: res/mipmap-xxhdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-xxxhdpi-v4/icon.png
+ADDING: res/mipmap-xxxhdpi-v4/icon_background.png
+ADDING: res/mipmap-xxxhdpi-v4/icon_foreground.png
+ADDING: res/mipmap-xxxhdpi-v4/icon_monochrome.png
+ADDING: res/mipmap/icon.png
+ADDING: res/mipmap/icon_background.png
+ADDING: res/mipmap/icon_foreground.png
+ADDING: res/mipmap/icon_monochrome.png
+ADDING: res/xml/godot_provider_paths.xml
+ADDING: resources.arsc
+	export: step 1: Adding files...
+	export: step 103: Aligning APK...
+	export: step 104: Signing debug APK...
+Signing binary using: 
+/home/runner/android-sdk/build-tools/34.0.0/apksigner sign --verbose --ks <REDACTED> --ks-pass pass:<REDACTED> --ks-key-alias <REDACTED> /home/runner/work/RoofTest/RoofTest/build/rooftest-debug.apk
+Signed
 
-   at: _fs_changed (editor/editor_node.cpp:1087)
-ERROR: Project export for preset "Android" failed.
-   at: _fs_changed (editor/editor_node.cpp:1103)
+	export: step 105: Verifying APK...
+export: end
 loading_editor_layout: begin: Loading editor steps: 5
 	loading_editor_layout: step 0: Loading editor layout...
 loading_editor_layout: end
@@ -285,31 +385,31 @@ CAPTURE /home/runner/work/_temp/captures/11_roof_air.png err=0
 CAPTURE /home/runner/work/_temp/captures/12_building.png err=0
 CAPTURE /home/runner/work/_temp/captures/13_district.png err=0
 CAPTURE done
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-     at: cleanup (core/object/object.cpp:2378)
 ```
 ## captures
 ```
 total 14468
-drwxr-xr-x 2 runner runner    4096 Nov 28 21:28 .
-drwxr-xr-x 6 runner runner    4096 Nov 28 21:28 ..
--rw-r--r-- 1 runner runner  697287 Nov 28 21:25 01_street.png
--rw-r--r-- 1 runner runner  589753 Nov 28 21:25 02_entrance.png
--rw-r--r-- 1 runner runner 1477521 Nov 28 21:25 03_lobby.png
--rw-r--r-- 1 runner runner 1687534 Nov 28 21:25 04_lift_landing.png
--rw-r--r-- 1 runner runner 1947210 Nov 28 21:26 05_cabin.png
--rw-r--r-- 1 runner runner 1051513 Nov 28 21:26 06_stairs.png
--rw-r--r-- 1 runner runner 1098766 Nov 28 21:26 07_top_hatch.png
--rw-r--r-- 1 runner runner 1252050 Nov 28 21:26 08_tech_floor.png
--rw-r--r-- 1 runner runner 1366260 Nov 28 21:27 09_roof_house.png
--rw-r--r-- 1 runner runner 1177762 Nov 28 21:27 10_roof.png
--rw-r--r-- 1 runner runner  880377 Nov 28 21:27 11_roof_air.png
--rw-r--r-- 1 runner runner  858658 Nov 28 21:27 12_building.png
--rw-r--r-- 1 runner runner  700905 Nov 28 21:28 13_district.png
+drwxr-xr-x 2 runner runner    4096 Nov 28 22:04 .
+drwxr-xr-x 6 runner runner    4096 Nov 28 22:04 ..
+-rw-r--r-- 1 runner runner  697287 Nov 28 22:00 01_street.png
+-rw-r--r-- 1 runner runner  589753 Nov 28 22:00 02_entrance.png
+-rw-r--r-- 1 runner runner 1477521 Nov 28 22:00 03_lobby.png
+-rw-r--r-- 1 runner runner 1687534 Nov 28 22:00 04_lift_landing.png
+-rw-r--r-- 1 runner runner 1947210 Nov 28 22:01 05_cabin.png
+-rw-r--r-- 1 runner runner 1051513 Nov 28 22:01 06_stairs.png
+-rw-r--r-- 1 runner runner 1099020 Nov 28 22:02 07_top_hatch.png
+-rw-r--r-- 1 runner runner 1252050 Nov 28 22:02 08_tech_floor.png
+-rw-r--r-- 1 runner runner 1366260 Nov 28 22:02 09_roof_house.png
+-rw-r--r-- 1 runner runner 1177762 Nov 28 22:02 10_roof.png
+-rw-r--r-- 1 runner runner  880377 Nov 28 22:03 11_roof_air.png
+-rw-r--r-- 1 runner runner  858658 Nov 28 22:03 12_building.png
+-rw-r--r-- 1 runner runner  700905 Nov 28 22:04 13_district.png
 ```
 ## build
 ```
-total 8
-drwxr-xr-x  2 runner runner 4096 Nov 28 21:28 .
-drwxr-xr-x 12 runner runner 4096 Nov 28 21:28 ..
+total 127056
+drwxr-xr-x  2 runner runner      4096 Nov 28 22:04 .
+drwxr-xr-x 12 runner runner      4096 Nov 28 22:04 ..
+-rw-r--r--  1 runner runner 129068422 Nov 28 22:04 rooftest-debug.apk
+-rw-r--r--  1 runner runner   1025459 Nov 28 22:04 rooftest-debug.apk.idsig
 ```
