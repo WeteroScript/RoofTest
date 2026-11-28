@@ -1,20 +1,46 @@
 # Последний прогон CI
 
-- run: 46187949162 / arena/0697b059-rooftest
-- commit: 728b57b087b722e7089853d7515de2ab63138732
+- run: 46188680384 / arena/0697b059-rooftest
+- commit: 861d38e08d9e0a740360acae5fbe4e5b92b3351e
 
 ## import.log (хвост)
 ```
-	_update_scan_actions: step 19: 07_top_hatch.png
-	_update_scan_actions: step 20: 08_tech_floor.png
-	_update_scan_actions: step 21: 09_roof_house.png
-	_update_scan_actions: step 22: 10_roof.png
-	_update_scan_actions: step 23: 11_roof_air.png
-	_update_scan_actions: step 24: 12_building.png
-	_update_scan_actions: step 25: 13_district.png
-	_update_scan_actions: step 26: icon.svg
+first_scan_filesystem: begin: Project initialization steps: 5
+	first_scan_filesystem: step 0: Scanning file structure...
+	first_scan_filesystem: step 1: Loading global class names...
+	first_scan_filesystem: step 2: Verifying GDExtensions...
+	first_scan_filesystem: step 3: Creating autoload scripts...
+	first_scan_filesystem: step 4: Initializing plugins...
+	first_scan_filesystem: step 5: Starting file scan...
+first_scan_filesystem: end
+update_scripts_classes: begin: Registering global classes... steps: 9
+	update_scripts_classes: step 0: CityBuilder
+	update_scripts_classes: step 1: Elevator
+	update_scripts_classes: step 2: EntranceTower
+	update_scripts_classes: step 3: 
+	update_scripts_classes: step 4: HingeDoor
+	update_scripts_classes: step 5: Hud
+	update_scripts_classes: step 6: Interactable
+	update_scripts_classes: step 7: Player
+	update_scripts_classes: step 8: GUtil
+update_scripts_classes: end
+_update_scan_actions: begin: Scanning actions... steps: 14
+	_update_scan_actions: step 0: city_map.glb
+	_update_scan_actions: step 1: soviet_9_floor.glb
+	_update_scan_actions: step 2: soviet_12_floor.glb
+	_update_scan_actions: step 3: soviet_16_floor.glb
+	_update_scan_actions: step 4: soviet_entrance.glb
+	_update_scan_actions: step 5: aged_concrete_basecolor.png
+	_update_scan_actions: step 6: aged_concrete_normal.png
+	_update_scan_actions: step 7: old_green_door_paint_basecolor.png
+	_update_scan_actions: step 8: old_green_door_paint_normal.png
+	_update_scan_actions: step 9: painted_old_steel_basecolor.png
+	_update_scan_actions: step 10: painted_old_steel_normal.png
+	_update_scan_actions: step 11: roof_membrane_basecolor.png
+	_update_scan_actions: step 12: roof_membrane_normal.png
+	_update_scan_actions: step 13: icon.svg
 _update_scan_actions: end
-reimport: begin: (Re)Importing Assets steps: 27
+reimport: begin: (Re)Importing Assets steps: 14
 	reimport: step 0: Preparing files to reimport...
 	reimport: step 1: Preparing files to reimport...
 	reimport: step 2: Preparing files to reimport...
@@ -29,43 +55,17 @@ reimport: begin: (Re)Importing Assets steps: 27
 	reimport: step 11: Preparing files to reimport...
 	reimport: step 12: Preparing files to reimport...
 	reimport: step 13: Preparing files to reimport...
-	reimport: step 14: Preparing files to reimport...
-	reimport: step 15: Preparing files to reimport...
-	reimport: step 16: Preparing files to reimport...
-	reimport: step 17: Preparing files to reimport...
-	reimport: step 18: Preparing files to reimport...
-	reimport: step 19: Preparing files to reimport...
-	reimport: step 20: Preparing files to reimport...
-	reimport: step 21: Preparing files to reimport...
-	reimport: step 22: Preparing files to reimport...
-	reimport: step 23: Preparing files to reimport...
-	reimport: step 24: Preparing files to reimport...
-	reimport: step 25: Preparing files to reimport...
-	reimport: step 26: Preparing files to reimport...
 	reimport: step 0: Executing pre-reimport operations...
-	reimport: step 0: icon.svg
-	reimport: step 1: 13_district.png
-	reimport: step 2: 12_building.png
-	reimport: step 3: 11_roof_air.png
-	reimport: step 4: 10_roof.png
-	reimport: step 5: 09_roof_house.png
-	reimport: step 6: 08_tech_floor.png
-	reimport: step 7: 07_top_hatch.png
-	reimport: step 8: 06_stairs.png
-	reimport: step 9: 05_cabin.png
-	reimport: step 10: 04_lift_landing.png
-	reimport: step 11: 03_lobby.png
-	reimport: step 12: 02_entrance.png
-	reimport: step 13: 01_street.png
-	reimport: step 14: roof_membrane_normal.png
-	reimport: step 15: roof_membrane_basecolor.png
-	reimport: step 16: painted_old_steel_normal.png
-	reimport: step 17: painted_old_steel_basecolor.png
-	reimport: step 18: old_green_door_paint_normal.png
-	reimport: step 19: old_green_door_paint_basecolor.png
-	reimport: step 20: aged_concrete_normal.png
-	reimport: step 21: aged_concrete_basecolor.png
-	reimport: step 22: soviet_entrance.glb
+	reimport: step 0: aged_concrete_basecolor.png
+	reimport: step 1: aged_concrete_normal.png
+	reimport: step 2: old_green_door_paint_basecolor.png
+	reimport: step 3: old_green_door_paint_normal.png
+	reimport: step 4: painted_old_steel_basecolor.png
+	reimport: step 5: painted_old_steel_normal.png
+	reimport: step 6: roof_membrane_basecolor.png
+	reimport: step 7: roof_membrane_normal.png
+	reimport: step 8: icon.svg
+	reimport: step 9: city_map.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -73,7 +73,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 23: soviet_16_floor.glb
+	reimport: step 10: soviet_9_floor.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -81,7 +81,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 24: soviet_12_floor.glb
+	reimport: step 11: soviet_12_floor.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -89,7 +89,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 25: soviet_9_floor.glb
+	reimport: step 12: soviet_16_floor.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -97,7 +97,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 26: city_map.glb
+	reimport: step 13: soviet_entrance.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -105,7 +105,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 27: Finalizing Asset Import...
+	reimport: step 14: Finalizing Asset Import...
 reimport: end
 update_script_paths_documentation: begin: Updating scripts documentation steps: 9
 	update_script_paths_documentation: step 0: city_builder.gd
@@ -118,7 +118,7 @@ update_script_paths_documentation: begin: Updating scripts documentation steps: 
 	update_script_paths_documentation: step 7: player.gd
 	update_script_paths_documentation: step 8: util.gd
 update_script_paths_documentation: end
-reimport: begin: (Re)Importing Assets steps: 27
+reimport: begin: (Re)Importing Assets steps: 14
 	reimport: step 0: Executing post-reimport operations...
 reimport: end
 loading_editor_layout: begin: Loading editor steps: 5
@@ -168,7 +168,7 @@ WALK ok: игрок внутри кабины
 WALK ok: панель этажей найдена
 WALK ok: панель этажей открылась
 WALK ok: лифт доехал до 9-го этажа
-WALK lift rise=22.40 y=23.88
+WALK lift rise=22.40 y=24.08
 WALK ok: игрок поднялся вместе с кабиной
 WALK ok: двери на 9-м этаже открыты
 ...
@@ -191,12 +191,12 @@ WALK ok: игрок внутри кабины
 WALK ok: панель этажей найдена
 WALK ok: панель этажей открылась
 WALK ok: лифт доехал до 9-го этажа
-WALK lift rise=22.40 y=23.88
+WALK lift rise=22.40 y=24.08
 WALK ok: игрок поднялся вместе с кабиной
 WALK ok: двери на 9-м этаже открыты
-WALK exit_cabin in_cabin=true y=23.88
+WALK exit_cabin in_cabin=true y=24.08 pos=(-684.1, 24.08024, -766.6) cols= [/root/Game/City/House_9_1/Tower_-7/model/Cabin/@StaticBody3D@409 n=(0.0, -1.0, 0.0) p=(-684.1, 25.86, -766.6)]
 WALK FAIL: игрок вышел из кабины
-WALK ok: игрок стоит на площадке 9-го этажа
+WALK FAIL: игрок стоит на площадке 9-го этажа
 WALK ok: люк найден
 WALK hatch prompt=Открыть люк на тех-этаж
 WALK ok: зона лестницы сработала
@@ -217,7 +217,7 @@ WALK ok: игрок вышел из будки на кровлю
 WALK roof pos=(-680.95, 26.70916, -775.9897) below=/root/Game/City/House_9_1/Shell/RoofSlab @ (-680.95, 26.709, -775.9897)
 WALK ok: игрок на поверхности кровли
 WALK ok: под игроком твёрдая кровля
-WALK failures=1
+WALK failures=2
 WALK FAILED
 ## capture.log (хвост)
 ```
