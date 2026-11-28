@@ -222,9 +222,7 @@ func _build_cabin(cabin_items: Array) -> void:
 	zcs.position = Vector3(-1.60, -0.82, 1.25)
 	zone.add_child(zcs)
 	cabin.add_child(zone)
-	zone.body_entered.connect(func(b: Node) -> void:
-		if b is CharacterBody3D:
-			elevator.player = b)
+	zone.body_entered.connect(_on_cabin_zone_enter)
 
 	# Панель лифта внутри кабины.
 	var panel := Interactable.create_box(Vector3(-1.14, -1.02, 1.42), Vector3(0.34, 0.52, 0.62), "Панель лифта")
@@ -237,9 +235,25 @@ func _build_cabin(cabin_items: Array) -> void:
 	elevator.target_floor = 1
 
 
+func _on_cabin_zone_enter(b: Node) -> void:
+	if b is CharacterBody3D:
+		elevator.player = b
+
+
 func _on_cabin_panel_used(_who: Node) -> void:
 	if hud != null and hud.has_method("open_lift_panel"):
 		hud.open_lift_panel(elevator)
+
+
+func _floor_prompt(f: int) -> String:
+	if elevator == null:
+		return "Лифт"
+	return "Вызвать лифт (%d эт.) — %s" % [f, elevator.status_text()]
+
+
+func _on_call_pressed(_who: Node, f: int) -> void:
+	if elevator != null:
+		elevator.call_from(f)
 
 
 # --- процедурная структура: коллизия этажей, шахта, потолок верхнего этажа ---
@@ -482,14 +496,8 @@ func _build_panels() -> void:
 		var z: float = FLOOR_H * float(f - 1)
 		var it := Interactable.create_box(Vector3(-0.60, -2.30, z + 1.15),
 				Vector3(0.55, 0.45, 0.75), "Вызвать лифт (%d этаж)" % f)
-		var floor_index := f
-		it.prompt_provider = func() -> String:
-			if elevator == null:
-				return "Лифт"
-			return "Вызвать лифт (%d эт.) — %s" % [floor_index, elevator.status_text()]
-		it.used.connect(func(_who: Node) -> void:
-			if elevator != null:
-				elevator.call_from(floor_index))
+		it.prompt_provider = _floor_prompt.bind(f)
+		it.used.connect(_on_call_pressed.bind(f))
 		model.add_child(it)
 
 

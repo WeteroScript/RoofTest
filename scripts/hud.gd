@@ -106,9 +106,7 @@ func _build_touch_controls(root: Control) -> void:
 	_btn_action = _touch_button("ДЕЙСТВИЕ", Vector2(150, 150), Color(0.95, 0.78, 0.35, 0.25))
 	_btn_action.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_btn_action.position = Vector2(-200, -220)
-	_btn_action.pressed.connect(func() -> void:
-		if player != null:
-			player.interact_now())
+	_btn_action.pressed.connect(_on_action)
 	root.add_child(_btn_action)
 
 	_btn_jump = _touch_button("ПРЫЖОК", Vector2(110, 110), Color(0.55, 0.75, 1.0, 0.22))
@@ -181,10 +179,7 @@ func _build_lift_panel(root: Control) -> void:
 
 	var doors_btn := Button.new()
 	doors_btn.text = "Двери"
-	doors_btn.pressed.connect(func() -> void:
-		if _elevator != null:
-			_elevator.toggle_doors()
-		_update_panel_status())
+	doors_btn.pressed.connect(_on_doors_pressed)
 	row.add_child(doors_btn)
 
 	var close_btn := Button.new()
@@ -204,14 +199,9 @@ func open_lift_panel(elevator: Elevator) -> void:
 		b.text = str(f)
 		b.custom_minimum_size = Vector2(62, 52)
 		b.focus_mode = Control.FOCUS_NONE
-		var floor_index := f
-		var here := f == elevator.current_floor
-		if here:
+		if f == elevator.current_floor:
 			b.modulate = Color(1.0, 0.9, 0.55)
-		b.pressed.connect(func() -> void:
-			if _elevator != null:
-				_elevator.request_floor(floor_index)
-			_update_panel_status())
+		b.pressed.connect(_on_floor_pressed.bind(f))
 		_panel_grid.add_child(b)
 	_panel.visible = true
 	_update_panel_status()
@@ -264,6 +254,23 @@ func _process(delta: float) -> void:
 			_msg.text = ""
 	if _panel != null and _panel.visible and _elevator != null:
 		_update_panel_status()
+
+
+func _on_action() -> void:
+	if player != null:
+		player.interact_now()
+
+
+func _on_doors_pressed() -> void:
+	if _elevator != null:
+		_elevator.toggle_doors()
+	_update_panel_status()
+
+
+func _on_floor_pressed(f: int) -> void:
+	if _elevator != null:
+		_elevator.request_floor(f)
+	_update_panel_status()
 
 
 func _on_jump() -> void:

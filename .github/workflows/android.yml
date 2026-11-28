@@ -15,6 +15,9 @@ env:
   GODOT_VERSION: "4.4.1"
   GODOT_BIN: ${{ github.workspace }}/.tools/godot
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     name: Сборка APK (Godot 4 + Android SDK)
@@ -61,16 +64,21 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Пакеты Android SDK
+      - name: Android SDK (ручная установка)
         run: |
           set -euo pipefail
-          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" \
-            "platform-tools" "build-tools;34.0.0" "platforms;android-34"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          export ANDROID_SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
+          curl -sSL -o /tmp/cmdline.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          rm -rf /tmp/cmdline && mkdir -p /tmp/cmdline
+          unzip -q /tmp/cmdline.zip -d /tmp/cmdline
+          rm -rf "$ANDROID_SDK_ROOT/cmdline-tools/latest"
+          mv /tmp/cmdline/cmdline-tools "$ANDROID_SDK_ROOT/cmdline-tools/latest"
+          SDKM="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --sdk_root="$ANDROID_SDK_ROOT" --licenses > /dev/null 2>&1 || true
+          "$SDKM" --sdk_root="$ANDROID_SDK_ROOT" "platform-tools" "build-tools;34.0.0" "platforms;android-34" 2>&1 | tail -n 20
           ls "$ANDROID_SDK_ROOT/build-tools/34.0.0" | head
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> "$GITHUB_ENV"
 
       - name: Debug keystore и editor settings Godot
         run: |
@@ -97,7 +105,7 @@ jobs:
       - name: Импорт ресурсов (glTF)
         run: |
           set -o pipefail
-          "$GODOT_BIN" --headless --path . --import 2>&1 | tail -n 60
+          "$GODOT_BIN" --headless --path . --import 2>&1 | tee import.log | tail -n 60
 
       - name: Самопроверка сцены (headless)
         run: |
@@ -113,7 +121,7 @@ jobs:
           export CAPTURE_DIR="$GITHUB_WORKSPACE/captures"
           mkdir -p "$CAPTURE_DIR"
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" \
-            "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 1280x720 -- --capture 2>&1 | tail -n 80
+            "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 1280x720 -- --capture 2>&1 | tee capture.log | tail -n 80
           ls -la captures || true
 
       - name: Экспорт APK
@@ -134,6 +142,48 @@ jobs:
             captures/*.png
             selftest.log
             export.log
+
+      - name: Самоотчёт (логи в репозиторий)
+        if: always()
+        run: |
+          set -uo pipefail
+          mkdir -p ci
+          {
+            echo "# Последний прогон CI"
+            echo
+            echo "- run: ${{ github.run_id }} / ${{ github.ref_name }}"
+            echo "- commit: ${{ github.sha }}"
+            echo
+            echo "## import.log (хвост)"
+            echo '```'
+            tail -n 120 import.log 2>/dev/null || echo "(нет файла)"
+            echo '```'
+            echo "## selftest.log"
+            echo '```'
+            tail -n 120 selftest.log 2>/dev/null || echo "(нет файла)"
+            echo '```'
+            echo "## export.log (хвост)"
+            echo '```'
+            tail -n 120 export.log 2>/dev/null || echo "(нет файла)"
+            echo '```'
+            echo "## capture.log (хвост)"
+            echo '```'
+            tail -n 80 capture.log 2>/dev/null || echo "(нет файла)"
+            echo '```'
+            echo "## captures"
+            echo '```'
+            ls -la captures 2>/dev/null || echo "(нет папки)"
+            echo '```'
+            echo "## build"
+            echo '```'
+            ls -la build 2>/dev/null || echo "(нет папки)"
+            echo '```'
+          } > ci/last-run.md
+          git config user.email "ci@users.noreply.github.com"
+          git config user.name "ci-report"
+          git add -f ci/last-run.md
+          git commit -m "ci: отчёт прогона ${GITHUB_RUN_ID} [skip ci]" || exit 0
+          git push origin "HEAD:${{ github.ref_name }}" || echo "push отчёта не удался"
 
       - name: Итог
         if: always()

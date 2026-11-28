@@ -140,14 +140,21 @@ func _add_shell_collision(holder: Node3D, inst: Node) -> void:
 func _add_locked_notice(root: Node3D) -> void:
 	var it := Interactable.create_box(Vector3(0.0, 2.1, 6.9), Vector3(4.0, 2.2, 1.4),
 			"Дверь заперта — этот подъезд закрыт")
-	it.prompt_provider = func() -> String: return "Дверь заперта — этот подъезд закрыт"
-	it.used.connect(func(who: Node) -> void:
-		var hud_node: Node = null
-		if who != null and who.get("hud") != null:
-			hud_node = who.get("hud")
-		if hud_node != null and hud_node.has_method("show_message"):
-			hud_node.show_message("Закрыто: в этой версии игры открыт только подъезд дома №2.", 4.0))
+	it.prompt_provider = _locked_prompt
+	it.used.connect(_on_locked_notice)
 	root.add_child(it)
+
+
+func _locked_prompt() -> String:
+	return "Дверь заперта — этот подъезд закрыт"
+
+
+func _on_locked_notice(who: Node) -> void:
+	if who == null:
+		return
+	var hud_node: Variant = who.get("hud")
+	if hud_node != null and hud_node is Node and (hud_node as Node).has_method("show_message"):
+		(hud_node as Node).show_message("Закрыто: в этой версии открыт только подъезд дома №2.", 4.5)
 
 
 func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:

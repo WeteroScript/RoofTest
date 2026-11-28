@@ -88,9 +88,12 @@ func set_open(value: bool, instant: bool = false) -> void:
 	_tween = create_tween()
 	_tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_tween.tween_method(_apply_angle, from, target, anim_time)
-	_tween.tween_callback(func() -> void:
-		_busy = false
-		state_changed.emit(is_open))
+	_tween.tween_callback(_on_anim_finished)
+
+
+func _on_anim_finished() -> void:
+	_busy = false
+	state_changed.emit(is_open)
 
 
 func _current_angle() -> float:
