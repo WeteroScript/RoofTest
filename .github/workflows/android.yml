@@ -130,12 +130,27 @@ jobs:
             "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 1280x720 -- --capture 2>&1 | tee capture.log | tail -n 80
           ls -la "$RUNNER_TEMP/captures" || true
 
+      - name: Gradle-шаблон Android (для minSdk 26)
+        run: |
+          set -o pipefail
+          if "$GODOT_BIN" --headless --path . --install-android-build-template 2>&1 | tee -a export.log | tail -n 20; then
+            echo "GRADLE_OK=1" >> "$GITHUB_ENV"
+            echo "Шаблон Gradle установлен"
+          else
+            echo "Шаблон Gradle поставить не удалось — откатываемся на прямой экспорт"
+            sed -i 's|gradle_build/use_gradle_build=true|gradle_build/use_gradle_build=false|; s|gradle_build/min_sdk="26"|gradle_build/min_sdk=""|; s|gradle_build/target_sdk="34"|gradle_build/target_sdk=""|' export_presets.cfg
+          fi
+
       - name: Экспорт APK
         run: |
           set -o pipefail
           mkdir -p build
-          "$GODOT_BIN" --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/build/rooftest-debug.apk" 2>&1 | tee export.log | tail -n 80
+          "$GODOT_BIN" --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/build/rooftest-debug.apk" 2>&1 | tee -a export.log | tail -n 80
           ls -la build
+          if [ -f build/rooftest-debug.apk ]; then
+            "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2" dump badging build/rooftest-debug.apk 2>/dev/null \
+              | grep -E "package: name|sdkVersion|targetSdkVersion" | head -n 5 || true
+          fi
 
       - name: Артефакты
         if: always()
