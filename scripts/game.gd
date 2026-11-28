@@ -391,7 +391,10 @@ func _run_walktest() -> void:
 	var tower_p: Vector3 = tower.global_position
 
 	# --- 1. Дверь подъезда: наведение взглядом и открытие
-	_place(Vector3(-682.5, 0.55, -760.2), 0.0, 0.0)
+	# Стоим строго напротив левой створки: зоны внимания створок стыкуются
+	# около x=-682.5, и проверочный луч должен смотреть в ту же створку,
+	# которую открывает игрок.
+	_place(Vector3(-683.1, 0.55, -760.2), 0.0, 0.0)
 	await _wait_frames(6)
 	var tgt: Node = player.get_target()
 	var prompt := "" if tgt == null else str(tgt.get_prompt())
@@ -409,6 +412,8 @@ func _run_walktest() -> void:
 	var door_open := _ray_hit(Vector3(-683.0, 1.9, -761.4), Vector3(-683.0, 1.9, -764.2), 1).is_empty()
 	_check(blocked_before, "дверь до открытия перекрывала проём")
 	_check(door_open, "после открытия проём свободен")
+	var used_door: Node = tgt.get_parent()
+	_check(used_door != null and bool(used_door.get("is_open")), "створка открылась по действию игрока")
 
 	# --- 2. Вход в тамбур и кнопка вызова лифта
 	_place(Vector3(-682.5, 1.25, -764.6), 0.0, 0.0)
