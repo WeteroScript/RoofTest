@@ -1,34 +1,10 @@
 # Последний прогон CI
 
-- run: 46181040145 / arena/0697b059-rooftest
-- commit: 00fbce2487eb0f1f15d8065b11e801ccb737c897
+- run: 46181569893 / arena/0697b059-rooftest
+- commit: 29960f79c0fec89826908b0146a396e34e404c53
 
 ## import.log (хвост)
 ```
-first_scan_filesystem: begin: Project initialization steps: 5
-	first_scan_filesystem: step 0: Scanning file structure...
-	first_scan_filesystem: step 1: Loading global class names...
-	first_scan_filesystem: step 2: Verifying GDExtensions...
-	first_scan_filesystem: step 3: Creating autoload scripts...
-	first_scan_filesystem: step 4: Initializing plugins...
-	first_scan_filesystem: step 5: Starting file scan...
-first_scan_filesystem: end
-update_scripts_classes: begin: Registering global classes... steps: 9
-	update_scripts_classes: step 0: CityBuilder
-	update_scripts_classes: step 1: Elevator
-	update_scripts_classes: step 2: EntranceTower
-	update_scripts_classes: step 3: 
-	update_scripts_classes: step 4: HingeDoor
-	update_scripts_classes: step 5: Hud
-	update_scripts_classes: step 6: Interactable
-	update_scripts_classes: step 7: Player
-	update_scripts_classes: step 8: GUtil
-update_scripts_classes: end
-_update_scan_actions: begin: Scanning actions... steps: 14
-	_update_scan_actions: step 0: city_map.glb
-	_update_scan_actions: step 1: soviet_9_floor.glb
-	_update_scan_actions: step 2: soviet_12_floor.glb
-	_update_scan_actions: step 3: soviet_16_floor.glb
 	_update_scan_actions: step 4: soviet_entrance.glb
 	_update_scan_actions: step 5: aged_concrete_basecolor.png
 	_update_scan_actions: step 6: aged_concrete_normal.png
@@ -38,9 +14,17 @@ _update_scan_actions: begin: Scanning actions... steps: 14
 	_update_scan_actions: step 10: painted_old_steel_normal.png
 	_update_scan_actions: step 11: roof_membrane_basecolor.png
 	_update_scan_actions: step 12: roof_membrane_normal.png
-	_update_scan_actions: step 13: icon.svg
+	_update_scan_actions: step 13: 01_street.png
+	_update_scan_actions: step 14: 02_entrance.png
+	_update_scan_actions: step 15: 03_lobby.png
+	_update_scan_actions: step 16: 04_cabin.png
+	_update_scan_actions: step 17: 05_floor5.png
+	_update_scan_actions: step 18: 06_roof.png
+	_update_scan_actions: step 19: 07_roof_wide.png
+	_update_scan_actions: step 20: 08_district.png
+	_update_scan_actions: step 21: icon.svg
 _update_scan_actions: end
-reimport: begin: (Re)Importing Assets steps: 14
+reimport: begin: (Re)Importing Assets steps: 22
 	reimport: step 0: Preparing files to reimport...
 	reimport: step 1: Preparing files to reimport...
 	reimport: step 2: Preparing files to reimport...
@@ -55,17 +39,33 @@ reimport: begin: (Re)Importing Assets steps: 14
 	reimport: step 11: Preparing files to reimport...
 	reimport: step 12: Preparing files to reimport...
 	reimport: step 13: Preparing files to reimport...
+	reimport: step 14: Preparing files to reimport...
+	reimport: step 15: Preparing files to reimport...
+	reimport: step 16: Preparing files to reimport...
+	reimport: step 17: Preparing files to reimport...
+	reimport: step 18: Preparing files to reimport...
+	reimport: step 19: Preparing files to reimport...
+	reimport: step 20: Preparing files to reimport...
+	reimport: step 21: Preparing files to reimport...
 	reimport: step 0: Executing pre-reimport operations...
-	reimport: step 0: aged_concrete_basecolor.png
-	reimport: step 1: aged_concrete_normal.png
-	reimport: step 2: old_green_door_paint_basecolor.png
-	reimport: step 3: old_green_door_paint_normal.png
-	reimport: step 4: painted_old_steel_basecolor.png
-	reimport: step 5: painted_old_steel_normal.png
-	reimport: step 6: roof_membrane_basecolor.png
-	reimport: step 7: roof_membrane_normal.png
-	reimport: step 8: icon.svg
-	reimport: step 9: city_map.glb
+	reimport: step 0: icon.svg
+	reimport: step 1: 08_district.png
+	reimport: step 2: 07_roof_wide.png
+	reimport: step 3: 06_roof.png
+	reimport: step 4: 05_floor5.png
+	reimport: step 5: 04_cabin.png
+	reimport: step 6: 03_lobby.png
+	reimport: step 7: 02_entrance.png
+	reimport: step 8: 01_street.png
+	reimport: step 9: roof_membrane_normal.png
+	reimport: step 10: roof_membrane_basecolor.png
+	reimport: step 11: painted_old_steel_normal.png
+	reimport: step 12: painted_old_steel_basecolor.png
+	reimport: step 13: old_green_door_paint_normal.png
+	reimport: step 14: old_green_door_paint_basecolor.png
+	reimport: step 15: aged_concrete_normal.png
+	reimport: step 16: aged_concrete_basecolor.png
+	reimport: step 17: soviet_entrance.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -73,7 +73,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 10: soviet_9_floor.glb
+	reimport: step 18: soviet_16_floor.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -81,7 +81,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 11: soviet_12_floor.glb
+	reimport: step 19: soviet_12_floor.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -89,7 +89,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 12: soviet_16_floor.glb
+	reimport: step 20: soviet_9_floor.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -97,7 +97,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 13: soviet_entrance.glb
+	reimport: step 21: city_map.glb
 import: begin: Import Scene steps: 104
 	import: step 0: Importing Scene...
 	import: step 2: Running Custom Script...
@@ -105,7 +105,7 @@ import: begin: Import Scene steps: 104
 ERROR: Parameter "t" is null.
    at: texture_2d_get (servers/rendering/dummy/storage/texture_storage.h:107)
 import: end
-	reimport: step 14: Finalizing Asset Import...
+	reimport: step 22: Finalizing Asset Import...
 reimport: end
 update_script_paths_documentation: begin: Updating scripts documentation steps: 9
 	update_script_paths_documentation: step 0: city_builder.gd
@@ -118,7 +118,7 @@ update_script_paths_documentation: begin: Updating scripts documentation steps: 
 	update_script_paths_documentation: step 7: player.gd
 	update_script_paths_documentation: step 8: util.gd
 update_script_paths_documentation: end
-reimport: begin: (Re)Importing Assets steps: 14
+reimport: begin: (Re)Importing Assets steps: 22
 	reimport: step 0: Executing post-reimport operations...
 reimport: end
 loading_editor_layout: begin: Loading editor steps: 5
@@ -289,32 +289,40 @@ CAPTURE dir=/home/runner/work/_temp/captures
 CAPTURE /home/runner/work/_temp/captures/01_street.png err=0
 CAPTURE /home/runner/work/_temp/captures/02_entrance.png err=0
 CAPTURE /home/runner/work/_temp/captures/03_lobby.png err=0
-CAPTURE /home/runner/work/_temp/captures/04_cabin.png err=0
-CAPTURE /home/runner/work/_temp/captures/05_floor5.png err=0
-CAPTURE /home/runner/work/_temp/captures/06_roof.png err=0
-CAPTURE /home/runner/work/_temp/captures/07_roof_wide.png err=0
-CAPTURE /home/runner/work/_temp/captures/08_district.png err=0
+CAPTURE /home/runner/work/_temp/captures/04_lift_landing.png err=0
+CAPTURE /home/runner/work/_temp/captures/05_cabin.png err=0
+CAPTURE /home/runner/work/_temp/captures/06_stairs.png err=0
+CAPTURE /home/runner/work/_temp/captures/07_top_hatch.png err=0
+CAPTURE /home/runner/work/_temp/captures/08_tech_floor.png err=0
+CAPTURE /home/runner/work/_temp/captures/09_roof.png err=0
+CAPTURE /home/runner/work/_temp/captures/10_roof_air.png err=0
+CAPTURE /home/runner/work/_temp/captures/11_building.png err=0
+CAPTURE /home/runner/work/_temp/captures/12_district.png err=0
 CAPTURE done
 ```
 ## captures
 ```
-total 7784
-drwxr-xr-x 2 runner runner    4096 Nov 28 19:27 .
-drwxr-xr-x 6 runner runner    4096 Nov 28 19:28 ..
--rw-r--r-- 1 runner runner  662652 Nov 28 19:26 01_street.png
--rw-r--r-- 1 runner runner  679124 Nov 28 19:26 02_entrance.png
--rw-r--r-- 1 runner runner 1238292 Nov 28 19:26 03_lobby.png
--rw-r--r-- 1 runner runner 1680931 Nov 28 19:26 04_cabin.png
--rw-r--r-- 1 runner runner  964332 Nov 28 19:27 05_floor5.png
--rw-r--r-- 1 runner runner 1005388 Nov 28 19:27 06_roof.png
--rw-r--r-- 1 runner runner  881748 Nov 28 19:27 07_roof_wide.png
--rw-r--r-- 1 runner runner  834268 Nov 28 19:27 08_district.png
+total 13412
+drwxr-xr-x 2 runner runner    4096 Nov 28 19:34 .
+drwxr-xr-x 6 runner runner    4096 Nov 28 19:35 ..
+-rw-r--r-- 1 runner runner  675515 Nov 28 19:32 01_street.png
+-rw-r--r-- 1 runner runner  611760 Nov 28 19:32 02_entrance.png
+-rw-r--r-- 1 runner runner 1497604 Nov 28 19:32 03_lobby.png
+-rw-r--r-- 1 runner runner 1876544 Nov 28 19:32 04_lift_landing.png
+-rw-r--r-- 1 runner runner 2087887 Nov 28 19:33 05_cabin.png
+-rw-r--r-- 1 runner runner 1133380 Nov 28 19:33 06_stairs.png
+-rw-r--r-- 1 runner runner 1234857 Nov 28 19:33 07_top_hatch.png
+-rw-r--r-- 1 runner runner 1187001 Nov 28 19:33 08_tech_floor.png
+-rw-r--r-- 1 runner runner 1014598 Nov 28 19:34 09_roof.png
+-rw-r--r-- 1 runner runner  753018 Nov 28 19:34 10_roof_air.png
+-rw-r--r-- 1 runner runner  842316 Nov 28 19:34 11_building.png
+-rw-r--r-- 1 runner runner  790961 Nov 28 19:34 12_district.png
 ```
 ## build
 ```
-total 117588
-drwxr-xr-x  2 runner runner      4096 Nov 28 19:28 .
-drwxr-xr-x 11 runner runner      4096 Nov 28 19:27 ..
--rw-r--r--  1 runner runner 119450021 Nov 28 19:27 rooftest-debug.apk
--rw-r--r--  1 runner runner    947635 Nov 28 19:27 rooftest-debug.apk.idsig
+total 122640
+drwxr-xr-x  2 runner runner      4096 Nov 28 19:35 .
+drwxr-xr-x 11 runner runner      4096 Nov 28 19:34 ..
+-rw-r--r--  1 runner runner 124583931 Nov 28 19:35 rooftest-debug.apk
+-rw-r--r--  1 runner runner    988594 Nov 28 19:35 rooftest-debug.apk.idsig
 ```
