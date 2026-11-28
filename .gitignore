@@ -1,0 +1,12 @@
+# Godot
+.godot/
+build/
+captures/
+*.apk
+*.aab
+*.keystore
+debug.keystore
+
+# CI / local
+.import/
+export_credentials.cfg

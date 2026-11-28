@@ -1,0 +1,257 @@
+class_name CityBuilder
+extends Node3D
+
+## Сборка района: карта 2×2 км, десять домов на размеченных площадках,
+## один «играбельный» 9-этажный дом с четырьмя подъездами, лифтами,
+## люками и выходом на кровлю.
+
+const MAP_PATH := "res://assets/models/city_map.glb"
+const SHELL_9 := "res://assets/models/soviet_9_floor.glb"
+const SHELL_12 := "res://assets/models/soviet_12_floor.glb"
+const SHELL_16 := "res://assets/models/soviet_16_floor.glb"
+
+const PLAIN_FORBIDDEN := ["leaf", "leaf_dark", "leaf_light", "bark", "light_glow",
+		"white", "sign", "paint_white", "paint_yellow", "paint_red", "paint_blue"]
+
+## Площадки из validation_report карты: центр (X, Y карты), размер, поворот здания.
+const PADS := [
+	{"pos": Vector2(-790.0, 770.0), "yaw": 0.0, "shell": "12", "playable": false},
+	{"pos": Vector2(-675.0, 770.0), "yaw": 0.0, "shell": "9", "playable": true},
+	{"pos": Vector2(-560.0, 770.0), "yaw": 0.0, "shell": "12", "playable": false},
+	{"pos": Vector2(-735.0, 600.0), "yaw": 0.0, "shell": "16", "playable": false},
+	{"pos": Vector2(-620.0, 600.0), "yaw": 0.0, "shell": "9", "playable": false},
+	{"pos": Vector2(550.0, -770.0), "yaw": -90.0, "shell": "12", "playable": false},
+	{"pos": Vector2(670.0, -770.0), "yaw": -90.0, "shell": "9", "playable": false},
+	{"pos": Vector2(790.0, -770.0), "yaw": -90.0, "shell": "16", "playable": false},
+	{"pos": Vector2(610.0, -590.0), "yaw": -90.0, "shell": "12", "playable": false},
+	{"pos": Vector2(730.0, -590.0), "yaw": -90.0, "shell": "16", "playable": false},
+]
+
+var player: Node3D = null
+var hud: Node = null
+
+var spawn_position := Vector3(-682.5, 1.6, -750.0)
+var spawn_yaw := 0.0
+
+var buildings: Array = []
+var towers: Array = []
+var playable_root: Node3D = null
+var stats := {}
+
+
+func build_city() -> void:
+	var t0 := Time.get_ticks_msec()
+	_build_map()
+	for pad in PADS:
+		var b := _build_building(pad)
+		buildings.append(b)
+		if pad.playable:
+			playable_root = b
+			_build_playable_interior(b, pad)
+	stats["build_ms"] = Time.get_ticks_msec() - t0
+	stats["buildings"] = buildings.size()
+	stats["towers"] = towers.size()
+
+
+func _build_map() -> void:
+	var packed: PackedScene = load(MAP_PATH) as PackedScene
+	if packed == null:
+		push_error("Нет карты города: " + MAP_PATH)
+		return
+	var holder := Node3D.new()
+	holder.name = "CityMap"
+	holder.rotation_degrees = Vector3(-90, 0, 0)
+	var inst: Node = packed.instantiate()
+	holder.add_child(inst)
+	add_child(holder)
+	var bodies := 0
+	for mi in GUtil.collect_meshes(inst):
+		var n := GUtil.norm(str(mi.name))
+		var skip := false
+		for bad in PLAIN_FORBIDDEN:
+			if n.find(bad) >= 0:
+				skip = true
+				break
+		if skip:
+			continue
+		mi.create_trimesh_collision()
+		bodies += 1
+	stats["map_collision_meshes"] = bodies
+
+
+func _shell_path(kind: String) -> String:
+	match kind:
+		"12":
+			return SHELL_12
+		"16":
+			return SHELL_16
+		_:
+			return SHELL_9
+
+
+func _build_building(pad: Dictionary) -> Node3D:
+	var root := Node3D.new()
+	var p: Vector2 = pad.pos
+	root.name = "House_%s_%d" % [pad.shell, buildings.size()]
+	root.position = Vector3(p.x, 0.0, -p.y)
+	root.rotation_degrees = Vector3(0, pad.yaw, 0)
+	add_child(root)
+
+	var holder := Node3D.new()
+	holder.name = "Shell"
+	holder.rotation_degrees = Vector3(-90, 0, 0)
+	root.add_child(holder)
+	var packed: PackedScene = load(_shell_path(pad.shell)) as PackedScene
+	if packed == null:
+		push_error("Нет модели дома")
+		return root
+	var inst: Node = packed.instantiate()
+	holder.add_child(inst)
+	root.set_meta("holder", holder)
+	root.set_meta("instance", inst)
+
+	if not bool(pad.get("playable", false)):
+		_add_shell_collision(holder, inst)
+		_add_locked_notice(root)
+	return root
+
+
+func _add_shell_collision(holder: Node3D, inst: Node) -> void:
+	var box := AABB()
+	var first := true
+	for mi in GUtil.collect_meshes(inst):
+		var a: AABB = mi.get_aabb()
+		if first:
+			box = a
+			first = false
+		else:
+			box = box.merge(a)
+	if first:
+		return
+	var body := StaticBody3D.new()
+	body.name = "ShellCollision"
+	var cs := CollisionShape3D.new()
+	cs.shape = GUtil.box_shape(box.size * Vector3(1.0, 1.0, 1.0))
+	cs.position = box.get_center()
+	body.add_child(cs)
+	holder.add_child(body)
+
+
+func _add_locked_notice(root: Node3D) -> void:
+	var it := Interactable.create_box(Vector3(0.0, 2.1, 6.9), Vector3(4.0, 2.2, 1.4),
+			"Дверь заперта — этот подъезд закрыт")
+	it.prompt_provider = func() -> String: return "Дверь заперта — этот подъезд закрыт"
+	it.used.connect(func(who: Node) -> void:
+		var hud_node: Node = null
+		if who != null and who.get("hud") != null:
+			hud_node = who.get("hud")
+		if hud_node != null and hud_node.has_method("show_message"):
+			hud_node.show_message("Закрыто: в этой версии игры открыт только подъезд дома №2.", 4.0))
+	root.add_child(it)
+
+
+func _build_playable_interior(root: Node3D, _pad: Dictionary) -> void:
+	var holder: Node3D = root.get_meta("holder")
+	var inst: Node3D = root.get_meta("instance")
+	var roof_y := 25.0
+
+	# Прячем створки подъездных дверей карты: у них нет отдельных узлов,
+	# поэтому на их место ставим собственные анимируемые полотна.
+	for mi in GUtil.collect_meshes(inst):
+		var n := GUtil.norm(str(mi.name))
+		if n.find("door_brown") >= 0 or n.find("door_glass") >= 0:
+			mi.visible = false
+		if n.find("кровля") >= 0 and n.find("roof") >= 0:
+			var a: AABB = mi.get_aabb()
+			roof_y = maxf(roof_y, a.end.z)
+
+	# Четыре подъезда: x из манифеста дома, фасад на y = -6.5 (модуль Y).
+	var entrances: Array = [-22.5, -7.5, 7.5, 22.5]
+	var hole_rects: Array = []
+	for ex in entrances:
+		var tower := EntranceTower.new()
+		tower.name = "Tower_%d" % int(ex)
+		tower.floors = 9
+		tower.roof_y = roof_y
+		tower.base_y = 1.2
+		tower.player = player
+		tower.hud = hud
+		root.add_child(tower)
+		tower.position = Vector3(ex, 1.2, 2.65)
+		tower.rotation_degrees = Vector3(-90, 0, 0)
+		if tower.build():
+			towers.append(tower)
+			hole_rects.append(tower.get_roof_hole_rect_gltf())
+		else:
+			tower.queue_free()
+
+	# Прорезаем проёмы люков в готовой кровле здания.
+	var cut := 0
+	for mi in GUtil.collect_meshes(inst):
+		var n2 := GUtil.norm(str(mi.name))
+		if n2.find("кровля") >= 0:
+			cut += GUtil.cut_mesh_rects(mi, hole_rects)
+	stats["roof_triangles_cut"] = cut
+
+	# Коллизия оболочки дома (уже с проёмами в кровле).
+	for mi2 in GUtil.collect_meshes(inst):
+		if mi2.visible:
+			mi2.create_trimesh_collision()
+
+	# Входные двери подъездов.
+	for ex2 in entrances:
+		_make_entrance_doors(root, float(ex2))
+
+
+func _make_entrance_doors(root: Node3D, ex: float) -> void:
+	var facade_z := 6.5
+	var door_y := 1.2
+	var mat := GUtil.mat("door_paint")
+	# Левая створка: петли слева, полотно уходит внутрь (-Z).
+	var left := HingeDoor.new()
+	left.name = "EntranceDoor_L_%d" % int(ex)
+	left.axis = 1
+	left.open_angle_deg = 95.0
+	left.open_prompt = "Открыть дверь подъезда"
+	left.close_prompt = "Закрыть дверь подъезда"
+	left.position = Vector3(ex - 0.93, door_y, facade_z)
+	left.use_box_center = Vector3(0.45, 1.1, 0.0)
+	left.use_box_size = Vector3(1.0, 2.2, 1.3)
+	root.add_child(left)
+	left.add_visual_box(Vector3(0.90, 2.20, 0.07), Vector3(0.45, 1.10, 0.0), mat)
+	left.add_collision(Vector3(0.45, 1.10, 0.0), Vector3(0.90, 2.20, 0.09))
+	left.finalize()
+
+	# Правая створка: петли справа.
+	var right := HingeDoor.new()
+	right.name = "EntranceDoor_R_%d" % int(ex)
+	right.axis = 1
+	right.open_angle_deg = -95.0
+	right.open_prompt = "Открыть дверь подъезда"
+	right.close_prompt = "Закрыть дверь подъезда"
+	right.position = Vector3(ex + 0.93, door_y, facade_z)
+	right.use_box_center = Vector3(-0.45, 1.1, 0.0)
+	right.use_box_size = Vector3(1.0, 2.2, 1.3)
+	root.add_child(right)
+	right.add_visual_box(Vector3(0.90, 2.20, 0.07), Vector3(-0.45, 1.10, 0.0), mat)
+	right.add_collision(Vector3(-0.45, 1.10, 0.0), Vector3(0.90, 2.20, 0.09))
+	right.finalize()
+
+
+func _process(_delta: float) -> void:
+	pass
+
+
+## Ближайший подъезд к точке (для подсказок и отладки).
+func nearest_entrance(pos: Vector3) -> Vector3:
+	var best := Vector3.ZERO
+	var best_d := 1e12
+	for b in buildings:
+		if b == playable_root:
+			for ex in [-22.5, -7.5, 7.5, 22.5]:
+				var wp: Vector3 = b.global_transform * Vector3(ex, 1.2, 6.9)
+				var d: float = wp.distance_to(pos)
+				if d < best_d:
+					best_d = d
+					best = wp
+	return best

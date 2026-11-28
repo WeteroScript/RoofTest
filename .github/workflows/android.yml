@@ -1,0 +1,155 @@
+name: Android APK
+
+on:
+  push:
+    branches: ["main", "arena/**"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.4.1"
+  GODOT_BIN: ${{ github.workspace }}/.tools/godot
+
+jobs:
+  build-apk:
+    name: Сборка APK (Godot 4 + Android SDK)
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Кэш Godot и шаблонов экспорта
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tools
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-${{ runner.os }}
+
+      - name: Скачать Godot и export templates
+        run: |
+          set -euo pipefail
+          mkdir -p .tools "$HOME/.local/share/godot/export_templates"
+          if [ ! -x "$GODOT_BIN" ]; then
+            echo "== скачиваем редактор Godot =="
+            curl -sSL -o /tmp/godot.zip \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+            unzip -o -q /tmp/godot.zip -d .tools
+            mv ".tools/Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$GODOT_BIN"
+            chmod +x "$GODOT_BIN"
+          fi
+          if [ ! -d "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable" ]; then
+            echo "== скачиваем export templates =="
+            curl -sSL -o /tmp/templates.tpz \
+              "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            rm -rf /tmp/tpl && mkdir -p /tmp/tpl
+            unzip -o -q /tmp/templates.tpz -d /tmp/tpl
+            mv /tmp/tpl/templates "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          fi
+          "$GODOT_BIN" --version
+
+      - name: Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Пакеты Android SDK
+        run: |
+          set -euo pipefail
+          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" \
+            "platform-tools" "build-tools;34.0.0" "platforms;android-34"
+          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+          ls "$ANDROID_SDK_ROOT/build-tools/34.0.0" | head
+
+      - name: Debug keystore и editor settings Godot
+        run: |
+          set -euo pipefail
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android \
+            -keystore "$GITHUB_WORKSPACE/debug.keystore" -storepass android \
+            -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/debug_keystore = "$GITHUB_WORKSPACE/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          export/android/force_system_user = false
+          export/android/use_apksigner = true
+          export/android/shutdown_adb_on_exit = true
+          EOF
+          cat "$HOME/.config/godot/editor_settings-4.4.tres"
+
+      - name: Импорт ресурсов (glTF)
+        run: |
+          set -o pipefail
+          "$GODOT_BIN" --headless --path . --import 2>&1 | tail -n 60
+
+      - name: Самопроверка сцены (headless)
+        run: |
+          set -o pipefail
+          timeout 600 "$GODOT_BIN" --headless --path . -- --selftest 2>&1 | tee selftest.log | tail -n 80
+          grep -q "SELFTEST ok" selftest.log
+
+      - name: Скриншоты (xvfb + llvmpipe)
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils
+          export CAPTURE_DIR="$GITHUB_WORKSPACE/captures"
+          mkdir -p "$CAPTURE_DIR"
+          timeout 900 xvfb-run -a -s "-screen 0 1280x720x24" \
+            "$GODOT_BIN" --path . --rendering-driver opengl3 --resolution 1280x720 -- --capture 2>&1 | tail -n 80
+          ls -la captures || true
+
+      - name: Экспорт APK
+        run: |
+          set -o pipefail
+          mkdir -p build
+          "$GODOT_BIN" --headless --path . --export-debug "Android" "$GITHUB_WORKSPACE/build/rooftest-debug.apk" 2>&1 | tee export.log | tail -n 80
+          ls -la build
+
+      - name: Артефакты
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rooftest-apk
+          if-no-files-found: warn
+          path: |
+            build/*.apk
+            captures/*.png
+            selftest.log
+            export.log
+
+      - name: Итог
+        if: always()
+        run: |
+          {
+            echo "## Rooftest APK"
+            echo ""
+            if [ -f build/rooftest-debug.apk ]; then
+              echo "- APK: $(du -h build/rooftest-debug.apk | cut -f1)"
+            else
+              echo "- APK не собран"
+            fi
+            echo "- Скриншотов: $(ls captures 2>/dev/null | wc -l)"
+            echo ""
+            echo "### selftest"
+            echo '```'
+            tail -n 40 selftest.log 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
