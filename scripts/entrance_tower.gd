@@ -39,6 +39,11 @@ var _roof_exit_door: HingeDoor
 var _stats := {}
 var _building := false
 
+## На слабых мобильных GPU (PowerVR и подобных) модуль подъезда на 891 меш
+## валит драйвер. В этом режиме подъезд строится из простых боксов.
+static var use_lite := false
+var _visual_boxes := false
+
 ## Колбэк прогресса: `progress.call(текст, доля 0..1)`.
 var progress: Callable = Callable()
 
@@ -57,6 +62,8 @@ func _note(text: String, frac: float) -> void:
 ## (ANR), ни разовую аллокацию под весь подъезд (OOM). Каждая фаза сообщает
 ## о себе через `progress`, отметки видны на экране загрузки и в boot.log.
 func build() -> bool:
+	if use_lite:
+		return build_lite()
 	if built or _building:
 		return built
 	_building = true
@@ -210,6 +217,175 @@ func build() -> bool:
 	_building = false
 	_note("готов", 1.0)
 	return true
+
+
+# ─────────────────────────── лёгкий режим ──────────────────────────────────
+## Подъезд без модуля soviet_entrance.glb: каркас, двери шахты, кабина и будка
+## строятся из боксов. Драйвер PowerVR на 891 меше падает, а на сотне боксов
+## всё работает; геймплей (лифт, люк, лестница, кровля) тот же.
+func build_lite() -> bool:
+	if built or _building:
+		return built
+	_building = true
+	_note("лёгкий режим: каркас", 0.10)
+	model = Node3D.new()
+	model.name = "model"
+	add_child(model)
+	ceiling_z = FLOOR_H * float(floors - 1) + 2.68
+	roof_z = roof_y - position.y
+	var top := FLOOR_H * float(floors - 1)
+	await get_tree().process_frame
+
+	_note("лёгкий режим: лифт", 0.25)
+	elevator = Elevator.new()
+	elevator.name = "Elevator"
+	elevator.floors = floors
+	elevator.setup(model.global_transform.basis * Vector3(0, 0, 1))
+	model.add_child(elevator)
+	await get_tree().process_frame
+
+	_note("лёгкий режим: этажи", 0.40)
+	_visual_boxes = true
+	_build_structure(top)
+	_visual_boxes = false
+	await get_tree().process_frame
+
+	_note("лёгкий режим: двери шахты", 0.55)
+	for f in range(1, floors + 1):
+		var dz: float = FLOOR_H * float(f - 1)
+		var left := _make_box_leaf("LandingDoor_L_%d" % f, dz, -2.03)
+		var right := _make_box_leaf("LandingDoor_R_%d" % f, dz, -1.17)
+		elevator.add_landing_doors(f, left, right, _make_blocker(dz))
+	await get_tree().process_frame
+
+	_note("лёгкий режим: кабина", 0.68)
+	_build_cabin_lite()
+	await get_tree().process_frame
+
+	_note("лёгкий режим: люк и стремянка", 0.80)
+	_build_hatch(top)
+	_build_ladder(top)
+	await get_tree().process_frame
+
+	_note("лёгкий режим: будка", 0.90)
+	_build_roof_house_lite()
+	_build_panels()
+
+	elevator.player = player
+	elevator.hud = hud
+	built = true
+	_building = false
+	_note("готов", 1.0)
+	return true
+
+
+## Полотно двери шахты: бокс в держателе, который лифт сдвигает по X.
+func _make_box_leaf(node_name: String, dz: float, x: float) -> Node3D:
+	var holder := Node3D.new()
+	holder.name = node_name
+	holder.position = Vector3(0, 0, dz)
+	model.add_child(holder)
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.86, 0.08, 2.20)
+	mi.mesh = bm
+	mi.material_override = GUtil.mat("steel")
+	mi.position = Vector3(x, -1.86, 1.10)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	holder.add_child(mi)
+	return holder
+
+
+## Кабина из боксов: те же габариты и коллизии, что в модуле.
+func _build_cabin_lite() -> void:
+	var cabin := Node3D.new()
+	cabin.name = "Cabin"
+	cabin.position = Vector3(0, 0, Elevator.CABIN_OFFSET)
+	model.add_child(cabin)
+
+	var steel := GUtil.mat("steel")
+	var panels := [
+		{"c": Vector3(-1.60, -0.82, 0.10), "s": Vector3(1.44, 1.52, 0.20)},  # пол
+		{"c": Vector3(-1.60, -0.82, 2.30), "s": Vector3(1.44, 1.52, 0.16)},  # потолок
+		{"c": Vector3(-2.36, -0.82, 1.24), "s": Vector3(0.12, 1.52, 2.20)},  # левая стена
+		{"c": Vector3(-0.84, -0.82, 1.24), "s": Vector3(0.12, 1.52, 2.20)},  # правая стена
+		{"c": Vector3(-1.60, -0.05, 1.24), "s": Vector3(1.44, 0.12, 2.20)},  # задняя стена
+	]
+	for p in panels:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = p.s
+		mi.mesh = bm
+		mi.position = p.c
+		mi.material_override = steel
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		cabin.add_child(mi)
+
+	var body := StaticBody3D.new()
+	var shapes := [
+		{"c": Vector3(-1.60, -0.82, 0.28), "s": Vector3(1.44, 1.52, 0.40)},
+		{"c": Vector3(-1.60, -0.82, 2.34), "s": Vector3(1.44, 1.52, 0.16)},
+		{"c": Vector3(-2.36, -0.82, 1.24), "s": Vector3(0.16, 1.52, 2.20)},
+		{"c": Vector3(-0.84, -0.82, 1.24), "s": Vector3(0.16, 1.52, 2.20)},
+		{"c": Vector3(-1.60, -0.05, 1.24), "s": Vector3(1.44, 0.16, 2.20)},
+	]
+	for s2 in shapes:
+		var cs := CollisionShape3D.new()
+		cs.shape = GUtil.box_shape(s2.s)
+		cs.position = s2.c
+		body.add_child(cs)
+	cabin.add_child(body)
+
+	var zone := Area3D.new()
+	zone.name = "CabinZone"
+	zone.collision_layer = 0
+	zone.collision_mask = 2
+	var zcs := CollisionShape3D.new()
+	zcs.shape = GUtil.box_shape(Vector3(1.42, 1.50, 2.10))
+	zcs.position = Vector3(-1.60, -0.82, 1.25)
+	zone.add_child(zcs)
+	cabin.add_child(zone)
+	zone.body_entered.connect(_on_cabin_zone_enter)
+
+	var panel := Interactable.create_box(Vector3(-1.14, -1.02, 1.42), Vector3(0.34, 0.52, 0.62), "Панель лифта")
+	panel.prompt_provider = func() -> String: return "Панель лифта — " + elevator.status_text()
+	panel.used.connect(_on_cabin_panel_used)
+	cabin.add_child(panel)
+
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(-1.6, -0.8, 2.15)
+	lamp.omni_range = 3.2
+	lamp.light_energy = 1.0
+	lamp.light_color = Color(1.0, 0.92, 0.8)
+	lamp.shadow_enabled = false
+	cabin.add_child(lamp)
+
+	elevator.cabin = cabin
+	elevator.current_floor = 1
+	elevator.target_floor = 1
+
+
+## Будка на кровле: стены как в модуле, дверь — бокс.
+func _build_roof_house_lite() -> void:
+	_build_roof_house([], 0.0)
+	_roof_exit_door = HingeDoor.new()
+	_roof_exit_door.name = "RoofExitDoor"
+	_roof_exit_door.axis = 2
+	_roof_exit_door.open_angle_deg = 92.0
+	_roof_exit_door.open_prompt = "Выйти на кровлю"
+	_roof_exit_door.close_prompt = "Закрыть дверь на кровлю"
+	_roof_exit_door.open_sound = "door_creak"
+	_roof_exit_door.close_sound = "door_slam"
+	_roof_exit_door.sound_pitch = 0.82
+	_roof_exit_door.sound_volume_db = -5.0
+	_roof_exit_door.use_box_size = Vector3(1.3, 1.2, 2.1)
+	_roof_exit_door.use_box_center = Vector3(0.55, -0.44, 1.15)
+	_roof_exit_door.position = Vector3(1.02, 2.79, roof_z)
+	model.add_child(_roof_exit_door)
+	_roof_exit_door.add_visual_box(Vector3(1.06, 0.08, 2.12),
+			Vector3(0.53, 0.0, 1.06), GUtil.mat("door_paint"))
+	_roof_exit_door.add_collision(Vector3(0.53, 0.0, 1.06), Vector3(1.06, 0.08, 2.12))
+	_roof_exit_door.finalize()
 
 
 static func _is_hidden_shared(n: String) -> bool:
@@ -387,6 +563,15 @@ func _box(body: StaticBody3D, center: Vector3, size: Vector3) -> CollisionShape3
 	cs.shape = GUtil.box_shape(size)
 	cs.position = center
 	body.add_child(cs)
+	if _visual_boxes:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = size
+		mi.mesh = bm
+		mi.position = center
+		mi.material_override = GUtil.mat("concrete")
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		model.add_child(mi)
 	return cs
 
 
@@ -396,6 +581,16 @@ func _ramp(body: StaticBody3D, center: Vector3, size: Vector3, angle: float, sin
 	cs.position = center - Vector3(0, 0, sink)
 	cs.rotation.x = angle
 	body.add_child(cs)
+	if _visual_boxes:
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = size
+		mi.mesh = bm
+		mi.position = cs.position
+		mi.rotation.x = angle
+		mi.material_override = GUtil.mat("concrete")
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		model.add_child(mi)
 
 
 func _add_box_visual(center: Vector3, size: Vector3, mat: Material) -> MeshInstance3D:

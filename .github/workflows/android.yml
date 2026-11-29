@@ -166,6 +166,13 @@ jobs:
           timeout 900 "$GODOT_BIN" --headless --path . --fixed-fps 60 -- --walktest 2>&1 | tee walktest.log | tail -n 220
           grep -q "WALK done" walktest.log
 
+      - name: Сквозной тест геймплея — лёгкий подъезд (headless)
+        run: |
+          set -o pipefail
+          timeout 900 "$GODOT_BIN" --headless --path . --fixed-fps 60 -- --walktest --lite 2>&1 | tee walktest-lite.log | tail -n 220
+          grep -q "WALK done" walktest-lite.log
+          grep -q "WALK failures=0" walktest-lite.log
+
       - name: Скриншоты (xvfb + llvmpipe)
         run: |
           set -o pipefail
@@ -225,6 +232,7 @@ jobs:
             ${{ runner.temp }}/captures/*.png
             selftest.log
             walktest.log
+            walktest-lite.log
             export.log
             build/sign.log
             textures.log
@@ -260,6 +268,10 @@ jobs:
             head -n 22 walktest.log 2>/dev/null || echo "(нет файла)"
             echo "..."
             tail -n 60 walktest.log 2>/dev/null || true
+            echo "## walktest-lite.log (хвост)"
+            echo '```'
+            tail -n 40 walktest-lite.log 2>/dev/null || echo "(нет файла)"
+            echo '```'
             echo "## capture.log (хвост)"
             echo '```'
             tail -n 80 capture.log 2>/dev/null || echo "(нет файла)"

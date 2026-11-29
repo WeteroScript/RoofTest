@@ -47,6 +47,13 @@ func _ready() -> void:
 
 func _boot() -> void:
 	await get_tree().process_frame
+	# На PowerVR (Redmi 9A/9C и подобные) драйвер валится на модуле подъезда
+	# из 891 меша — там строим подъезд из боксов. Тот же выбор делает
+	# безопасный режим после неудачного запуска и флаг --lite.
+	var adapter := RenderingServer.get_video_adapter_name().to_lower()
+	var lite := safe_mode or adapter.find("powervr") >= 0 or _has_user_arg("--lite")
+	EntranceTower.use_lite = lite
+	_mark("BOOT подъезд: " + ("лёгкий (боксы)" if lite else "модуль soviet_entrance"))
 	city = CityBuilder.new()
 	city.name = "City"
 	city.player = player
@@ -103,6 +110,13 @@ func _init_boot_log() -> void:
 	_mark("BOOT start %s%s" % [_device_info, " [БЕЗОПАСНЫЙ РЕЖИМ]" if safe_mode else ""])
 	if safe_mode:
 		_mark("BOOT прошлый запуск оборвался: " + _prev_fail)
+
+
+func _has_user_arg(flag: String) -> bool:
+	for a in OS.get_cmdline_user_args():
+		if a == flag:
+			return true
+	return false
 
 
 func _describe_device() -> String:
