@@ -789,16 +789,17 @@ func _add_house_wall(body: StaticBody3D, center: Vector3, size: Vector3, mat: Ma
 
 ## Кнопки вызова лифта на каждой площадке.
 func _build_panels() -> void:
-	# Светильники на площадках: без теней, чтобы не грузить мобильный GPU.
-	for f in range(1, floors + 1):
-		var lz: float = FLOOR_H * float(f - 1) + 2.35
-		var lamp := OmniLight3D.new()
-		lamp.position = Vector3(-0.4, -2.9, lz)
-		lamp.omni_range = 6.0
-		lamp.light_energy = 1.25
-		lamp.light_color = Color(1.0, 0.88, 0.72)
-		lamp.shadow_enabled = false
-		model.add_child(lamp)
+	if not use_lite:
+		# Светильники на площадках: без теней, чтобы не грузить мобильный GPU.
+		for f in range(1, floors + 1):
+			var lz: float = FLOOR_H * float(f - 1) + 2.35
+			var lamp := OmniLight3D.new()
+			lamp.position = Vector3(-0.4, -2.9, lz)
+			lamp.omni_range = 6.0
+			lamp.light_energy = 1.25
+			lamp.light_color = Color(1.0, 0.88, 0.72)
+			lamp.shadow_enabled = false
+			model.add_child(lamp)
 	for f in range(1, floors + 1):
 		var z: float = FLOOR_H * float(f - 1)
 		var it := Interactable.create_box(Vector3(-0.60, -2.30, z + 1.15),

@@ -55,6 +55,7 @@ func _boot() -> void:
 	GUtil.use_lite_materials = lite
 	if lite:
 		sun.shadow_enabled = false
+		get_viewport().scaling_3d_scale = 0.75
 	_mark("BOOT подъезд: " + ("лёгкий (боксы)" if lite else "модуль soviet_entrance"))
 	city = CityBuilder.new()
 	city.name = "City"

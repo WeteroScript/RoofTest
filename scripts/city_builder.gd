@@ -460,10 +460,36 @@ func _build_playable_interior_inner(root: Node3D) -> void:
 			await get_tree().process_frame
 	print("CITY solid_box_colliders_skipped=%d colliders=%d" % [skipped, made])
 
+	if use_lite_models:
+		_simplify_facade(inst)
+
 	# Входные двери подъездов.
 	for ex2 in entrances:
 		_make_entrance_doors(root, float(ex2))
 
+
+
+func _simplify_facade(inst: Node3D) -> void:
+	var materials: Dictionary = {}
+	for mi in GUtil.collect_meshes(inst):
+		if not mi.visible or mi.mesh == null:
+			continue
+		var name_lower := str(mi.name).to_lower()
+		if name_lower.begins_with("межпанельные швы") or name_lower.begins_with("следы эксплуатации"):
+			mi.hide()
+			continue
+		for surface in mi.mesh.get_surface_count():
+			var source := mi.get_active_material(surface) as StandardMaterial3D
+			if source == null:
+				continue
+			if not materials.has(source):
+				var material := StandardMaterial3D.new()
+				material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+				material.cull_mode = source.cull_mode
+				material.albedo_color = source.albedo_color
+				material.albedo_texture = source.albedo_texture
+				materials[source] = material
+			mi.set_surface_override_material(surface, materials[source])
 
 
 ## Расчистить колонну над люком в мешах оболочки (бетон перекрытия, надстройки).
