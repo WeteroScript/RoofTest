@@ -1,21 +1,10 @@
 # Последний прогон CI
 
-- run: 46203544783 / arena/0697b059-rooftest
-- commit: ef8bf582305306993df482f2e6c9a095eb9f1c57
+- run: 46204749414 / arena/0697b059-rooftest
+- commit: a0c1e3411dbe49d59d02ac2fcfcd0617f25683b2
 
 ## import.log (хвост)
 ```
-	reimport: step 185: city_map_55.png
-	reimport: step 186: city_map_17.png
-	reimport: step 187: city_map_16.png
-	reimport: step 188: city_map_15.png
-	reimport: step 189: city_map_14.png
-	reimport: step 190: city_map_13.png
-	reimport: step 191: city_map_12.png
-	reimport: step 192: city_map_11.png
-	reimport: step 193: city_map_10.png
-	reimport: step 194: city_map_9.png
-	reimport: step 195: city_map_8.png
 	reimport: step 196: city_map_7.png
 	reimport: step 197: city_map_6.png
 	reimport: step 198: city_map_5.png
@@ -30,6 +19,7 @@
 	reimport: step 207: city_map_33.png
 	reimport: step 208: city_map_32.png
 	reimport: step 209: city_map_31.png
+	reimport: step 210: city_map_30.png
 	reimport: step 211: city_map_29.png
 	reimport: step 212: city_map_28.png
 	reimport: step 213: city_map_27.png
@@ -83,6 +73,7 @@
 	reimport: step 261: city_map_91.png
 	reimport: step 262: city_map_90.png
 	reimport: step 263: city_map_89.png
+	reimport: step 264: city_map_88.png
 	reimport: step 265: city_map_87.png
 	reimport: step 266: city_map_86.png
 	reimport: step 267: city_map_85.png
@@ -124,253 +115,41 @@ reimport: end
 loading_editor_layout: begin: Loading editor steps: 5
 	loading_editor_layout: step 0: Loading editor layout...
 loading_editor_layout: end
-cannot connect to daemon at tcp:5037: Connection refused
+SCRIPT ERROR: Parse Error: Function "build_lite()" is a coroutine, so it must be called with "await".
+          at: GDScript::reload (res://scripts/entrance_tower.gd:66)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/city_builder.gd:0)
+SCRIPT ERROR: Parse Error: Function "build_lite()" is a coroutine, so it must be called with "await".
+          at: GDScript::reload (res://scripts/entrance_tower.gd:66)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game.gd:0)
+ERROR: Failed to load script "res://scripts/game.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
 ```
 ## selftest.log
 ```
-BOOTLOG 1805 мс · Подъезд: лифт 54% · ОЗУ 106 МБ · видео 0 МБ
-TOWER лифт 0.52
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-BOOTLOG 1812 мс · Подъезд: двери шахты 55% · ОЗУ 106 МБ · видео 0 МБ
-TOWER двери шахты 0.58
-BOOTLOG 1819 мс · Подъезд: кабина 55% · ОЗУ 107 МБ · видео 0 МБ
-TOWER кабина 0.66
-BOOTLOG 1826 мс · Подъезд: потолок и лестница 56% · ОЗУ 107 МБ · видео 0 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 1833 мс · Подъезд: люк 56% · ОЗУ 107 МБ · видео 0 МБ
-TOWER люк 0.80
-BOOTLOG 1839 мс · Подъезд: стремянка 57% · ОЗУ 107 МБ · видео 0 МБ
-TOWER стремянка 0.85
-BOOTLOG 1847 мс · Подъезд: будка на кровле 57% · ОЗУ 107 МБ · видео 0 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 1853 мс · Подъезд: панели 58% · ОЗУ 108 МБ · видео 0 МБ
-TOWER панели 0.95
-BOOTLOG 1854 мс · Подъезд: готов 58% · ОЗУ 108 МБ · видео 0 МБ
-TOWER готов 1.00
-BOOTLOG 1854 мс · Подъезд: загрузка модуля 50% · ОЗУ 108 МБ · видео 0 МБ
-TOWER загрузка модуля 0.00
-BOOTLOG 1860 мс · Подъезд: инстанцирование модуля 50% · ОЗУ 107 МБ · видео 0 МБ
-TOWER инстанцирование модуля 0.04
-BOOTLOG 1867 мс · Подъезд: разбор мешей 51% · ОЗУ 110 МБ · видео 0 МБ
-TOWER разбор мешей 0.10
-BOOTLOG 1875 мс · Подъезд: статика 1 этажа 51% · ОЗУ 108 МБ · видео 0 МБ
-TOWER статика 1 этажа 0.16
-BOOTLOG 1881 мс · Подъезд: этаж 2 из 9 52% · ОЗУ 109 МБ · видео 0 МБ
-TOWER этаж 2 из 9 0.20
-BOOTLOG 1888 мс · Подъезд: этаж 3 из 9 52% · ОЗУ 109 МБ · видео 0 МБ
-TOWER этаж 3 из 9 0.24
-BOOTLOG 1895 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 110 МБ · видео 0 МБ
-TOWER этаж 4 из 9 0.29
-BOOTLOG 1902 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 110 МБ · видео 0 МБ
-TOWER этаж 5 из 9 0.33
-BOOTLOG 1909 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 110 МБ · видео 0 МБ
-TOWER этаж 6 из 9 0.37
-BOOTLOG 1916 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 111 МБ · видео 0 МБ
-TOWER этаж 7 из 9 0.42
-BOOTLOG 1922 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 111 МБ · видео 0 МБ
-TOWER этаж 8 из 9 0.46
-BOOTLOG 1929 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 111 МБ · видео 0 МБ
-TOWER этаж 9 из 9 0.50
-BOOTLOG 1936 мс · Подъезд: лифт 54% · ОЗУ 111 МБ · видео 0 МБ
-TOWER лифт 0.52
-BOOTLOG 1943 мс · Подъезд: двери шахты 55% · ОЗУ 111 МБ · видео 0 МБ
-TOWER двери шахты 0.58
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-BOOTLOG 1950 мс · Подъезд: кабина 55% · ОЗУ 112 МБ · видео 0 МБ
-TOWER кабина 0.66
-BOOTLOG 1957 мс · Подъезд: потолок и лестница 56% · ОЗУ 112 МБ · видео 0 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 1964 мс · Подъезд: люк 56% · ОЗУ 112 МБ · видео 0 МБ
-TOWER люк 0.80
-BOOTLOG 1971 мс · Подъезд: стремянка 57% · ОЗУ 113 МБ · видео 0 МБ
-TOWER стремянка 0.85
-BOOTLOG 1977 мс · Подъезд: будка на кровле 57% · ОЗУ 113 МБ · видео 0 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 1984 мс · Подъезд: панели 58% · ОЗУ 113 МБ · видео 0 МБ
-TOWER панели 0.95
-BOOTLOG 1985 мс · Подъезд: готов 58% · ОЗУ 113 МБ · видео 0 МБ
-TOWER готов 1.00
-BOOTLOG 1985 мс · Подъезд: загрузка модуля 50% · ОЗУ 113 МБ · видео 0 МБ
-TOWER загрузка модуля 0.00
-BOOTLOG 1991 мс · Подъезд: инстанцирование модуля 50% · ОЗУ 112 МБ · видео 0 МБ
-TOWER инстанцирование модуля 0.04
-BOOTLOG 1998 мс · Подъезд: разбор мешей 51% · ОЗУ 115 МБ · видео 0 МБ
-TOWER разбор мешей 0.10
-BOOTLOG 2006 мс · Подъезд: статика 1 этажа 51% · ОЗУ 113 МБ · видео 0 МБ
-TOWER статика 1 этажа 0.16
-BOOTLOG 2012 мс · Подъезд: этаж 2 из 9 52% · ОЗУ 114 МБ · видео 0 МБ
-TOWER этаж 2 из 9 0.20
-BOOTLOG 2019 мс · Подъезд: этаж 3 из 9 52% · ОЗУ 114 МБ · видео 0 МБ
-TOWER этаж 3 из 9 0.24
-BOOTLOG 2026 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 115 МБ · видео 0 МБ
-TOWER этаж 4 из 9 0.29
-BOOTLOG 2033 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 115 МБ · видео 0 МБ
-TOWER этаж 5 из 9 0.33
-BOOTLOG 2040 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 116 МБ · видео 0 МБ
-TOWER этаж 6 из 9 0.37
-BOOTLOG 2047 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 116 МБ · видео 0 МБ
-TOWER этаж 7 из 9 0.42
-BOOTLOG 2054 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 116 МБ · видео 0 МБ
-TOWER этаж 8 из 9 0.46
-BOOTLOG 2060 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 117 МБ · видео 0 МБ
-TOWER этаж 9 из 9 0.50
-BOOTLOG 2067 мс · Подъезд: лифт 54% · ОЗУ 117 МБ · видео 0 МБ
-TOWER лифт 0.52
-BOOTLOG 2074 мс · Подъезд: двери шахты 55% · ОЗУ 117 МБ · видео 0 МБ
-TOWER двери шахты 0.58
-BOOTLOG 2081 мс · Подъезд: кабина 55% · ОЗУ 117 МБ · видео 0 МБ
-TOWER кабина 0.66
-BOOTLOG 2088 мс · Подъезд: потолок и лестница 56% · ОЗУ 117 МБ · видео 0 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 2095 мс · Подъезд: люк 56% · ОЗУ 118 МБ · видео 0 МБ
-TOWER люк 0.80
-BOOTLOG 2102 мс · Подъезд: стремянка 57% · ОЗУ 118 МБ · видео 0 МБ
-TOWER стремянка 0.85
-BOOTLOG 2109 мс · Подъезд: будка на кровле 57% · ОЗУ 118 МБ · видео 0 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 2115 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
-TOWER панели 0.95
-BOOTLOG 2116 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
-TOWER готов 1.00
-CITY map meshes=43 (без физики)
-SELFTEST buildings=10 towers=4
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
-SELFTEST tower floors=9 elevator_floors=9 ceiling_z=25.08 roof_z=25.51
-SELFTEST roof_cut=0
-SELFTEST audio=11/11
-SELFTEST ambience_loop end=35704
-SELFTEST spawn=(-682.5, 1.6, -750.0)
-SELFTEST args=[]
-SELFTEST ok
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-     at: cleanup (core/object/object.cpp:2378)
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Function "build_lite()" is a coroutine, so it must be called with "await".
+          at: GDScript::reload (res://scripts/entrance_tower.gd:66)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/city_builder.gd:0)
+SCRIPT ERROR: Parse Error: Function "build_lite()" is a coroutine, so it must be called with "await".
+          at: GDScript::reload (res://scripts/entrance_tower.gd:66)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://scripts/game.gd:0)
+ERROR: Failed to load script "res://scripts/game.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+BOOTLOG 150 мс · BOOT start Linux GenericDevice · RAM 11137/15983 МБ ·  (GL) · ОЗУ 18 МБ · видео 0 МБ
+SCRIPT ERROR: Invalid assignment of property or key 'use_lite' with value of type 'bool' on a base object of type 'GDScript'.
+          at: _boot (res://scripts/game.gd:55)
+SELFTEST start
+SCRIPT ERROR: Invalid call. Nonexistent function 'build_all_towers' in base 'Nil'.
+          at: _run_selftest (res://scripts/game.gd:288)
 ```
 ## export.log (хвост)
 ```
-	first_scan_filesystem: step 2: Verifying GDExtensions...
-	first_scan_filesystem: step 3: Creating autoload scripts...
-	first_scan_filesystem: step 4: Initializing plugins...
-	first_scan_filesystem: step 5: Starting file scan...
-first_scan_filesystem: end
-export: begin: Exporting for Android steps: 105
-0 param: --xr_mode_regular
-1 param: --xr-mode
-2 param: off
-3 param: --fullscreen
-	export: step 0: Creating APK...
-ADDING: assets/dexopt/baseline.prof
-ADDING: assets/dexopt/baseline.profm
-ADDING: classes.dex
-ADDING: lib/arm64-v8a/libc++_shared.so
-ADDING: lib/arm64-v8a/libgodot_android.so
-ADDING: lib/armeabi-v7a/libc++_shared.so
-ADDING: lib/armeabi-v7a/libgodot_android.so
-ADDING: DebugProbesKt.bin
-ADDING: kotlin-tooling-metadata.json
-ADDING: kotlin/annotation/annotation.kotlin_builtins
-ADDING: kotlin/collections/collections.kotlin_builtins
-ADDING: kotlin/coroutines/coroutines.kotlin_builtins
-ADDING: kotlin/internal/internal.kotlin_builtins
-ADDING: kotlin/kotlin.kotlin_builtins
-ADDING: kotlin/ranges/ranges.kotlin_builtins
-ADDING: kotlin/reflect/reflect.kotlin_builtins
-Adding permission android.permission.VIBRATE
-Adding permission android.permission.WAKE_LOCK
-ADDING: AndroidManifest.xml
-ADDING: res/anim-v21/fragment_fast_out_extra_slow_in.xml
-ADDING: res/animator/fragment_close_enter.xml
-ADDING: res/animator/fragment_close_exit.xml
-ADDING: res/animator/fragment_fade_enter.xml
-ADDING: res/animator/fragment_fade_exit.xml
-ADDING: res/animator/fragment_open_enter.xml
-ADDING: res/animator/fragment_open_exit.xml
-ADDING: res/drawable-hdpi-v4/notification_bg_low_normal.9.png
-ADDING: res/drawable-hdpi-v4/notification_bg_low_pressed.9.png
-ADDING: res/drawable-hdpi-v4/notification_bg_normal.9.png
-ADDING: res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png
-ADDING: res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
-ADDING: res/drawable-mdpi-v4/notification_bg_low_normal.9.png
-ADDING: res/drawable-mdpi-v4/notification_bg_low_pressed.9.png
-ADDING: res/drawable-mdpi-v4/notification_bg_normal.9.png
-ADDING: res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png
-ADDING: res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
-ADDING: res/drawable-v21/notification_action_background.xml
-ADDING: res/drawable-v23/compat_splash_screen.xml
-ADDING: res/drawable-v23/compat_splash_screen_no_icon_background.xml
-ADDING: res/drawable-xhdpi-v4/notification_bg_low_normal.9.png
-ADDING: res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png
-ADDING: res/drawable-xhdpi-v4/notification_bg_normal.9.png
-ADDING: res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png
-ADDING: res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png
-ADDING: res/drawable/compat_splash_screen.xml
-ADDING: res/drawable/compat_splash_screen_no_icon_background.xml
-ADDING: res/drawable/icon_background.xml
-ADDING: res/drawable/notification_bg.xml
-ADDING: res/drawable/notification_bg_low.xml
-ADDING: res/drawable/notification_icon_background.xml
-ADDING: res/drawable/notification_tile_bg.xml
-ADDING: res/layout-v21/notification_action.xml
-ADDING: res/layout-v21/notification_action_tombstone.xml
-ADDING: res/layout-v21/notification_template_custom_big.xml
-ADDING: res/layout-v21/notification_template_icon_group.xml
-ADDING: res/layout-v22/snackbar.xml
-ADDING: res/layout/custom_dialog.xml
-ADDING: res/layout/downloading_expansion.xml
-ADDING: res/layout/godot_app_layout.xml
-ADDING: res/layout/notification_template_part_chronometer.xml
-ADDING: res/layout/notification_template_part_time.xml
-ADDING: res/layout/snackbar.xml
-ADDING: res/layout/splash_screen_view.xml
-ADDING: res/layout/status_bar_ongoing_event_progress_bar.xml
-ADDING: res/mipmap-anydpi-v26/icon.xml
-ADDING: res/mipmap-hdpi-v4/icon.png
-ADDING: res/mipmap-hdpi-v4/icon_background.png
-ADDING: res/mipmap-hdpi-v4/icon_foreground.png
-ADDING: res/mipmap-hdpi-v4/icon_monochrome.png
-ADDING: res/mipmap-mdpi-v4/icon.png
-ADDING: res/mipmap-mdpi-v4/icon_background.png
-ADDING: res/mipmap-mdpi-v4/icon_foreground.png
-ADDING: res/mipmap-mdpi-v4/icon_monochrome.png
-ADDING: res/mipmap-xhdpi-v4/icon.png
-ADDING: res/mipmap-xhdpi-v4/icon_background.png
-ADDING: res/mipmap-xhdpi-v4/icon_foreground.png
-ADDING: res/mipmap-xhdpi-v4/icon_monochrome.png
-ADDING: res/mipmap-xxhdpi-v4/icon.png
-ADDING: res/mipmap-xxhdpi-v4/icon_background.png
-ADDING: res/mipmap-xxhdpi-v4/icon_foreground.png
-ADDING: res/mipmap-xxhdpi-v4/icon_monochrome.png
-ADDING: res/mipmap-xxxhdpi-v4/icon.png
-ADDING: res/mipmap-xxxhdpi-v4/icon_background.png
-ADDING: res/mipmap-xxxhdpi-v4/icon_foreground.png
-ADDING: res/mipmap-xxxhdpi-v4/icon_monochrome.png
-ADDING: res/mipmap/icon.png
-ADDING: res/mipmap/icon_background.png
-ADDING: res/mipmap/icon_foreground.png
-ADDING: res/mipmap/icon_monochrome.png
-ADDING: res/xml/godot_provider_paths.xml
-ADDING: resources.arsc
-	export: step 1: Adding files...
-	export: step 103: Aligning APK...
-	export: step 104: Signing release APK...
-Signing binary using: 
-/home/runner/android-sdk/build-tools/34.0.0/apksigner sign --verbose --ks <REDACTED> --ks-pass pass:<REDACTED> --ks-key-alias <REDACTED> /home/runner/work/RoofTest/RoofTest/build/rooftest.apk
-Signed
-
-	export: step 105: Verifying APK...
-export: end
-loading_editor_layout: begin: Loading editor steps: 5
-	loading_editor_layout: step 0: Loading editor layout...
-loading_editor_layout: end
-cannot connect to daemon at tcp:5037: Connection refused
-== build/rooftest.apk
-Signer #1 certificate DN: CN=Rooftest, O=Rooftest, C=PL
-Signer #1 certificate SHA-256 digest: 649e96e1fc9a8f88fcf8b0fda10d42a3996b3b44dc0b0ae879cc4932d04bfbef
-Signer #1 certificate SHA-1 digest: f72d8d4f8064943c513cc3e40cf85d99be7f0c55
-Signer #1 certificate MD5 digest: 244c752a6d3b7f79ee27f26937acdd24
+(нет файла)
 ```
 ## textures.log
 ```
@@ -422,232 +201,55 @@ gltf/embedded_image_handling=1
 
 ### импортированные ресурсы
 total 168
-drwxr-xr-x  4 runner runner   4096 Nov 28 23:51 .
-drwxr-xr-x 11 runner runner   4096 Nov 28 23:51 ..
--rw-r--r--  1 runner runner      1 Nov 28 23:51 .gdignore
-drwxr-xr-x  2 runner runner   4096 Nov 28 23:51 editor
--rw-r--r--  1 runner runner   1463 Nov 28 23:51 global_script_class_cache.cfg
-drwxr-xr-x  2 runner runner 131072 Nov 28 23:51 imported
--rw-r--r--  1 runner runner      0 Nov 28 23:51 scene_groups_cache.cfg
--rw-r--r--  1 runner runner  16916 Nov 28 23:51 uid_cache.bin
-48M	.godot/imported
-total 48172
--rw-r--r-- 1 runner runner 5109085 Nov 28 23:51 city_map.glb-a41c5e06357f226e1099fe91e8ff2f53.scn
--rw-r--r-- 1 runner runner 2012531 Nov 28 23:51 soviet_16_floor.glb-7613302a4eff9b50142d340e696fd973.scn
--rw-r--r-- 1 runner runner 1786502 Nov 28 23:51 soviet_9_floor.glb-f1f26a7fe7db1970cd5f1f57f7a1278c.scn
--rw-r--r-- 1 runner runner 1434730 Nov 28 23:51 soviet_12_floor.glb-e1a23a116fb15cb48cc81e0ea67a021d.scn
--rw-r--r-- 1 runner runner 1161608 Nov 28 23:51 05_cabin.png-fbd0e42640b2848797b834cc64a642e4.ctex
--rw-r--r-- 1 runner runner 1144622 Nov 28 23:51 04_lift_landing.png-b2d4125314014ab8715321f4f8e7efb1.ctex
--rw-r--r-- 1 runner runner 1115868 Nov 28 23:51 03_lobby.png-08185f8a3c2e1081339d18065341fe42.ctex
--rw-r--r-- 1 runner runner 1046130 Nov 28 23:51 06_stairs.png-cfeafc9fb96b38b9aebf16032883c437.ctex
--rw-r--r-- 1 runner runner 1017792 Nov 28 23:51 09_roof_house.png-d1f3d5c35d5e01e1df269534913292e2.ctex
--rw-r--r-- 1 runner runner 1015636 Nov 28 23:51 08_tech_floor.png-ed22c40fdb3bccf04d404adcfc242b0f.ctex
--rw-r--r-- 1 runner runner  909846 Nov 28 23:51 11_roof_air.png-d01831d260dde9bfcf4184435a7cba5b.ctex
--rw-r--r-- 1 runner runner  903442 Nov 28 23:51 07_top_hatch.png-3d97f05e779d725a3f35a690e025a635.ctex
--rw-r--r-- 1 runner runner  860588 Nov 28 23:51 10_roof.png-ca1dd6b06a7d05384a80eb2a4255a5f5.ctex
--rw-r--r-- 1 runner runner  858428 Nov 28 23:51 12_building.png-f7507aec3ca3cad6bcbf2531ef837535.ctex
--rw-r--r-- 1 runner runner  840782 Nov 28 23:51 13_district.png-83435cf8c77fa16c30b185d701e10849.ctex
--rw-r--r-- 1 runner runner  790206 Nov 28 23:51 soviet_entrance.glb-fb6000df9bcc9ef4074c172cef2bfd22.scn
--rw-r--r-- 1 runner runner  757672 Nov 28 23:51 01_street.png-eaadf77908734af4e0f5c82e46a28ecb.ctex
--rw-r--r-- 1 runner runner  652926 Nov 28 23:51 02_entrance.png-9f535d74092335174146f8fcd18f57b9.ctex
--rw-r--r-- 1 runner runner  395880 Nov 28 23:51 old_green_door_paint_normal.png-1bca08dd7c7479a8dc03598cfaf349a8.ctex
+drwxr-xr-x  4 runner runner   4096 Nov 29 00:06 .
+drwxr-xr-x 11 runner runner   4096 Nov 29 00:06 ..
+-rw-r--r--  1 runner runner      1 Nov 29 00:06 .gdignore
+drwxr-xr-x  2 runner runner   4096 Nov 29 00:06 editor
+-rw-r--r--  1 runner runner   1463 Nov 29 00:06 global_script_class_cache.cfg
+drwxr-xr-x  2 runner runner 126976 Nov 29 00:06 imported
+-rw-r--r--  1 runner runner      0 Nov 29 00:06 scene_groups_cache.cfg
+-rw-r--r--  1 runner runner  16916 Nov 29 00:06 uid_cache.bin
+47M	.godot/imported
+total 47196
+-rw-r--r-- 1 runner runner 5109092 Nov 29 00:06 city_map.glb-a41c5e06357f226e1099fe91e8ff2f53.scn
+-rw-r--r-- 1 runner runner 2012520 Nov 29 00:06 soviet_16_floor.glb-7613302a4eff9b50142d340e696fd973.scn
+-rw-r--r-- 1 runner runner 1786509 Nov 29 00:06 soviet_9_floor.glb-f1f26a7fe7db1970cd5f1f57f7a1278c.scn
+-rw-r--r-- 1 runner runner 1434728 Nov 29 00:06 soviet_12_floor.glb-e1a23a116fb15cb48cc81e0ea67a021d.scn
+-rw-r--r-- 1 runner runner 1151746 Nov 29 00:06 05_cabin.png-fbd0e42640b2848797b834cc64a642e4.ctex
+-rw-r--r-- 1 runner runner 1130376 Nov 29 00:06 04_lift_landing.png-b2d4125314014ab8715321f4f8e7efb1.ctex
+-rw-r--r-- 1 runner runner 1011040 Nov 29 00:06 08_tech_floor.png-ed22c40fdb3bccf04d404adcfc242b0f.ctex
+-rw-r--r-- 1 runner runner  999418 Nov 29 00:06 09_roof_house.png-d1f3d5c35d5e01e1df269534913292e2.ctex
+-rw-r--r-- 1 runner runner  996376 Nov 29 00:06 03_lobby.png-08185f8a3c2e1081339d18065341fe42.ctex
+-rw-r--r-- 1 runner runner  913970 Nov 29 00:06 06_stairs.png-cfeafc9fb96b38b9aebf16032883c437.ctex
+-rw-r--r-- 1 runner runner  896380 Nov 29 00:06 07_top_hatch.png-3d97f05e779d725a3f35a690e025a635.ctex
+-rw-r--r-- 1 runner runner  847742 Nov 29 00:06 10_roof.png-ca1dd6b06a7d05384a80eb2a4255a5f5.ctex
+-rw-r--r-- 1 runner runner  790201 Nov 29 00:06 soviet_entrance.glb-fb6000df9bcc9ef4074c172cef2bfd22.scn
+-rw-r--r-- 1 runner runner  788330 Nov 29 00:06 11_roof_air.png-d01831d260dde9bfcf4184435a7cba5b.ctex
+-rw-r--r-- 1 runner runner  729956 Nov 29 00:06 12_building.png-f7507aec3ca3cad6bcbf2531ef837535.ctex
+-rw-r--r-- 1 runner runner  710294 Nov 29 00:06 13_district.png-83435cf8c77fa16c30b185d701e10849.ctex
+-rw-r--r-- 1 runner runner  592528 Nov 29 00:06 01_street.png-eaadf77908734af4e0f5c82e46a28ecb.ctex
+-rw-r--r-- 1 runner runner  524180 Nov 29 00:06 02_entrance.png-9f535d74092335174146f8fcd18f57b9.ctex
+-rw-r--r-- 1 runner runner  395880 Nov 29 00:06 old_green_door_paint_normal.png-1bca08dd7c7479a8dc03598cfaf349a8.ctex
 ### .import после правки
     298 compress/mode=2
       5 gltf/embedded_image_handling=1
 ```
 ## walktest.log
-Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
-
-BOOTLOG 187 мс · BOOT start Linux GenericDevice · RAM 11372/15983 МБ ·  (GL) · ОЗУ 18 МБ · видео 0 МБ
-BOOTLOG 209 мс · Земля двора 0% · ОЗУ 21 МБ · видео 0 МБ
-BOOTLOG 211 мс · Свой дом: корпус 16% · ОЗУ 21 МБ · видео 0 МБ
-BOOTLOG 242 мс · Свой дом: подъезды, кровля, двери 33% · ОЗУ 32 МБ · видео 0 МБ
-BOOTLOG 242 мс · Кровля и будка 55% · ОЗУ 32 МБ · видео 0 МБ
-BOOTLOG 243 мс · Вырез дверей 60% · ОЗУ 32 МБ · видео 0 МБ
-CITY door_cut_triangles=400
-BOOTLOG 820 мс · Вырез люков 65% · ОЗУ 34 МБ · видео 0 МБ
-CITY hatch_cut_triangles=12
-BOOTLOG 1348 мс · Коллизии дома: 1 70% · ОЗУ 34 МБ · видео 0 МБ
-BOOTLOG 1348 мс · Коллизии дома: 2 71% · ОЗУ 34 МБ · видео 0 МБ
-BOOTLOG 1348 мс · Коллизии дома: 3 72% · ОЗУ 34 МБ · видео 0 МБ
-BOOTLOG 1356 мс · Коллизии дома: 4 73% · ОЗУ 36 МБ · видео 0 МБ
-BOOTLOG 1365 мс · Коллизии дома: 5 74% · ОЗУ 39 МБ · видео 0 МБ
-BOOTLOG 1373 мс · Коллизии дома: 6 75% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1373 мс · Коллизии дома: 7 76% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1373 мс · Коллизии дома: 8 77% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1374 мс · Коллизии дома: 9 78% · ОЗУ 42 МБ · видео 0 МБ
-BOOTLOG 1374 мс · Коллизии дома: 10 79% · ОЗУ 42 МБ · видео 0 МБ
-BOOTLOG 1375 мс · Коллизии дома: 11 80% · ОЗУ 42 МБ · видео 0 МБ
+(нет файла)
 ...
-BOOTLOG 1721 мс · Подъезд: готов 58% · ОЗУ 120 МБ · видео 0 МБ
-TOWER готов 1.00
-CITY map meshes=43 (без физики)
-BOOTLOG 1865 мс · Подъезд: панели 58% · ОЗУ 162 МБ · видео 0 МБ
-TOWER панели 0.95
-BOOTLOG 1865 мс · Подъезд: готов 58% · ОЗУ 162 МБ · видео 0 МБ
-TOWER готов 1.00
-BOOTLOG 1865 мс · Подъезд: панели 58% · ОЗУ 162 МБ · видео 0 МБ
-TOWER панели 0.95
-BOOTLOG 1866 мс · Подъезд: готов 58% · ОЗУ 162 МБ · видео 0 МБ
-TOWER готов 1.00
-WALK street target=@StaticBody3D@51 prompt=Открыть дверь подъезда
-WALK ok: наведение на дверь подъезда
-WALK door ray before=/root/Game/City/House_9_0/EntranceDoor_L_-7/leaf/@StaticBody3D@48 @ (-683.0, 1.9, -763.455)
-WALK door pre-use ui_mode=false target=/root/Game/City/House_9_0/EntranceDoor_L_-7/@StaticBody3D@51
-WALK door dbg is_open=true busy=true anim=0.85 leaf_ry=0.276 in_tree=true processing=false
-WALK door dbg is_open=true busy=false anim=0.85 leaf_ry=1.658 in_tree=true processing=false
-WALK door ray after=none
-WALK ok: дверь до открытия перекрывала проём
-WALK ok: после открытия проём свободен
-WALK ok: створка открылась по действию игрока
-WALK ok: кнопка вызова лифта найдена
-WALK button prompt=Вызвать лифт (1 эт.) — Лифт на 1 этаже
-WALK ok: лифт на 1-м этаже открыл двери
-WALK ok: игрок внутри кабины
-WALK ok: панель этажей найдена
-WALK ok: панель этажей открылась
-WALK ok: лифт доехал до 9-го этажа
-WALK lift rise=22.40 y=23.56
-WALK ok: игрок поднялся вместе с кабиной
-WALK ok: двери на 9-м этаже открыты
-WALK exit_cabin in_cabin=false y=23.56 pos=(-684.1, 23.55984, -764.1202) cols= [/root/Game/City/House_9_0/Tower_-7/model/TowerCollision n=(0.0, 1.0, 0.0) p=(-684.1, 23.6, -764.12)]
-WALK ok: игрок вышел из кабины
-WALK ok: игрок стоит на площадке 9-го этажа
-WALK ok: люк найден
-WALK hatch prompt=Открыть люк на тех-этаж
-WALK ok: зона лестницы сработала
-WALK hatch is_open=true hinge=(-681.0, 26.18, -769.55)
-WALK hatch hole rect=[P: (-6.5, 0.45), S: (1.0, 1.0)]
-WALK up ray center=/root/Game/City/House_9_0/Tower_-7/model/RoofHouse @ (-681.0, 29.259, -769.05)
-WALK climb t=0.8 y=25.48 contacts=1 on_floor=false cols=
-WALK climb t=1.6 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)]
-WALK climb t=2.4 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)] [/root/Game/City/House_9_0/Tower_-7/model/Hatch/leaf/@StaticBody3D@1416 n=(0.0, 0.0, -1.0) p=(-681.0, 27.21, -769.67)]
-WALK ladder y=26.74 (пол тех-этажа 26.71)
-WALK ladder pos=(-681.0, 26.739, -769.8172) below=/root/Game/City/House_9_0/Shell/RoofSlab @ (-681.0, 26.709, -769.8172)
-WALK ok: игрок поднялся на тех-этаж
-WALK ok: дверь на кровлю найдена
-WALK roof door prompt=Выйти на кровлю
-WALK ok: дверь на кровлю открылась
-WALK roof module_y=8.66 (стена будки 3.00)
-WALK ok: игрок вышел из будки на кровлю
-WALK roof pos=(-680.95, 26.66982, -776.0074) below=/root/Game/City/House_9_0/Shell/RoofSlab @ (-680.95, 26.709, -776.0074)
-WALK ok: игрок на поверхности кровли
-WALK ok: под игроком твёрдая кровля
-WALK failures=0
-WALK done
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-     at: cleanup (core/object/object.cpp:2378)
-ERROR: 8 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:614)
+## walktest-lite.log (хвост)
+```
+(нет файла)
+```
 ## capture.log (хвост)
 ```
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-SCRIPT ERROR: Invalid access to property or key 'position' on a base object of type 'Nil'.
-          at: Elevator._physics_process (res://scripts/elevator.gd:66)
-BOOTLOG 20170 мс · Подъезд: будка на кровле 57% · ОЗУ 99 МБ · видео 46 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 20172 мс · Подъезд: кабина 55% · ОЗУ 99 МБ · видео 46 МБ
-TOWER кабина 0.66
-BOOTLOG 20172 мс · Подъезд: кабина 55% · ОЗУ 99 МБ · видео 46 МБ
-TOWER кабина 0.66
-BOOTLOG 20385 мс · Подъезд: панели 58% · ОЗУ 100 МБ · видео 46 МБ
-TOWER панели 0.95
-BOOTLOG 20386 мс · Подъезд: готов 58% · ОЗУ 100 МБ · видео 46 МБ
-TOWER готов 1.00
-BOOTLOG 20463 мс · Подъезд: потолок и лестница 56% · ОЗУ 101 МБ · видео 62 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 20464 мс · Подъезд: потолок и лестница 56% · ОЗУ 102 МБ · видео 62 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 21412 мс · Подъезд: люк 56% · ОЗУ 103 МБ · видео 62 МБ
-TOWER люк 0.80
-BOOTLOG 21412 мс · Подъезд: люк 56% · ОЗУ 103 МБ · видео 62 МБ
-TOWER люк 0.80
-BOOTLOG 21623 мс · Подъезд: стремянка 57% · ОЗУ 103 МБ · видео 62 МБ
-TOWER стремянка 0.85
-BOOTLOG 21624 мс · Подъезд: стремянка 57% · ОЗУ 103 МБ · видео 62 МБ
-TOWER стремянка 0.85
-BOOTLOG 21834 мс · Подъезд: будка на кровле 57% · ОЗУ 103 МБ · видео 62 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 21835 мс · Подъезд: будка на кровле 57% · ОЗУ 104 МБ · видео 62 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 22048 мс · Подъезд: панели 58% · ОЗУ 104 МБ · видео 62 МБ
-TOWER панели 0.95
-BOOTLOG 22048 мс · Подъезд: готов 58% · ОЗУ 104 МБ · видео 62 МБ
-TOWER готов 1.00
-BOOTLOG 22049 мс · Подъезд: панели 58% · ОЗУ 103 МБ · видео 62 МБ
-TOWER панели 0.95
-BOOTLOG 22049 мс · Подъезд: готов 58% · ОЗУ 103 МБ · видео 62 МБ
-TOWER готов 1.00
-CAPTURE /home/runner/work/_temp/captures/01_street.png err=0
-CAPTURE /home/runner/work/_temp/captures/02_entrance.png err=0
-CAPTURE /home/runner/work/_temp/captures/03_lobby.png err=0
-CAPTURE /home/runner/work/_temp/captures/04_lift_landing.png err=0
-CAPTURE /home/runner/work/_temp/captures/05_cabin.png err=0
-CAPTURE /home/runner/work/_temp/captures/06_stairs.png err=0
-CAPTURE /home/runner/work/_temp/captures/07_top_hatch.png err=0
-CAPTURE /home/runner/work/_temp/captures/08_tech_floor.png err=0
-CAPTURE /home/runner/work/_temp/captures/09_roof_house.png err=0
-CAPTURE /home/runner/work/_temp/captures/10_roof.png err=0
-CAPTURE /home/runner/work/_temp/captures/11_roof_air.png err=0
-CAPTURE /home/runner/work/_temp/captures/12_building.png err=0
-CAPTURE /home/runner/work/_temp/captures/13_district.png err=0
-CAPTURE done
-WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
-     at: cleanup (core/object/object.cpp:2378)
+(нет файла)
 ```
 ## captures
 ```
-total 16680
-drwxr-xr-x 2 runner runner    4096 Nov 28 23:52 .
-drwxr-xr-x 6 runner runner    4096 Nov 28 23:53 ..
--rw-r--r-- 1 runner runner  818839 Nov 28 23:52 01_street.png
--rw-r--r-- 1 runner runner  776535 Nov 28 23:52 02_entrance.png
--rw-r--r-- 1 runner runner 1534002 Nov 28 23:52 03_lobby.png
--rw-r--r-- 1 runner runner 1658305 Nov 28 23:52 04_lift_landing.png
--rw-r--r-- 1 runner runner 1724861 Nov 28 23:52 05_cabin.png
--rw-r--r-- 1 runner runner 1417042 Nov 28 23:52 06_stairs.png
--rw-r--r-- 1 runner runner 1333634 Nov 28 23:52 07_top_hatch.png
--rw-r--r-- 1 runner runner 1527607 Nov 28 23:52 08_tech_floor.png
--rw-r--r-- 1 runner runner 1471701 Nov 28 23:52 09_roof_house.png
--rw-r--r-- 1 runner runner 1361208 Nov 28 23:52 10_roof.png
--rw-r--r-- 1 runner runner 1208439 Nov 28 23:52 11_roof_air.png
--rw-r--r-- 1 runner runner 1112653 Nov 28 23:52 12_building.png
--rw-r--r-- 1 runner runner 1104470 Nov 28 23:52 13_district.png
+(нет папки)
 ```
 ## build
 ```
-total 82104
-drwxr-xr-x  2 runner runner     4096 Nov 28 23:53 .
-drwxr-xr-x 12 runner runner     4096 Nov 28 23:52 ..
--rw-r--r--  1 runner runner     2636 Nov 28 23:52 release.keystore
--rw-r--r--  1 runner runner 83383175 Nov 28 23:52 rooftest.apk
--rw-r--r--  1 runner runner   669099 Nov 28 23:52 rooftest.apk.idsig
--rw-r--r--  1 runner runner      303 Nov 28 23:53 sign.log
+(нет папки)
 ```
