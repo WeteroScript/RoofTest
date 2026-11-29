@@ -43,6 +43,8 @@ func add_landing_doors(floor_index: int, left: Node3D, right: Node3D, blocker: C
 
 
 func _physics_process(delta: float) -> void:
+	if cabin == null:
+		return
 	_update_motor()
 	if moving:
 		var target_z: float = level_z(target_floor) + CABIN_OFFSET
