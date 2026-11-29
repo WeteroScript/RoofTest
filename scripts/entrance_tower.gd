@@ -268,6 +268,7 @@ func build_lite() -> bool:
 
 	_note("лёгкий режим: стремянка", 0.85)
 	_build_ladder(top)
+	_note("лёгкий режим: стремянка собрана", 0.85)
 	await get_tree().process_frame
 
 	_note("лёгкий режим: будка", 0.90)
@@ -638,15 +639,22 @@ func _build_ladder(top_floor_z: float) -> void:
 	var z_top: float = roof_z + 0.45
 	var height: float = z_top - z_bottom
 	var steel := GUtil.mat("steel")
+	var rail := BoxMesh.new()
+	rail.size = Vector3(0.05, 0.05, height)
+	var rung := BoxMesh.new()
+	rung.size = Vector3(0.44, 0.05, 0.04)
+	var parts: Array = []
 	for x_off in [-0.22, 0.22]:
-		_add_box_visual(Vector3(HATCH_X + x_off, HATCH_Y, z_bottom + height * 0.5),
-				Vector3(0.05, 0.05, height), steel)
+		var center := Vector3(HATCH_X + x_off, HATCH_Y, z_bottom + height * 0.5)
+		parts.append({"mesh": rail, "xf": Transform3D(Basis(), center), "mat": steel})
 	var steps: int = int(height / 0.30)
 	for i in range(steps + 1):
 		var z: float = z_bottom + 0.15 + float(i) * 0.30
 		if z > z_top - 0.1:
 			break
-		_add_box_visual(Vector3(HATCH_X, HATCH_Y, z), Vector3(0.44, 0.05, 0.04), steel)
+		var center := Vector3(HATCH_X, HATCH_Y, z)
+		parts.append({"mesh": rung, "xf": Transform3D(Basis(), center), "mat": steel})
+	GUtil.merge_items(model, parts)
 
 	var zone := Area3D.new()
 	zone.name = "LadderZone"
