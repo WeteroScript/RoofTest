@@ -119,14 +119,14 @@ jobs:
           n_glb=0
           for f in assets/models/*.png.import; do
             [ -f "$f" ] || continue
-            sed -i 's|^compress/mode=0|compress/mode=2|' "$f"
+            sed -i -e 's|^compress/mode=0|compress/mode=2|' -e 's|^process/size_limit=.*|process/size_limit=256|' "$f"
             n_glb=$((n_glb + 1))
           done
           echo "текстур моделей сжато: $n_glb"
           n_png=0
           for f in assets/textures/*.import; do
             [ -f "$f" ] || continue
-            sed -i 's|^compress/mode=0|compress/mode=2|' "$f"
+            sed -i -e 's|^compress/mode=0|compress/mode=2|' -e 's|^process/size_limit=.*|process/size_limit=256|' "$f"
             n_png=$((n_png + 1))
           done
           echo "своих текстур сжато: $n_png"

@@ -27,6 +27,13 @@ const PADS := [
 	{"pos": Vector2(730.0, -590.0), "yaw": -90.0, "shell": "16", "playable": false},
 ]
 
+## Габариты моделей закрытых домов в координатах glTF (Z вверх).
+const HOUSE_BOUNDS := {
+	"9": AABB(Vector3(-33.0, -11.2, -0.18), Vector3(66.0, 20.7, 29.455)),
+	"12": AABB(Vector3(-27.335, -9.52, 0.0), Vector3(54.67, 17.96, 38.173)),
+	"16": AABB(Vector3(-22.335, -10.12, 0.0), Vector3(44.67, 18.295, 49.472)),
+}
+
 signal build_progress(step: String, done: int, total: int)
 
 var player: Node3D = null
@@ -43,6 +50,7 @@ var map_root: Node3D = null
 ## Безопасный режим: прошлый запуск на этом устройстве не дошёл до игры.
 ## Тогда не грузим тяжёлый декор (карту и девять домов) — сначала геймплей.
 var safe_mode := false
+var use_lite_models := false
 
 var spawn_position := Vector3(-682.5, 1.6, -750.0)
 var spawn_yaw := 0.0
@@ -89,7 +97,7 @@ func build_city_async() -> void:
 	_advance("Готово")
 
 	_decor_queue.clear()
-	if not safe_mode:
+	if not safe_mode and not use_lite_models:
 		_decor_queue.append({"kind": "map"})
 	for pad in PADS:
 		if not bool(pad.get("playable", false)):
@@ -299,6 +307,14 @@ func _build_building(pad: Dictionary) -> Node3D:
 	holder.name = "Shell"
 	holder.rotation_degrees = Vector3(-90, 0, 0)
 	root.add_child(holder)
+	if use_lite_models and not bool(pad.get("playable", false)):
+		var bounds: AABB = HOUSE_BOUNDS[pad.shell]
+		var body := StaticBody3D.new()
+		body.name = "ShellCollision"
+		holder.add_child(body)
+		_add_solid_box(body, bounds.get_center(), bounds.size, GUtil.mat("concrete"))
+		_add_locked_notice(root)
+		return root
 	var packed: PackedScene = load(_shell_path(pad.shell)) as PackedScene
 	if packed == null:
 		push_error("Нет модели дома")
@@ -562,7 +578,7 @@ func _build_roof_slab(holder: Node3D, box: AABB, holes: Array) -> void:
 		var y0: float = y_min if s == 0 else hole_y1
 		var y1: float = hole_y0 if s == 0 else y_max
 		if y1 - y0 > 0.01:
-			_add_roof_piece(body, Vector3(box.get_center().x, (y0 + y1) * 0.5, zc),
+			_add_solid_box(body, Vector3(box.get_center().x, (y0 + y1) * 0.5, zc),
 					Vector3(box.size.x, y1 - y0, thickness), mat)
 	# средняя полоса — куски между проёмами
 	var xs: Array = [box.position.x]
@@ -576,11 +592,11 @@ func _build_roof_slab(holder: Node3D, box: AABB, holes: Array) -> void:
 		var x0: float = xs[i]
 		var x1: float = xs[i + 1]
 		if x1 - x0 > 0.01:
-			_add_roof_piece(body, Vector3((x0 + x1) * 0.5, (hole_y0 + hole_y1) * 0.5, zc),
+			_add_solid_box(body, Vector3((x0 + x1) * 0.5, (hole_y0 + hole_y1) * 0.5, zc),
 					Vector3(x1 - x0, hole_y1 - hole_y0, thickness), mat)
 
 
-func _add_roof_piece(body: StaticBody3D, pos: Vector3, size: Vector3, mat: Material) -> void:
+func _add_solid_box(body: StaticBody3D, pos: Vector3, size: Vector3, mat: Material) -> void:
 	var mi := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = size

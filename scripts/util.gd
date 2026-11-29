@@ -6,6 +6,7 @@ extends RefCounted
 
 const TEX_DIR := "res://assets/textures/"
 
+static var use_lite_materials := false
 static var _mat_cache: Dictionary = {}
 
 
@@ -131,6 +132,18 @@ static func mat(kind: String) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.roughness = 0.92
 	m.metallic = 0.0
+	if use_lite_materials:
+		match kind:
+			"door_paint":
+				m.albedo_color = Color(0.26, 0.35, 0.24)
+			"steel":
+				m.albedo_color = Color(0.37, 0.38, 0.38)
+			"membrane":
+				m.albedo_color = Color(0.28, 0.27, 0.26)
+			_:
+				m.albedo_color = Color(0.55, 0.55, 0.56)
+		_mat_cache[kind] = m
+		return m
 	match kind:
 		"concrete":
 			m.albedo_texture = _tex("aged_concrete_basecolor.png")

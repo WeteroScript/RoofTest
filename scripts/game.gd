@@ -47,12 +47,14 @@ func _ready() -> void:
 
 func _boot() -> void:
 	await get_tree().process_frame
-	# На PowerVR (Redmi 9A/9C и подобные) драйвер валится на модуле подъезда
-	# из 891 меша — там строим подъезд из боксов. Тот же выбор делает
-	# безопасный режим после неудачного запуска и флаг --lite.
+	# На Android используем процедурный подъезд и облегчённое окружение.
 	var adapter := RenderingServer.get_video_adapter_name().to_lower()
-	var lite := safe_mode or adapter.find("powervr") >= 0 or _has_user_arg("--lite")
+	var lite := (safe_mode or OS.has_feature("android")
+			or adapter.contains("powervr") or _has_user_arg("--lite"))
 	EntranceTower.use_lite = lite
+	GUtil.use_lite_materials = lite
+	if lite:
+		sun.shadow_enabled = false
 	_mark("BOOT подъезд: " + ("лёгкий (боксы)" if lite else "модуль soviet_entrance"))
 	city = CityBuilder.new()
 	city.name = "City"
@@ -60,6 +62,7 @@ func _boot() -> void:
 	city.hud = hud
 	add_child(city)
 	city.safe_mode = safe_mode
+	city.use_lite_models = lite
 	city.build_progress.connect(_on_build_progress)
 	await city.build_city_async()
 
