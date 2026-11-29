@@ -262,8 +262,11 @@ func build_lite() -> bool:
 	_build_cabin_lite()
 	await get_tree().process_frame
 
-	_note("лёгкий режим: люк и стремянка", 0.80)
+	_note("лёгкий режим: люк", 0.80)
 	_build_hatch(top)
+	await get_tree().process_frame
+
+	_note("лёгкий режим: стремянка", 0.85)
 	_build_ladder(top)
 	await get_tree().process_frame
 
