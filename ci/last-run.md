@@ -1,10 +1,12 @@
 # Последний прогон CI
 
-- run: 46321404723 / arena/0697b059-rooftest
-- commit: 05a0bbf886111067db40c1e820066f6c6e48b877
+- run: 46322103430 / arena/0697b059-rooftest
+- commit: a98e684901aba4fe5a06ce648c9488665b7c220a
 
 ## import.log (хвост)
 ```
+	reimport: step 184: city_map_56.png
+	reimport: step 185: city_map_55.png
 	reimport: step 186: city_map_17.png
 	reimport: step 187: city_map_16.png
 	reimport: step 188: city_map_15.png
@@ -60,7 +62,6 @@
 	reimport: step 238: city_map_114.png
 	reimport: step 239: city_map_113.png
 	reimport: step 240: city_map_112.png
-	reimport: step 241: soviet_12_floor_3.png
 	reimport: step 242: soviet_12_floor_2.png
 	reimport: step 243: soviet_12_floor_1.png
 	reimport: step 244: soviet_12_floor_0.png
@@ -71,9 +72,9 @@
 	reimport: step 249: soviet_9_floor_11.png
 	reimport: step 250: soviet_9_floor_10.png
 	reimport: step 251: soviet_9_floor_9.png
+	reimport: step 252: soviet_9_floor_8.png
 	reimport: step 253: soviet_9_floor_7.png
 	reimport: step 254: soviet_9_floor_6.png
-	reimport: step 255: soviet_9_floor_5.png
 	reimport: step 256: soviet_9_floor_4.png
 	reimport: step 257: soviet_9_floor_3.png
 	reimport: step 258: soviet_9_floor_2.png
@@ -124,117 +125,114 @@ reimport: end
 loading_editor_layout: begin: Loading editor steps: 5
 	loading_editor_layout: step 0: Loading editor layout...
 loading_editor_layout: end
-cannot connect to daemon at tcp:5037: Connection refused
 ```
 ## selftest.log
 ```
-BOOTLOG 1447 мс · Подъезд: инстанцирование модуля 50% · ОЗУ 103 МБ · видео 0 МБ
-TOWER инстанцирование модуля 0.04
-BOOTLOG 1450 мс · Подъезд: инстанцирование модуля 50% · ОЗУ 106 МБ · видео 0 МБ
-TOWER инстанцирование модуля 0.04
-BOOTLOG 1454 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 109 МБ · видео 0 МБ
-TOWER этаж 5 из 9 0.33
-BOOTLOG 1456 мс · Подъезд: разбор мешей 51% · ОЗУ 109 МБ · видео 0 МБ
-TOWER разбор мешей 0.10
-BOOTLOG 1462 мс · Подъезд: разбор мешей 51% · ОЗУ 107 МБ · видео 0 МБ
-TOWER разбор мешей 0.10
-BOOTLOG 1469 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 105 МБ · видео 0 МБ
-TOWER этаж 6 из 9 0.37
-BOOTLOG 1470 мс · Подъезд: статика 1 этажа 51% · ОЗУ 105 МБ · видео 0 МБ
-TOWER статика 1 этажа 0.16
-BOOTLOG 1473 мс · Подъезд: статика 1 этажа 51% · ОЗУ 106 МБ · видео 0 МБ
-TOWER статика 1 этажа 0.16
-BOOTLOG 1476 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 107 МБ · видео 0 МБ
-TOWER этаж 7 из 9 0.42
-BOOTLOG 1477 мс · Подъезд: этаж 2 из 9 52% · ОЗУ 108 МБ · видео 0 МБ
-TOWER этаж 2 из 9 0.20
-BOOTLOG 1478 мс · Подъезд: этаж 2 из 9 52% · ОЗУ 108 МБ · видео 0 МБ
-TOWER этаж 2 из 9 0.20
-BOOTLOG 1479 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 108 МБ · видео 0 МБ
-TOWER этаж 8 из 9 0.46
-BOOTLOG 1480 мс · Подъезд: этаж 3 из 9 52% · ОЗУ 109 МБ · видео 0 МБ
-TOWER этаж 3 из 9 0.24
-BOOTLOG 1481 мс · Подъезд: этаж 3 из 9 52% · ОЗУ 109 МБ · видео 0 МБ
-TOWER этаж 3 из 9 0.24
-BOOTLOG 1483 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 109 МБ · видео 0 МБ
-TOWER этаж 9 из 9 0.50
-BOOTLOG 1483 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 110 МБ · видео 0 МБ
+BOOTLOG 1439 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 108 МБ · видео 0 МБ
 TOWER этаж 4 из 9 0.29
-BOOTLOG 1484 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 110 МБ · видео 0 МБ
+BOOTLOG 1440 мс · Подъезд: разбор мешей 51% · ОЗУ 109 МБ · видео 0 МБ
+TOWER разбор мешей 0.10
+BOOTLOG 1447 мс · Подъезд: разбор мешей 51% · ОЗУ 107 МБ · видео 0 МБ
+TOWER разбор мешей 0.10
+BOOTLOG 1453 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 104 МБ · видео 0 МБ
+TOWER этаж 5 из 9 0.33
+BOOTLOG 1454 мс · Подъезд: статика 1 этажа 51% · ОЗУ 105 МБ · видео 0 МБ
+TOWER статика 1 этажа 0.16
+BOOTLOG 1457 мс · Подъезд: статика 1 этажа 51% · ОЗУ 106 МБ · видео 0 МБ
+TOWER статика 1 этажа 0.16
+BOOTLOG 1460 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 107 МБ · видео 0 МБ
+TOWER этаж 6 из 9 0.37
+BOOTLOG 1461 мс · Подъезд: этаж 2 из 9 52% · ОЗУ 107 МБ · видео 0 МБ
+TOWER этаж 2 из 9 0.20
+BOOTLOG 1462 мс · Подъезд: этаж 2 из 9 52% · ОЗУ 108 МБ · видео 0 МБ
+TOWER этаж 2 из 9 0.20
+BOOTLOG 1463 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 108 МБ · видео 0 МБ
+TOWER этаж 7 из 9 0.42
+BOOTLOG 1464 мс · Подъезд: этаж 3 из 9 52% · ОЗУ 108 МБ · видео 0 МБ
+TOWER этаж 3 из 9 0.24
+BOOTLOG 1465 мс · Подъезд: этаж 3 из 9 52% · ОЗУ 109 МБ · видео 0 МБ
+TOWER этаж 3 из 9 0.24
+BOOTLOG 1467 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 109 МБ · видео 0 МБ
+TOWER этаж 8 из 9 0.46
+BOOTLOG 1468 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 110 МБ · видео 0 МБ
 TOWER этаж 4 из 9 0.29
-BOOTLOG 1490 мс · Подъезд: лифт 54% · ОЗУ 110 МБ · видео 0 МБ
-TOWER лифт 0.52
-BOOTLOG 1490 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 110 МБ · видео 0 МБ
-TOWER этаж 5 из 9 0.33
-BOOTLOG 1491 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 111 МБ · видео 0 МБ
-TOWER этаж 5 из 9 0.33
-BOOTLOG 1497 мс · Подъезд: двери шахты 55% · ОЗУ 111 МБ · видео 0 МБ
-TOWER двери шахты 0.58
-BOOTLOG 1498 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 111 МБ · видео 0 МБ
-TOWER этаж 6 из 9 0.37
-BOOTLOG 1499 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 112 МБ · видео 0 МБ
-TOWER этаж 6 из 9 0.37
-BOOTLOG 1504 мс · Подъезд: кабина 55% · ОЗУ 112 МБ · видео 0 МБ
-TOWER кабина 0.66
-BOOTLOG 1504 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 112 МБ · видео 0 МБ
-TOWER этаж 7 из 9 0.42
-BOOTLOG 1505 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 113 МБ · видео 0 МБ
-TOWER этаж 7 из 9 0.42
-BOOTLOG 1511 мс · Подъезд: потолок и лестница 56% · ОЗУ 113 МБ · видео 0 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 1511 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 114 МБ · видео 0 МБ
-TOWER этаж 8 из 9 0.46
-BOOTLOG 1513 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 114 МБ · видео 0 МБ
-TOWER этаж 8 из 9 0.46
-BOOTLOG 1517 мс · Подъезд: люк 56% · ОЗУ 114 МБ · видео 0 МБ
-TOWER люк 0.80
-BOOTLOG 1518 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 114 МБ · видео 0 МБ
+BOOTLOG 1469 мс · Подъезд: этаж 4 из 9 52% · ОЗУ 110 МБ · видео 0 МБ
+TOWER этаж 4 из 9 0.29
+BOOTLOG 1474 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 110 МБ · видео 0 МБ
 TOWER этаж 9 из 9 0.50
-BOOTLOG 1518 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 114 МБ · видео 0 МБ
+BOOTLOG 1474 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 110 МБ · видео 0 МБ
+TOWER этаж 5 из 9 0.33
+BOOTLOG 1476 мс · Подъезд: этаж 5 из 9 53% · ОЗУ 111 МБ · видео 0 МБ
+TOWER этаж 5 из 9 0.33
+BOOTLOG 1481 мс · Подъезд: лифт 54% · ОЗУ 111 МБ · видео 0 МБ
+TOWER лифт 0.52
+BOOTLOG 1481 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 111 МБ · видео 0 МБ
+TOWER этаж 6 из 9 0.37
+BOOTLOG 1482 мс · Подъезд: этаж 6 из 9 53% · ОЗУ 111 МБ · видео 0 МБ
+TOWER этаж 6 из 9 0.37
+BOOTLOG 1488 мс · Подъезд: двери шахты 55% · ОЗУ 112 МБ · видео 0 МБ
+TOWER двери шахты 0.58
+BOOTLOG 1489 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 112 МБ · видео 0 МБ
+TOWER этаж 7 из 9 0.42
+BOOTLOG 1490 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 113 МБ · видео 0 МБ
+TOWER этаж 7 из 9 0.42
+BOOTLOG 1494 мс · Подъезд: кабина 55% · ОЗУ 113 МБ · видео 0 МБ
+TOWER кабина 0.66
+BOOTLOG 1495 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 113 МБ · видео 0 МБ
+TOWER этаж 8 из 9 0.46
+BOOTLOG 1496 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 113 МБ · видео 0 МБ
+TOWER этаж 8 из 9 0.46
+BOOTLOG 1501 мс · Подъезд: потолок и лестница 56% · ОЗУ 114 МБ · видео 0 МБ
+TOWER потолок и лестница 0.74
+BOOTLOG 1502 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 114 МБ · видео 0 МБ
 TOWER этаж 9 из 9 0.50
-BOOTLOG 1524 мс · Подъезд: стремянка 57% · ОЗУ 115 МБ · видео 0 МБ
-TOWER стремянка 0.85
-BOOTLOG 1525 мс · Подъезд: лифт 54% · ОЗУ 115 МБ · видео 0 МБ
-TOWER лифт 0.52
-BOOTLOG 1525 мс · Подъезд: лифт 54% · ОЗУ 115 МБ · видео 0 МБ
-TOWER лифт 0.52
-BOOTLOG 1531 мс · Подъезд: будка на кровле 57% · ОЗУ 115 МБ · видео 0 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 1532 мс · Подъезд: двери шахты 55% · ОЗУ 115 МБ · видео 0 МБ
-TOWER двери шахты 0.58
-BOOTLOG 1533 мс · Подъезд: двери шахты 55% · ОЗУ 115 МБ · видео 0 МБ
-TOWER двери шахты 0.58
-BOOTLOG 1538 мс · Подъезд: панели 58% · ОЗУ 116 МБ · видео 0 МБ
-TOWER панели 0.95
-BOOTLOG 1538 мс · Подъезд: готов 58% · ОЗУ 116 МБ · видео 0 МБ
-TOWER готов 1.00
-BOOTLOG 1539 мс · Подъезд: кабина 55% · ОЗУ 116 МБ · видео 0 МБ
-TOWER кабина 0.66
-BOOTLOG 1539 мс · Подъезд: кабина 55% · ОЗУ 116 МБ · видео 0 МБ
-TOWER кабина 0.66
-BOOTLOG 1545 мс · Подъезд: потолок и лестница 56% · ОЗУ 116 МБ · видео 0 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 1546 мс · Подъезд: потолок и лестница 56% · ОЗУ 116 МБ · видео 0 МБ
-TOWER потолок и лестница 0.74
-BOOTLOG 1552 мс · Подъезд: люк 56% · ОЗУ 117 МБ · видео 0 МБ
+BOOTLOG 1503 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 114 МБ · видео 0 МБ
+TOWER этаж 9 из 9 0.50
+BOOTLOG 1508 мс · Подъезд: люк 56% · ОЗУ 115 МБ · видео 0 МБ
 TOWER люк 0.80
-BOOTLOG 1552 мс · Подъезд: люк 56% · ОЗУ 117 МБ · видео 0 МБ
-TOWER люк 0.80
-BOOTLOG 1559 мс · Подъезд: стремянка 57% · ОЗУ 117 МБ · видео 0 МБ
+BOOTLOG 1509 мс · Подъезд: лифт 54% · ОЗУ 115 МБ · видео 0 МБ
+TOWER лифт 0.52
+BOOTLOG 1509 мс · Подъезд: лифт 54% · ОЗУ 115 МБ · видео 0 МБ
+TOWER лифт 0.52
+BOOTLOG 1515 мс · Подъезд: стремянка 57% · ОЗУ 115 МБ · видео 0 МБ
 TOWER стремянка 0.85
-BOOTLOG 1559 мс · Подъезд: стремянка 57% · ОЗУ 117 МБ · видео 0 МБ
-TOWER стремянка 0.85
-BOOTLOG 1566 мс · Подъезд: будка на кровле 57% · ОЗУ 117 МБ · видео 0 МБ
+BOOTLOG 1515 мс · Подъезд: двери шахты 55% · ОЗУ 115 МБ · видео 0 МБ
+TOWER двери шахты 0.58
+BOOTLOG 1516 мс · Подъезд: двери шахты 55% · ОЗУ 115 МБ · видео 0 МБ
+TOWER двери шахты 0.58
+BOOTLOG 1522 мс · Подъезд: будка на кровле 57% · ОЗУ 115 МБ · видео 0 МБ
 TOWER будка на кровле 0.90
-BOOTLOG 1567 мс · Подъезд: будка на кровле 57% · ОЗУ 117 МБ · видео 0 МБ
-TOWER будка на кровле 0.90
-BOOTLOG 1573 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
+BOOTLOG 1523 мс · Подъезд: кабина 55% · ОЗУ 116 МБ · видео 0 МБ
+TOWER кабина 0.66
+BOOTLOG 1523 мс · Подъезд: кабина 55% · ОЗУ 116 МБ · видео 0 МБ
+TOWER кабина 0.66
+BOOTLOG 1529 мс · Подъезд: панели 58% · ОЗУ 116 МБ · видео 0 МБ
 TOWER панели 0.95
-BOOTLOG 1573 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
+BOOTLOG 1529 мс · Подъезд: готов 58% · ОЗУ 117 МБ · видео 0 МБ
 TOWER готов 1.00
-BOOTLOG 1573 мс · Подъезд: панели 58% · ОЗУ 117 МБ · видео 0 МБ
+BOOTLOG 1530 мс · Подъезд: потолок и лестница 56% · ОЗУ 116 МБ · видео 0 МБ
+TOWER потолок и лестница 0.74
+BOOTLOG 1530 мс · Подъезд: потолок и лестница 56% · ОЗУ 116 МБ · видео 0 МБ
+TOWER потолок и лестница 0.74
+BOOTLOG 1536 мс · Подъезд: люк 56% · ОЗУ 117 МБ · видео 0 МБ
+TOWER люк 0.80
+BOOTLOG 1536 мс · Подъезд: люк 56% · ОЗУ 117 МБ · видео 0 МБ
+TOWER люк 0.80
+BOOTLOG 1543 мс · Подъезд: стремянка 57% · ОЗУ 117 МБ · видео 0 МБ
+TOWER стремянка 0.85
+BOOTLOG 1543 мс · Подъезд: стремянка 57% · ОЗУ 117 МБ · видео 0 МБ
+TOWER стремянка 0.85
+BOOTLOG 1550 мс · Подъезд: будка на кровле 57% · ОЗУ 117 МБ · видео 0 МБ
+TOWER будка на кровле 0.90
+BOOTLOG 1551 мс · Подъезд: будка на кровле 57% · ОЗУ 117 МБ · видео 0 МБ
+TOWER будка на кровле 0.90
+BOOTLOG 1557 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
 TOWER панели 0.95
-BOOTLOG 1573 мс · Подъезд: готов 58% · ОЗУ 117 МБ · видео 0 МБ
+BOOTLOG 1557 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
+TOWER готов 1.00
+BOOTLOG 1557 мс · Подъезд: панели 58% · ОЗУ 117 МБ · видео 0 МБ
+TOWER панели 0.95
+BOOTLOG 1557 мс · Подъезд: готов 58% · ОЗУ 117 МБ · видео 0 МБ
 TOWER готов 1.00
 CITY map meshes=43 (без физики)
 SELFTEST buildings=10 towers=4
@@ -248,6 +246,8 @@ SELFTEST ambience_loop end=35704
 SELFTEST spawn=(-682.5, 1.6, -750.0)
 SELFTEST args=[]
 SELFTEST ok
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2378)
 ```
 ## export.log (хвост)
 ```
@@ -368,9 +368,9 @@ loading_editor_layout: end
 cannot connect to daemon at tcp:5037: Connection refused
 == build/rooftest.apk
 Signer #1 certificate DN: CN=Rooftest, O=Rooftest, C=PL
-Signer #1 certificate SHA-256 digest: 78fe11b7ad0ad047205e6b900b309f22ee6651cdf2f2b258bc77e501eca5eb22
-Signer #1 certificate SHA-1 digest: e1aa69c73a1ffbf9a1fdb3e8acef38613c22219c
-Signer #1 certificate MD5 digest: 5e5e5cd252052ac0838e1a21e3fa33bd
+Signer #1 certificate SHA-256 digest: 9e975752045dfd0d73dff4134858c5db6485d45ffa98513ca74a6db6931001f3
+Signer #1 certificate SHA-1 digest: 0ff82a1ed9ca6c57f45f9d5d9144aea49c9613ae
+Signer #1 certificate MD5 digest: 3d964d403e6c59aded0c6f648ea8e174
 ```
 ## textures.log
 ```
@@ -421,36 +421,36 @@ gltf/naming_version=1
 gltf/embedded_image_handling=1
 
 ### импортированные ресурсы
-total 176
-drwxr-xr-x  4 runner runner   4096 Nov 29 23:06 .
-drwxr-xr-x 11 runner runner   4096 Nov 29 23:06 ..
--rw-r--r--  1 runner runner      1 Nov 29 23:06 .gdignore
-drwxr-xr-x  2 runner runner   4096 Nov 29 23:06 editor
--rw-r--r--  1 runner runner   1463 Nov 29 23:06 global_script_class_cache.cfg
-drwxr-xr-x  2 runner runner 135168 Nov 29 23:06 imported
--rw-r--r--  1 runner runner      0 Nov 29 23:06 scene_groups_cache.cfg
--rw-r--r--  1 runner runner  16916 Nov 29 23:06 uid_cache.bin
+total 172
+drwxr-xr-x  4 runner runner   4096 Nov 29 23:13 .
+drwxr-xr-x 11 runner runner   4096 Nov 29 23:13 ..
+-rw-r--r--  1 runner runner      1 Nov 29 23:13 .gdignore
+drwxr-xr-x  2 runner runner   4096 Nov 29 23:13 editor
+-rw-r--r--  1 runner runner   1463 Nov 29 23:13 global_script_class_cache.cfg
+drwxr-xr-x  2 runner runner 131072 Nov 29 23:13 imported
+-rw-r--r--  1 runner runner      0 Nov 29 23:13 scene_groups_cache.cfg
+-rw-r--r--  1 runner runner  16916 Nov 29 23:13 uid_cache.bin
 44M	.godot/imported
-total 44776
--rw-r--r-- 1 runner runner 5109093 Nov 29 23:06 city_map.glb-a41c5e06357f226e1099fe91e8ff2f53.scn
--rw-r--r-- 1 runner runner 2012523 Nov 29 23:06 soviet_16_floor.glb-7613302a4eff9b50142d340e696fd973.scn
--rw-r--r-- 1 runner runner 1786503 Nov 29 23:06 soviet_9_floor.glb-f1f26a7fe7db1970cd5f1f57f7a1278c.scn
--rw-r--r-- 1 runner runner 1434730 Nov 29 23:06 soviet_12_floor.glb-e1a23a116fb15cb48cc81e0ea67a021d.scn
--rw-r--r-- 1 runner runner 1166702 Nov 29 23:06 05_cabin.png-fbd0e42640b2848797b834cc64a642e4.ctex
--rw-r--r-- 1 runner runner 1131268 Nov 29 23:06 04_lift_landing.png-b2d4125314014ab8715321f4f8e7efb1.ctex
--rw-r--r-- 1 runner runner 1011136 Nov 29 23:06 08_tech_floor.png-ed22c40fdb3bccf04d404adcfc242b0f.ctex
--rw-r--r-- 1 runner runner  998816 Nov 29 23:06 03_lobby.png-08185f8a3c2e1081339d18065341fe42.ctex
--rw-r--r-- 1 runner runner  998452 Nov 29 23:06 09_roof_house.png-d1f3d5c35d5e01e1df269534913292e2.ctex
--rw-r--r-- 1 runner runner  913890 Nov 29 23:06 06_stairs.png-cfeafc9fb96b38b9aebf16032883c437.ctex
--rw-r--r-- 1 runner runner  895422 Nov 29 23:06 07_top_hatch.png-3d97f05e779d725a3f35a690e025a635.ctex
--rw-r--r-- 1 runner runner  847688 Nov 29 23:06 10_roof.png-ca1dd6b06a7d05384a80eb2a4255a5f5.ctex
--rw-r--r-- 1 runner runner  790203 Nov 29 23:06 soviet_entrance.glb-fb6000df9bcc9ef4074c172cef2bfd22.scn
--rw-r--r-- 1 runner runner  789004 Nov 29 23:06 11_roof_air.png-d01831d260dde9bfcf4184435a7cba5b.ctex
--rw-r--r-- 1 runner runner  730028 Nov 29 23:06 12_building.png-f7507aec3ca3cad6bcbf2531ef837535.ctex
--rw-r--r-- 1 runner runner  710984 Nov 29 23:06 13_district.png-83435cf8c77fa16c30b185d701e10849.ctex
--rw-r--r-- 1 runner runner  592158 Nov 29 23:06 01_street.png-eaadf77908734af4e0f5c82e46a28ecb.ctex
--rw-r--r-- 1 runner runner  528320 Nov 29 23:06 02_entrance.png-9f535d74092335174146f8fcd18f57b9.ctex
--rw-r--r-- 1 runner runner  395880 Nov 29 23:06 old_green_door_paint_normal.png-1bca08dd7c7479a8dc03598cfaf349a8.ctex
+total 44444
+-rw-r--r-- 1 runner runner 5109088 Nov 29 23:13 city_map.glb-a41c5e06357f226e1099fe91e8ff2f53.scn
+-rw-r--r-- 1 runner runner 2012531 Nov 29 23:13 soviet_16_floor.glb-7613302a4eff9b50142d340e696fd973.scn
+-rw-r--r-- 1 runner runner 1786503 Nov 29 23:13 soviet_9_floor.glb-f1f26a7fe7db1970cd5f1f57f7a1278c.scn
+-rw-r--r-- 1 runner runner 1434719 Nov 29 23:13 soviet_12_floor.glb-e1a23a116fb15cb48cc81e0ea67a021d.scn
+-rw-r--r-- 1 runner runner 1151078 Nov 29 23:13 05_cabin.png-fbd0e42640b2848797b834cc64a642e4.ctex
+-rw-r--r-- 1 runner runner 1129730 Nov 29 23:13 04_lift_landing.png-b2d4125314014ab8715321f4f8e7efb1.ctex
+-rw-r--r-- 1 runner runner  998808 Nov 29 23:13 03_lobby.png-08185f8a3c2e1081339d18065341fe42.ctex
+-rw-r--r-- 1 runner runner  911904 Nov 29 23:13 09_roof_house.png-d1f3d5c35d5e01e1df269534913292e2.ctex
+-rw-r--r-- 1 runner runner  909184 Nov 29 23:13 06_stairs.png-cfeafc9fb96b38b9aebf16032883c437.ctex
+-rw-r--r-- 1 runner runner  893798 Nov 29 23:13 08_tech_floor.png-ed22c40fdb3bccf04d404adcfc242b0f.ctex
+-rw-r--r-- 1 runner runner  841876 Nov 29 23:13 07_top_hatch.png-3d97f05e779d725a3f35a690e025a635.ctex
+-rw-r--r-- 1 runner runner  799582 Nov 29 23:13 10_roof.png-ca1dd6b06a7d05384a80eb2a4255a5f5.ctex
+-rw-r--r-- 1 runner runner  790202 Nov 29 23:13 soviet_entrance.glb-fb6000df9bcc9ef4074c172cef2bfd22.scn
+-rw-r--r-- 1 runner runner  784372 Nov 29 23:13 11_roof_air.png-d01831d260dde9bfcf4184435a7cba5b.ctex
+-rw-r--r-- 1 runner runner  728936 Nov 29 23:13 12_building.png-f7507aec3ca3cad6bcbf2531ef837535.ctex
+-rw-r--r-- 1 runner runner  707718 Nov 29 23:13 13_district.png-83435cf8c77fa16c30b185d701e10849.ctex
+-rw-r--r-- 1 runner runner  591380 Nov 29 23:13 01_street.png-eaadf77908734af4e0f5c82e46a28ecb.ctex
+-rw-r--r-- 1 runner runner  526642 Nov 29 23:13 02_entrance.png-9f535d74092335174146f8fcd18f57b9.ctex
+-rw-r--r-- 1 runner runner  395880 Nov 29 23:13 old_green_door_paint_normal.png-1bca08dd7c7479a8dc03598cfaf349a8.ctex
 ### .import после правки
     298 compress/mode=2
       5 gltf/embedded_image_handling=1
@@ -458,36 +458,36 @@ total 44776
 ## walktest.log
 Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
 
-BOOTLOG 158 мс · BOOT start Linux GenericDevice · RAM 11301/15983 МБ ·  (GL) · ОЗУ 18 МБ · видео 0 МБ
-BOOTLOG 175 мс · BOOT подъезд: модуль soviet_entrance · ОЗУ 21 МБ · видео 0 МБ
-BOOTLOG 175 мс · Земля двора 0% · ОЗУ 21 МБ · видео 0 МБ
-BOOTLOG 177 мс · Свой дом: корпус 16% · ОЗУ 21 МБ · видео 0 МБ
-BOOTLOG 199 мс · Свой дом: подъезды, кровля, двери 33% · ОЗУ 32 МБ · видео 0 МБ
-BOOTLOG 200 мс · Кровля и будка 55% · ОЗУ 32 МБ · видео 0 МБ
-BOOTLOG 200 мс · Вырез дверей 60% · ОЗУ 32 МБ · видео 0 МБ
+BOOTLOG 156 мс · BOOT start Linux GenericDevice · RAM 11314/15983 МБ ·  (GL) · ОЗУ 18 МБ · видео 0 МБ
+BOOTLOG 173 мс · BOOT подъезд: модуль soviet_entrance · ОЗУ 21 МБ · видео 0 МБ
+BOOTLOG 173 мс · Земля двора 0% · ОЗУ 21 МБ · видео 0 МБ
+BOOTLOG 175 мс · Свой дом: корпус 16% · ОЗУ 21 МБ · видео 0 МБ
+BOOTLOG 197 мс · Свой дом: подъезды, кровля, двери 33% · ОЗУ 32 МБ · видео 0 МБ
+BOOTLOG 197 мс · Кровля и будка 55% · ОЗУ 32 МБ · видео 0 МБ
+BOOTLOG 198 мс · Вырез дверей 60% · ОЗУ 32 МБ · видео 0 МБ
 CITY door_cut_triangles=400
-BOOTLOG 654 мс · Вырез люков 65% · ОЗУ 33 МБ · видео 0 МБ
+BOOTLOG 645 мс · Вырез люков 65% · ОЗУ 33 МБ · видео 0 МБ
 CITY hatch_cut_triangles=12
-BOOTLOG 1077 мс · Коллизии дома: 1 70% · ОЗУ 33 МБ · видео 0 МБ
-BOOTLOG 1078 мс · Коллизии дома: 2 71% · ОЗУ 33 МБ · видео 0 МБ
-BOOTLOG 1078 мс · Коллизии дома: 3 72% · ОЗУ 33 МБ · видео 0 МБ
-BOOTLOG 1085 мс · Коллизии дома: 4 73% · ОЗУ 36 МБ · видео 0 МБ
-BOOTLOG 1092 мс · Коллизии дома: 5 74% · ОЗУ 39 МБ · видео 0 МБ
-BOOTLOG 1099 мс · Коллизии дома: 6 75% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1099 мс · Коллизии дома: 7 76% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1099 мс · Коллизии дома: 8 77% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1100 мс · Коллизии дома: 9 78% · ОЗУ 41 МБ · видео 0 МБ
-BOOTLOG 1101 мс · Коллизии дома: 10 79% · ОЗУ 41 МБ · видео 0 МБ
+BOOTLOG 1058 мс · Коллизии дома: 1 70% · ОЗУ 33 МБ · видео 0 МБ
+BOOTLOG 1058 мс · Коллизии дома: 2 71% · ОЗУ 33 МБ · видео 0 МБ
+BOOTLOG 1058 мс · Коллизии дома: 3 72% · ОЗУ 33 МБ · видео 0 МБ
+BOOTLOG 1065 мс · Коллизии дома: 4 73% · ОЗУ 36 МБ · видео 0 МБ
+BOOTLOG 1072 мс · Коллизии дома: 5 74% · ОЗУ 39 МБ · видео 0 МБ
+BOOTLOG 1079 мс · Коллизии дома: 6 75% · ОЗУ 41 МБ · видео 0 МБ
+BOOTLOG 1079 мс · Коллизии дома: 7 76% · ОЗУ 41 МБ · видео 0 МБ
+BOOTLOG 1080 мс · Коллизии дома: 8 77% · ОЗУ 41 МБ · видео 0 МБ
+BOOTLOG 1080 мс · Коллизии дома: 9 78% · ОЗУ 41 МБ · видео 0 МБ
+BOOTLOG 1081 мс · Коллизии дома: 10 79% · ОЗУ 41 МБ · видео 0 МБ
 ...
-BOOTLOG 1393 мс · Подъезд: готов 58% · ОЗУ 119 МБ · видео 0 МБ
+BOOTLOG 1367 мс · Подъезд: готов 58% · ОЗУ 119 МБ · видео 0 МБ
 TOWER готов 1.00
-BOOTLOG 1394 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
+BOOTLOG 1368 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
 TOWER панели 0.95
-BOOTLOG 1394 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
+BOOTLOG 1368 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
 TOWER готов 1.00
-BOOTLOG 1394 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
+BOOTLOG 1368 мс · Подъезд: панели 58% · ОЗУ 118 МБ · видео 0 МБ
 TOWER панели 0.95
-BOOTLOG 1395 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
+BOOTLOG 1368 мс · Подъезд: готов 58% · ОЗУ 118 МБ · видео 0 МБ
 TOWER готов 1.00
 CITY map meshes=43 (без физики)
 WALK street target=@StaticBody3D@51 prompt=Открыть дверь подъезда
@@ -537,7 +537,7 @@ WALK failures=0
 WALK done
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2378)
-ERROR: 7 resources still in use at exit (run with --verbose for details).
+ERROR: 8 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:614)
 ## walktest-lite.log (хвост)
 ```
@@ -562,8 +562,8 @@ WALK hatch is_open=true hinge=(-681.0, 26.18, -769.55)
 WALK hatch hole rect=[P: (-6.5, 0.45), S: (1.0, 1.0)]
 WALK up ray center=/root/Game/City/House_9_0/Tower_-7/model/RoofHouse @ (-681.0, 29.259, -769.05)
 WALK climb t=0.8 y=25.48 contacts=1 on_floor=false cols=
-WALK climb t=1.6 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)]
-WALK climb t=2.4 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@1012 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)]
+WALK climb t=1.6 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)]
+WALK climb t=2.4 y=26.74 contacts=0 on_floor=false cols= [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)] [/root/Game/City/House_9_0/Tower_-7/model/RoofExitDoor/leaf/@StaticBody3D@994 n=(0.0, 0.0, 1.0) p=(-681.0, 28.16, -770.1)]
 WALK ladder y=26.74 (пол тех-этажа 26.71)
 WALK ladder pos=(-681.0, 26.739, -769.885) below=/root/Game/City/House_9_0/Shell/RoofSlab @ (-681.0, 26.709, -769.885)
 WALK ok: игрок поднялся на тех-этаж
@@ -579,76 +579,76 @@ WALK failures=0
 WALK done
 WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
      at: cleanup (core/object/object.cpp:2378)
-ERROR: 7 resources still in use at exit (run with --verbose for details).
+ERROR: 8 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:614)
 ```
 ## capture.log (хвост)
 ```
-BOOTLOG 14289 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 96 МБ · видео 33 МБ
+BOOTLOG 13830 мс · Подъезд: этаж 7 из 9 53% · ОЗУ 96 МБ · видео 33 МБ
 TOWER этаж 7 из 9 0.42
-BOOTLOG 14290 мс · Карта района 100% · ОЗУ 96 МБ · видео 33 МБ
-BOOTLOG 14436 мс · Подъезд: лифт 54% · ОЗУ 96 МБ · видео 33 МБ
+BOOTLOG 13831 мс · Карта района 100% · ОЗУ 96 МБ · видео 33 МБ
+BOOTLOG 13977 мс · Подъезд: лифт 54% · ОЗУ 96 МБ · видео 33 МБ
 TOWER лифт 0.52
-BOOTLOG 14437 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 96 МБ · видео 33 МБ
+BOOTLOG 13977 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 96 МБ · видео 33 МБ
 TOWER этаж 8 из 9 0.46
-BOOTLOG 14439 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 96 МБ · видео 33 МБ
+BOOTLOG 13979 мс · Подъезд: этаж 8 из 9 54% · ОЗУ 96 МБ · видео 33 МБ
 TOWER этаж 8 из 9 0.46
 CITY map meshes=43 (без физики)
-BOOTLOG 15266 мс · Подъезд: двери шахты 55% · ОЗУ 97 МБ · видео 44 МБ
+BOOTLOG 14811 мс · Подъезд: двери шахты 55% · ОЗУ 97 МБ · видео 44 МБ
 TOWER двери шахты 0.58
-BOOTLOG 15268 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 97 МБ · видео 44 МБ
+BOOTLOG 14813 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 97 МБ · видео 44 МБ
 TOWER этаж 9 из 9 0.50
-BOOTLOG 15269 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 97 МБ · видео 44 МБ
+BOOTLOG 14814 мс · Подъезд: этаж 9 из 9 54% · ОЗУ 97 МБ · видео 44 МБ
 TOWER этаж 9 из 9 0.50
-BOOTLOG 15426 мс · Подъезд: кабина 55% · ОЗУ 98 МБ · видео 44 МБ
+BOOTLOG 14971 мс · Подъезд: кабина 55% · ОЗУ 98 МБ · видео 44 МБ
 TOWER кабина 0.66
-BOOTLOG 15426 мс · Подъезд: лифт 54% · ОЗУ 98 МБ · видео 44 МБ
+BOOTLOG 14971 мс · Подъезд: лифт 54% · ОЗУ 98 МБ · видео 44 МБ
 TOWER лифт 0.52
-BOOTLOG 15427 мс · Подъезд: лифт 54% · ОЗУ 98 МБ · видео 44 МБ
+BOOTLOG 14971 мс · Подъезд: лифт 54% · ОЗУ 98 МБ · видео 44 МБ
 TOWER лифт 0.52
-BOOTLOG 15591 мс · Подъезд: потолок и лестница 56% · ОЗУ 98 МБ · видео 44 МБ
+BOOTLOG 15128 мс · Подъезд: потолок и лестница 56% · ОЗУ 98 МБ · видео 44 МБ
 TOWER потолок и лестница 0.74
-BOOTLOG 15592 мс · Подъезд: двери шахты 55% · ОЗУ 98 МБ · видео 44 МБ
+BOOTLOG 15129 мс · Подъезд: двери шахты 55% · ОЗУ 98 МБ · видео 44 МБ
 TOWER двери шахты 0.58
-BOOTLOG 15593 мс · Подъезд: двери шахты 55% · ОЗУ 99 МБ · видео 44 МБ
+BOOTLOG 15130 мс · Подъезд: двери шахты 55% · ОЗУ 99 МБ · видео 44 МБ
 TOWER двери шахты 0.58
-BOOTLOG 15753 мс · Подъезд: люк 56% · ОЗУ 99 МБ · видео 44 МБ
+BOOTLOG 15290 мс · Подъезд: люк 56% · ОЗУ 99 МБ · видео 44 МБ
 TOWER люк 0.80
-BOOTLOG 15753 мс · Подъезд: кабина 55% · ОЗУ 99 МБ · видео 44 МБ
+BOOTLOG 15290 мс · Подъезд: кабина 55% · ОЗУ 99 МБ · видео 44 МБ
 TOWER кабина 0.66
-BOOTLOG 15754 мс · Подъезд: кабина 55% · ОЗУ 99 МБ · видео 44 МБ
+BOOTLOG 15291 мс · Подъезд: кабина 55% · ОЗУ 99 МБ · видео 44 МБ
 TOWER кабина 0.66
-BOOTLOG 15917 мс · Подъезд: стремянка 57% · ОЗУ 99 МБ · видео 44 МБ
+BOOTLOG 15458 мс · Подъезд: стремянка 57% · ОЗУ 99 МБ · видео 44 МБ
 TOWER стремянка 0.85
-BOOTLOG 15918 мс · Подъезд: потолок и лестница 56% · ОЗУ 99 МБ · видео 44 МБ
+BOOTLOG 15459 мс · Подъезд: потолок и лестница 56% · ОЗУ 99 МБ · видео 44 МБ
 TOWER потолок и лестница 0.74
-BOOTLOG 15918 мс · Подъезд: потолок и лестница 56% · ОЗУ 100 МБ · видео 44 МБ
+BOOTLOG 15459 мс · Подъезд: потолок и лестница 56% · ОЗУ 100 МБ · видео 44 МБ
 TOWER потолок и лестница 0.74
-BOOTLOG 16081 мс · Подъезд: будка на кровле 57% · ОЗУ 100 МБ · видео 44 МБ
+BOOTLOG 15622 мс · Подъезд: будка на кровле 57% · ОЗУ 100 МБ · видео 44 МБ
 TOWER будка на кровле 0.90
-BOOTLOG 16083 мс · Подъезд: люк 56% · ОЗУ 101 МБ · видео 44 МБ
+BOOTLOG 15624 мс · Подъезд: люк 56% · ОЗУ 101 МБ · видео 44 МБ
 TOWER люк 0.80
-BOOTLOG 16083 мс · Подъезд: люк 56% · ОЗУ 101 МБ · видео 44 МБ
+BOOTLOG 15624 мс · Подъезд: люк 56% · ОЗУ 101 МБ · видео 44 МБ
 TOWER люк 0.80
-BOOTLOG 16246 мс · Подъезд: панели 58% · ОЗУ 101 МБ · видео 44 МБ
+BOOTLOG 15786 мс · Подъезд: панели 58% · ОЗУ 101 МБ · видео 44 МБ
 TOWER панели 0.95
-BOOTLOG 16246 мс · Подъезд: готов 58% · ОЗУ 101 МБ · видео 44 МБ
+BOOTLOG 15786 мс · Подъезд: готов 58% · ОЗУ 101 МБ · видео 44 МБ
 TOWER готов 1.00
-BOOTLOG 16246 мс · Подъезд: стремянка 57% · ОЗУ 100 МБ · видео 44 МБ
+BOOTLOG 15787 мс · Подъезд: стремянка 57% · ОЗУ 100 МБ · видео 44 МБ
 TOWER стремянка 0.85
-BOOTLOG 16247 мс · Подъезд: стремянка 57% · ОЗУ 100 МБ · видео 44 МБ
+BOOTLOG 15787 мс · Подъезд: стремянка 57% · ОЗУ 100 МБ · видео 44 МБ
 TOWER стремянка 0.85
-BOOTLOG 16410 мс · Подъезд: будка на кровле 57% · ОЗУ 100 МБ · видео 44 МБ
+BOOTLOG 15954 мс · Подъезд: будка на кровле 57% · ОЗУ 100 МБ · видео 44 МБ
 TOWER будка на кровле 0.90
-BOOTLOG 16411 мс · Подъезд: будка на кровле 57% · ОЗУ 100 МБ · видео 44 МБ
+BOOTLOG 15955 мс · Подъезд: будка на кровле 57% · ОЗУ 100 МБ · видео 44 МБ
 TOWER будка на кровле 0.90
-BOOTLOG 16582 мс · Подъезд: панели 58% · ОЗУ 101 МБ · видео 45 МБ
+BOOTLOG 16119 мс · Подъезд: панели 58% · ОЗУ 101 МБ · видео 45 МБ
 TOWER панели 0.95
-BOOTLOG 16582 мс · Подъезд: готов 58% · ОЗУ 101 МБ · видео 45 МБ
+BOOTLOG 16119 мс · Подъезд: готов 58% · ОЗУ 101 МБ · видео 45 МБ
 TOWER готов 1.00
-BOOTLOG 16583 мс · Подъезд: панели 58% · ОЗУ 100 МБ · видео 45 МБ
+BOOTLOG 16119 мс · Подъезд: панели 58% · ОЗУ 100 МБ · видео 45 МБ
 TOWER панели 0.95
-BOOTLOG 16583 мс · Подъезд: готов 58% · ОЗУ 100 МБ · видео 45 МБ
+BOOTLOG 16120 мс · Подъезд: готов 58% · ОЗУ 100 МБ · видео 45 МБ
 TOWER готов 1.00
 CAPTURE /home/runner/work/_temp/captures/01_street.png err=0
 CAPTURE /home/runner/work/_temp/captures/02_entrance.png err=0
@@ -668,29 +668,29 @@ CAPTURE done
 ## captures
 ```
 total 16252
-drwxr-xr-x 2 runner runner    4096 Nov 29 23:07 .
-drwxr-xr-x 6 runner runner    4096 Nov 29 23:07 ..
--rw-r--r-- 1 runner runner  817145 Nov 29 23:07 01_street.png
--rw-r--r-- 1 runner runner  776669 Nov 29 23:07 02_entrance.png
--rw-r--r-- 1 runner runner 1538041 Nov 29 23:07 03_lobby.png
--rw-r--r-- 1 runner runner 1656364 Nov 29 23:07 04_lift_landing.png
--rw-r--r-- 1 runner runner 1724813 Nov 29 23:07 05_cabin.png
--rw-r--r-- 1 runner runner 1408919 Nov 29 23:07 06_stairs.png
--rw-r--r-- 1 runner runner 1246250 Nov 29 23:07 07_top_hatch.png
--rw-r--r-- 1 runner runner 1382792 Nov 29 23:07 08_tech_floor.png
--rw-r--r-- 1 runner runner 1361141 Nov 29 23:07 09_roof_house.png
--rw-r--r-- 1 runner runner 1294165 Nov 29 23:07 10_roof.png
--rw-r--r-- 1 runner runner 1196291 Nov 29 23:07 11_roof_air.png
--rw-r--r-- 1 runner runner 1107626 Nov 29 23:07 12_building.png
--rw-r--r-- 1 runner runner 1094067 Nov 29 23:07 13_district.png
+drwxr-xr-x 2 runner runner    4096 Nov 29 23:14 .
+drwxr-xr-x 6 runner runner    4096 Nov 29 23:15 ..
+-rw-r--r-- 1 runner runner  817145 Nov 29 23:14 01_street.png
+-rw-r--r-- 1 runner runner  776677 Nov 29 23:14 02_entrance.png
+-rw-r--r-- 1 runner runner 1538046 Nov 29 23:14 03_lobby.png
+-rw-r--r-- 1 runner runner 1656140 Nov 29 23:14 04_lift_landing.png
+-rw-r--r-- 1 runner runner 1724801 Nov 29 23:14 05_cabin.png
+-rw-r--r-- 1 runner runner 1408910 Nov 29 23:14 06_stairs.png
+-rw-r--r-- 1 runner runner 1246248 Nov 29 23:14 07_top_hatch.png
+-rw-r--r-- 1 runner runner 1382802 Nov 29 23:14 08_tech_floor.png
+-rw-r--r-- 1 runner runner 1361162 Nov 29 23:14 09_roof_house.png
+-rw-r--r-- 1 runner runner 1294154 Nov 29 23:14 10_roof.png
+-rw-r--r-- 1 runner runner 1196293 Nov 29 23:14 11_roof_air.png
+-rw-r--r-- 1 runner runner 1107587 Nov 29 23:14 12_building.png
+-rw-r--r-- 1 runner runner 1094067 Nov 29 23:14 13_district.png
 ```
 ## build
 ```
-total 79908
-drwxr-xr-x  2 runner runner     4096 Nov 29 23:07 .
-drwxr-xr-x 12 runner runner     4096 Nov 29 23:07 ..
--rw-r--r--  1 runner runner     2636 Nov 29 23:07 release.keystore
--rw-r--r--  1 runner runner 81154951 Nov 29 23:07 rooftest.apk
--rw-r--r--  1 runner runner   648618 Nov 29 23:07 rooftest.apk.idsig
--rw-r--r--  1 runner runner      303 Nov 29 23:07 sign.log
+total 79576
+drwxr-xr-x  2 runner runner     4096 Nov 29 23:15 .
+drwxr-xr-x 12 runner runner     4096 Nov 29 23:14 ..
+-rw-r--r--  1 runner runner     2636 Nov 29 23:14 release.keystore
+-rw-r--r--  1 runner runner 80814983 Nov 29 23:15 rooftest.apk
+-rw-r--r--  1 runner runner   648619 Nov 29 23:15 rooftest.apk.idsig
+-rw-r--r--  1 runner runner      303 Nov 29 23:15 sign.log
 ```
