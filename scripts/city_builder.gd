@@ -227,6 +227,8 @@ func _on_tower_progress(text: String, frac: float) -> void:
 func build_all_towers() -> void:
 	for t in towers:
 		var tower: EntranceTower = t
+		while tower.building():
+			await get_tree().process_frame
 		if tower.built:
 			continue
 		_prepare_tower(tower)
