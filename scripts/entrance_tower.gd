@@ -63,7 +63,7 @@ func _note(text: String, frac: float) -> void:
 ## о себе через `progress`, отметки видны на экране загрузки и в boot.log.
 func build() -> bool:
 	if use_lite:
-		return build_lite()
+		return await build_lite()
 	if built or _building:
 		return built
 	_building = true
